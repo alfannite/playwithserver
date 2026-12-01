@@ -3,9 +3,9 @@
 > **Inherits from:** [Linux Base Image Rules](../README.md)  
 > **Inherited by:** [Ubuntu](ubuntu.md) | [Proxmox VE](proxmox.md) | [Kali Linux](kali.md)
 
-Official Debian installation ISOs (`netinst` / DVD) and verified `genericcloud`, `generic`, and `nocloud` cloud-init `.qcow2` images for Debian 11, 12, and 13.
+Official Debian direct `.iso` installers (`netinst` / `DVD-1`) and verified `genericcloud`, `generic`, and `nocloud` cloud-init `.qcow2` images for Debian 11, 12, and 13.
 
-[← Linux Images](../README.md) | [Debian Hub](../../../linux/debian/README.md) | [Home](../../../README.md)
+[← Linux Images](../README.md) | [Interactive Downloader](../../../docs/index.html) | [Debian Hub](../../../linux/debian/README.md) | [Home](../../../README.md)
 
 ## Contents
 
@@ -15,11 +15,11 @@ Official Debian installation ISOs (`netinst` / DVD) and verified `genericcloud`,
 
 ## Installer ISOs (Netinst & Full Media)
 
-| Release | Edition | amd64 (`x86_64`) | arm64 (`aarch64`) | Directory / Checksums |
+| Release | Edition | amd64 (`x86_64`) Direct ISO | arm64 (`aarch64`) Direct ISO | Directory / Checksums |
 | --- | --- | --- | --- | --- |
-| **Debian 13 (Trixie)** | `netinst` ISO | [cdimage current](https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/) | [arm64 iso-cd](https://cdimage.debian.org/debian-cd/current/arm64/iso-cd/) | [SHA512SUMS](https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/SHA512SUMS) |
-| **Debian 13 (Trixie)** | DVD-1 ISO | [amd64 iso-dvd](https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/) | [arm64 iso-dvd](https://cdimage.debian.org/debian-cd/current/arm64/iso-dvd/) | [Debian CD Current](https://cdimage.debian.org/debian-cd/current/) |
-| **Debian Archive** | Debian 12 / 11 ISOs | [cdimage archive](https://cdimage.debian.org/cdimage/archive/) | [cdimage archive](https://cdimage.debian.org/cdimage/archive/) | [Debian Archive](https://cdimage.debian.org/cdimage/archive/) |
+| **Debian 13.8.0 (Trixie)** | `netinst` ISO | [debian-13.8.0-amd64-netinst.iso](https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso) | [debian-13.8.0-arm64-netinst.iso](https://cdimage.debian.org/debian-cd/current/arm64/iso-cd/debian-13.8.0-arm64-netinst.iso) | [SHA512SUMS](https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/SHA512SUMS) |
+| **Debian 13.8.0 (Trixie)** | DVD-1 ISO | [debian-13.8.0-amd64-DVD-1.iso](https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-13.8.0-amd64-DVD-1.iso) | [debian-13.8.0-arm64-DVD-1.iso](https://cdimage.debian.org/debian-cd/current/arm64/iso-dvd/debian-13.8.0-arm64-DVD-1.iso) | [cdimage current](https://cdimage.debian.org/debian-cd/current/) |
+| **Debian 12.15.0 (Bookworm)** | `netinst` ISO | [debian-12.15.0-amd64-netinst.iso](https://cdimage.debian.org/cdimage/archive/latest-oldstable/amd64/iso-cd/debian-12.15.0-amd64-netinst.iso) | [debian-12.15.0-arm64-netinst.iso](https://cdimage.debian.org/cdimage/archive/latest-oldstable/arm64/iso-cd/debian-12.15.0-arm64-netinst.iso) | [Archive](https://cdimage.debian.org/cdimage/archive/) |
 
 ## Cloud-Init Disk Images (qcow2)
 

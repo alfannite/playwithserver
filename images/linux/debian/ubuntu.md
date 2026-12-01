@@ -12,14 +12,14 @@ Official Ubuntu Server live installer ISOs, cloud-init `.img` (QCOW2), and minim
 - [Cloud-Init Images (.img / qcow2)](#cloud-init-images-img--qcow2)
 - [Ubuntu Image Quirks](#ubuntu-image-quirks)
 
-## Installer ISOs (Live Server)
+## Installer ISOs (Live Server Direct Links)
 
-| Release | Edition | Directory / Portal | Checksums |
-| --- | --- | --- | --- |
-| **Ubuntu 26.04 LTS (Resolute)** | Live Server ISO (`amd64` / `arm64`) | [releases.ubuntu.com/26.04/](https://releases.ubuntu.com/26.04/) | [SHA256SUMS](https://releases.ubuntu.com/26.04/SHA256SUMS) |
-| **Ubuntu 24.04 LTS (Noble)** | Live Server ISO (`amd64` / `arm64`) | [releases.ubuntu.com/24.04/](https://releases.ubuntu.com/24.04/) | [SHA256SUMS](https://releases.ubuntu.com/24.04/SHA256SUMS) |
-| **Ubuntu 22.04 LTS (Jammy)** | Live Server ISO (`amd64` / `arm64`) | [releases.ubuntu.com/22.04/](https://releases.ubuntu.com/22.04/) | [SHA256SUMS](https://releases.ubuntu.com/22.04/SHA256SUMS) |
-| **Ubuntu Ports (`arm64`)** | Alternative arch Live Server ISOs | [cdimage.ubuntu.com/releases/](https://cdimage.ubuntu.com/releases/) | Per-release directory |
+| Release | Edition | amd64 (`x86_64`) Direct ISO | arm64 (`aarch64`) Direct ISO | Checksums |
+| --- | --- | --- | --- | --- |
+| **Ubuntu 26.04.1 LTS (Resolute)** | Live Server ISO | [ubuntu-26.04.1-live-server-amd64.iso](https://releases.ubuntu.com/26.04/ubuntu-26.04.1-live-server-amd64.iso) | [ubuntu-26.04.1-live-server-arm64.iso](https://cdimage.ubuntu.com/releases/26.04/release/ubuntu-26.04.1-live-server-arm64.iso) | [SHA256SUMS](https://releases.ubuntu.com/26.04/SHA256SUMS) |
+| **Ubuntu 24.04.5 LTS (Noble)** | Live Server ISO | [ubuntu-24.04.5-live-server-amd64.iso](https://releases.ubuntu.com/24.04/ubuntu-24.04.5-live-server-amd64.iso) | [ubuntu-24.04.5-live-server-arm64.iso](https://cdimage.ubuntu.com/releases/24.04/release/ubuntu-24.04.5-live-server-arm64.iso) | [SHA256SUMS](https://releases.ubuntu.com/24.04/SHA256SUMS) |
+| **Ubuntu 22.04.5 LTS (Jammy)** | Live Server ISO | [ubuntu-22.04.5-live-server-amd64.iso](https://releases.ubuntu.com/22.04/ubuntu-22.04.5-live-server-amd64.iso) | [ubuntu-22.04.5-live-server-arm64.iso](https://cdimage.ubuntu.com/releases/22.04/release/ubuntu-22.04.5-live-server-arm64.iso) | [SHA256SUMS](https://releases.ubuntu.com/22.04/SHA256SUMS) |
+| **Ubuntu Ports Index** | Alternative Architectures | [releases.ubuntu.com](https://releases.ubuntu.com/24.04/) | [cdimage.ubuntu.com/releases/](https://cdimage.ubuntu.com/releases/) | Per-release directory |
 
 ## Cloud-Init Images (.img / qcow2)
 

@@ -14,10 +14,11 @@ Official Proxmox Virtual Environment (PVE) and Proxmox Backup Server (PBS) insta
 
 ## Official Hypervisor & Backup ISOs
 
-| Product | Media Format | Official Download Directory | Checksums |
+| Product | Media Format | Direct Official ISO (`amd64`) | Directory / Checksums |
 | --- | --- | --- | --- |
-| **Proxmox VE (PVE)** | Bare-metal Installer ISO (`amd64`) | [enterprise.proxmox.com/iso/](https://enterprise.proxmox.com/iso/) | `SHA256SUMS` in directory |
-| **Proxmox Backup Server (PBS)** | Bare-metal Installer ISO (`amd64`) | [enterprise.proxmox.com/iso/](https://enterprise.proxmox.com/iso/) | `SHA256SUMS` in directory |
+| **Proxmox VE 9.3** | Bare-metal Installer ISO | [proxmox-ve_9.3-1.iso](https://enterprise.proxmox.com/iso/proxmox-ve_9.3-1.iso) | [enterprise.proxmox.com/iso/](https://enterprise.proxmox.com/iso/) |
+| **Proxmox VE 8.4** | Legacy Branch ISO | [proxmox-ve_8.4-1.iso](https://enterprise.proxmox.com/iso/proxmox-ve_8.4-1.iso) | [enterprise.proxmox.com/iso/](https://enterprise.proxmox.com/iso/) |
+| **Proxmox Backup Server 4.2** | Bare-metal Installer ISO | [proxmox-backup-server_4.2-1.iso](https://enterprise.proxmox.com/iso/proxmox-backup-server_4.2-1.iso) | [enterprise.proxmox.com/iso/](https://enterprise.proxmox.com/iso/) |
 
 > [!NOTE]
 > You can also install Proxmox VE on top of a clean **Debian 12/13** base install (useful for custom ZFS/mdadm/LVM layouts or cloud bare-metal providers without custom ISO mounting).

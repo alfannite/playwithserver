@@ -1,12 +1,13 @@
 # Linux Base Image Deployment & Cloud-Init Rules
 
-Common checksum verification, cloud-init boot stages, fast Proxmox VE (`qm`) and KVM (`virt-install`) deployment recipes, offline `virt-customize` preparation, and template sysprep workflows **inherited by all Linux image derivatives**.
+Common checksum verification, cross-OS terminal download commands (`wget` / macOS / Windows 7–11 built-in), cloud-init boot stages, fast Proxmox VE (`qm`) and KVM (`virt-install`) deployment recipes, offline `virt-customize` preparation, and template sysprep workflows **inherited by all Linux image derivatives**.
 
-[← Images Catalog](../README.md) | [Linux Hub](../../linux/README.md) | [Home](../../README.md)
+[← Images Catalog](../README.md) | [Interactive Downloader](../../docs/index.html) | [Linux Hub](../../linux/README.md) | [Home](../../README.md)
 
 ## Contents
 
 - [ISO vs Cloud-Init Images](#iso-vs-cloud-init-images)
+- [Copyable Multi-OS Terminal Download Commands](#copyable-multi-os-terminal-download-commands)
 - [How Cloud-Init Executes on First Boot](#how-cloud-init-executes-on-first-boot)
 - [Fast Proxmox VE Template Recipe (60 Seconds)](#fast-proxmox-ve-template-recipe-60-seconds)
 - [Direct KVM / libvirt Boot with virt-install](#direct-kvm--libvirt-boot-with-virt-install)
@@ -17,6 +18,28 @@ Common checksum verification, cloud-init boot stages, fast Proxmox VE (`qm`) and
 - **Use `.iso` images** for bare-metal servers, hypervisor hosts (Proxmox VE), custom disk/RAID/LUKS partitioning, or Kickstart/Preseed unattended installs.
 - **Use Cloud-Init `.qcow2` / `.img` images** for Proxmox VE, OpenStack, and KVM VMs: zero interactive installer, automatic root partition growth (`growpart` + `resizefs`), SSH key injection, and static/DHCP IP provisioning on first boot.
 - **Image variant meanings:** Choose `genericcloud` / `minimal` for virtual machines (`virtio` drivers), `generic` when passing through physical PCIe/USB hardware, and `nocloud` only for passwordless local lab tests.
+
+## Copyable Multi-OS Terminal Download Commands
+
+Use the [Interactive OS Images Downloader](https://alfannite.github.io/playwithserver/) (or `.\scripts\images-portal.ps1` / `./scripts/images-portal.sh`) to generate per-distro commands automatically with your chosen local folder, or copy these portable patterns directly:
+
+**Linux (`wget` — GNU & Alpine BusyBox compatible):**
+
+```bash
+mkdir -p ./iso && wget -c -O "./iso/debian-13.8.0-amd64-netinst.iso" "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso"
+```
+
+**macOS (`wget` with automatic `curl` fallback):**
+
+```bash
+mkdir -p ~/Downloads/iso && (command -v wget >/dev/null 2>&1 && wget -c -O ~/Downloads/iso/debian-13.8.0-amd64-netinst.iso "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso" || curl -fL -C - -o ~/Downloads/iso/debian-13.8.0-amd64-netinst.iso "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso")
+```
+
+**Windows (CMD & PowerShell — Windows 7 SP1 / 8 / 10 / 11 / Server 2012–2025 compatible without installing external tools):**
+
+```cmd
+powershell -NoProfile -Command "New-Item -ItemType Directory -Force -Path 'D:\ISO'|Out-Null;Set-Location -LiteralPath 'D:\ISO';try{[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType](3072)}catch{};if(Get-Command curl.exe -ErrorAction 0){curl.exe -fL -C - -o 'debian-13.8.0-amd64-netinst.iso' 'https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso'}else{(New-Object Net.WebClient).DownloadFile('https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso',(Join-Path (Get-Location) 'debian-13.8.0-amd64-netinst.iso'))}"
+```
 
 ## How Cloud-Init Executes on First Boot
 

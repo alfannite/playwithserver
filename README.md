@@ -15,14 +15,14 @@ Cross-platform infrastructure and systems administration field manual structured
 | **macOS** | [macos/README.md](macos/README.md) | `system-admin/` (`launchd`/`pmset`/APFS), `networking-security/` (`pfctl`/`scutil`/SIP), `mac-as-server/` (24/7 Mac Mini) |
 | **Android** | [android/README.md](android/README.md) | `adb-fastboot/`, `termux-linux/` (inherits Android + Linux), `root-shizuku-ops/`, `mobile-networking/` |
 | **Tips & Tricks** | [tips-tricks/README.md](tips-tricks/README.md) | Dedicated OS-inheriting tips & quirks (`linux/`, `windows/`, `macos/`, `android/` and all derivatives) |
-| **OS Images** | [images/README.md](images/README.md) | Dedicated OS-inheriting catalog for `.iso`, `cloud-init`, `.qcow2`, `.img`, `.raw.xz`, `.vhd`, `.ipsw`, and GSI |
+| **OS Images** | [images/README.md](images/README.md) | Dedicated OS-inheriting catalog for `.iso`, `cloud-init`, `.qcow2`, `.img`, `.raw.xz`, `.vhd`, `.ipsw`, and GSI ([Interactive Downloader](https://alfannite.github.io/playwithserver/) / [docs/index.html](docs/index.html)) |
 | **Scripts** | [scripts/README.md](scripts/README.md) | Runnable bootstrap, sysprep, Kubernetes firewall, WSL2 VHDX compaction, headless Mac, and Termux/ADB scripts |
 
 ## Quick Jump by Task
 
 | Operational Task | Direct Reference |
 | --- | --- |
-| Download official ISO & Cloud-Init (`qcow2`/`img`/`raw`) images | [images/README.md](images/README.md) · [Linux Images](images/linux/README.md) · [Proxmox Guide](images/linux/debian/proxmox.md) |
+| Download official ISO & Cloud-Init (`qcow2`/`img`/`raw`) images | [Interactive Downloader](https://alfannite.github.io/playwithserver/) · [images/README.md](images/README.md) · [Linux Images](images/linux/README.md) |
 | Browse Tips & Tricks by OS -> Derivative | [tips-tricks/README.md](tips-tricks/README.md) · [Linux](tips-tricks/linux/README.md) · [Windows](tips-tricks/windows/README.md) · [macOS](tips-tricks/macos/README.md) · [Android](tips-tricks/android/README.md) |
 | Build a clean Linux VM template (K8s/Proxmox/KVM) | [linux/common/01-bootstrap.md](linux/common/01-bootstrap.md), [rocky-k8s-template.sh](scripts/linux/rocky-k8s-template.sh), [linux-sysprep-template.sh](scripts/linux/linux-sysprep-template.sh) |
 | Identify which process owns a listening port | [linux/common/04-troubleshooting.md](linux/common/04-troubleshooting.md), [windows/server/04-troubleshooting.md](windows/server/04-troubleshooting.md), [macos/networking-security/02-tools.md](macos/networking-security/02-tools.md) |
@@ -64,7 +64,8 @@ playwithserver/
 ├── android/       # adb-fastboot, termux, root-shizuku, net
 ├── tips-tricks/   # Dedicated OS -> derivative Tips & Tricks
 ├── images/        # Dedicated OS -> derivative ISO & Cloud
-└── scripts/       # android/, linux/, macos/, windows/
+├── docs/          # GitHub Pages Interactive ISO Downloader UI
+└── scripts/       # android/, linux/, macos/, windows/, portal
 ```
 
 ## Safety Tags Legend

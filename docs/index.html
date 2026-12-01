@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OS Images &amp; Terminal Downloader | playwithserver</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#catalog-main" class="skip-link visually-hidden">Skip to image catalog</a>
+
+  <header class="site-header">
+    <div class="page-shell">
+      <div class="header-row">
+        <div class="brand-block">
+          <h1>playwithserver — Official OS Images &amp; Terminal Downloader</h1>
+          <p>Direct official ISO, Cloud-Init QCOW2, RAW, and VM media links with local folder saving and ready-to-paste terminal commands.</p>
+        </div>
+        <div class="header-meta">
+          <span id="companion-badge" class="status-badge" data-mode="static">Static Web Mode</span>
+          <button type="button" id="companion-help-btn" class="btn">Local Streaming Setup</button>
+          <button type="button" id="theme-toggle-btn" class="btn" aria-pressed="false">Dark Theme</button>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Repository links">
+        <a href="https://github.com/alfannite/playwithserver" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="https://github.com/alfannite/playwithserver/tree/main/images" target="_blank" rel="noopener">Images Markdown Tree</a>
+        <a href="https://github.com/alfannite/playwithserver/tree/main/tips-tricks" target="_blank" rel="noopener">Tips &amp; Tricks</a>
+        <a href="https://github.com/alfannite/playwithserver/tree/main/scripts" target="_blank" rel="noopener">Automation Scripts</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="catalog-main" tabindex="-1" class="main-content page-shell">
+    <section class="panel controls-grid" aria-label="Downloader configuration">
+      <div class="toolbar-wrap">
+        <div role="toolbar" focusgroup="toolbar wrap" aria-label="Terminal target OS and destination folder">
+          <div role="group" aria-label="Target terminal OS">
+            <span class="group-label">Copy Command OS:</span>
+            <button type="button" class="btn os-target-btn" data-os="linux" aria-pressed="true">Linux (wget)</button>
+            <button type="button" class="btn os-target-btn" data-os="macos" aria-pressed="false">macOS (wget)</button>
+            <button type="button" class="btn os-target-btn" data-os="windows" aria-pressed="false">Windows (Win 7–11 / CMD &amp; PS)</button>
+          </div>
+
+          <span role="separator" aria-orientation="vertical"></span>
+
+          <div role="group" aria-label="Destination folder controls" class="folder-controls">
+            <button type="button" id="pick-folder-btn" class="btn btn-folder">Pilih Folder Lokal…</button>
+            <label for="folder-path-input" class="visually-hidden">Target terminal folder path (optional)</label>
+            <input
+              id="folder-path-input"
+              class="text-input folder-path-input"
+              type="text"
+              list="folder-presets"
+              placeholder="Terminal folder path (opsional, mis. D:\ISO atau ~/Downloads/iso)"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <datalist id="folder-presets">
+              <option value="D:\ISO"></option>
+              <option value="C:\ISO"></option>
+              <option value="~/Downloads/iso"></option>
+              <option value="/var/lib/vz/template/iso"></option>
+              <option value="/var/lib/libvirt/images"></option>
+            </datalist>
+            <button type="button" id="reset-folder-btn" class="btn">Reset Folder</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="search-wrap">
+          <label for="search-input" class="visually-hidden">Search OS, derivative, filename, or format</label>
+          <input id="search-input" class="text-input" type="search" placeholder="Search distro, version, filename, arch (e.g. debian, qcow2, proxmox, rocky 10)…">
+        </div>
+
+        <label for="family-select" class="group-label">Family:</label>
+        <select id="family-select" class="select-input">
+          <option value="all">All Families</option>
+        </select>
+
+        <label for="format-select" class="group-label">Format:</label>
+        <select id="format-select" class="select-input">
+          <option value="all">All Formats</option>
+        </select>
+
+        <label class="group-label" style="display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;">
+          <input id="macos-fallback-toggle" type="checkbox" checked>
+          <span>macOS: auto-fallback to curl if wget missing</span>
+        </label>
+      </div>
+
+      <div id="os-tablist" focusgroup="tablist nomemory" aria-label="Filter catalog by OS category" class="tablist-scroller">
+        <button type="button" class="tab-btn" id="tab-all" data-filter-os="all" aria-selected="true" focusgroupstart>All OS</button>
+        <button type="button" class="tab-btn" id="tab-linux" data-filter-os="Linux" aria-selected="false">Linux</button>
+        <button type="button" class="tab-btn" id="tab-bsd" data-filter-os="BSD" aria-selected="false">BSD</button>
+        <button type="button" class="tab-btn" id="tab-windows" data-filter-os="Windows" aria-selected="false">Windows</button>
+        <button type="button" class="tab-btn" id="tab-macos" data-filter-os="macOS" aria-selected="false">macOS</button>
+        <button type="button" class="tab-btn" id="tab-android" data-filter-os="Android" aria-selected="false">Android</button>
+      </div>
+
+      <div class="command-preview-box" aria-live="off">
+        <div class="command-preview-head">
+          <span id="preview-label">Active Command Preview — Linux (wget)</span>
+          <span id="folder-active-label">Folder: current working directory (browser folder not selected)</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.6rem;">
+          <pre class="command-preview-code" style="flex:1;"><code id="preview-command">Select any entry below to preview or click "Copy Command".</code></pre>
+          <span class="copy-wrap">
+            <button
+              type="button"
+              class="btn copy-button"
+              command="--copy"
+              commandfor="preview-command"
+              aria-label="Copy active preview terminal command"
+            >Copy Preview</button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </div>
+      </div>
+
+      <div id="transfer-bar" class="transfer-bar" hidden>
+        <div class="transfer-progress-meta">
+          <strong id="transfer-title">Downloading…</strong>
+          <progress id="transfer-progress" max="100" value="0"></progress>
+          <span id="transfer-detail" style="font-size:0.82rem;"></span>
+        </div>
+        <button type="button" id="cancel-transfer-btn" class="btn">Cancel Download</button>
+      </div>
+    </section>
+
+    <div id="global-live" class="visually-hidden" role="status" aria-live="polite"></div>
+
+    <div tabindex="0" role="region" aria-labelledby="catalog-caption" class="table-wrapper">
+      <table class="catalog-table">
+        <caption id="catalog-caption">Official OS Images Catalog (<span id="visible-count">0</span> entries)</caption>
+        <thead>
+          <tr>
+            <th scope="col">OS / Inheritance &amp; Details</th>
+            <th scope="col">Format &amp; Arch</th>
+            <th scope="col">Direct File / Official Source</th>
+            <th scope="col">Actions (Direct Download / Local Folder / Terminal Copy)</th>
+          </tr>
+        </thead>
+        <tbody id="catalog-tbody"></tbody>
+      </table>
+      <div id="empty-state" class="empty-state" hidden>No matching OS images found. Try clearing search or resetting filters.</div>
+    </div>
+  </main>
+
+  <dialog id="cors-fallback-dialog" class="modal-dialog" aria-labelledby="cors-dialog-title">
+    <div class="modal-header">
+      <h2 id="cors-dialog-title">Save to Chosen Local Folder</h2>
+      <button type="button" class="btn" id="close-cors-dialog">Close</button>
+    </div>
+    <div class="modal-body">
+      <p id="cors-dialog-desc"></p>
+      <pre><code id="cors-dialog-cmd"></code></pre>
+      <div class="modal-actions">
+        <a id="cors-direct-link" class="btn-link btn-primary" href="#" target="_blank" rel="noopener">Start Browser Download</a>
+        <span class="copy-wrap">
+          <button
+            type="button"
+            class="btn copy-button"
+            command="--copy"
+            commandfor="cors-dialog-cmd"
+            aria-label="Copy folder terminal command from dialog"
+          >Copy Terminal Command</button>
+          <span class="copy-tip" role="status"></span>
+        </span>
+        <button type="button" id="download-helper-script-btn" class="btn">Download Helper Script</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="companion-dialog" class="modal-dialog" aria-labelledby="companion-dialog-title">
+    <div class="modal-header">
+      <h2 id="companion-dialog-title">Local Streaming Mode (Optional Zero-CORS Folder Saver)</h2>
+      <button type="button" class="btn" id="close-companion-dialog">Close</button>
+    </div>
+    <div class="modal-body">
+      <p>External official mirrors (Debian, Ubuntu, Rocky, etc.) block cross-origin browser <code>fetch()</code> when opened from static GitHub Pages. To stream ISOs directly into any folder picked via <strong>Pilih Folder Lokal</strong> inside your browser, run the included loopback companion from your cloned repo:</p>
+      <p><strong>Windows (PowerShell):</strong></p>
+      <pre><code id="companion-ps-cmd">.\scripts\images-portal.ps1</code></pre>
+      <p><strong>Linux / macOS (Bash + Python 3):</strong></p>
+      <pre><code id="companion-sh-cmd">./scripts/images-portal.sh</code></pre>
+      <p>Then open <code>http://127.0.0.1:8765/</code> in Chrome or Edge. Only URLs listed in <code>docs/catalog.json</code> are permitted.</p>
+      <div class="modal-actions">
+        <span class="copy-wrap">
+          <button type="button" class="btn copy-button" command="--copy" commandfor="companion-ps-cmd" aria-label="Copy Windows companion server command">Copy Windows Command</button>
+          <span class="copy-tip" role="status"></span>
+        </span>
+        <span class="copy-wrap">
+          <button type="button" class="btn copy-button" command="--copy" commandfor="companion-sh-cmd" aria-label="Copy Linux and macOS companion server command">Copy Linux/macOS Command</button>
+          <span class="copy-tip" role="status"></span>
+        </span>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="page-shell">
+      All binary download links point directly to upstream vendor &amp; distribution mirrors. Verify SHA256/SHA512 checksums before flashing bare-metal or hypervisor templates.
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

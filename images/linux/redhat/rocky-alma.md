@@ -6,14 +6,14 @@ Direct official ISO directories (`boot`, `minimal`, `dvd`) and `GenericCloud` `.
 
 [← Red Hat Images](README.md) | [Rocky & Alma Tips & Tricks](../../../tips-tricks/linux/redhat/rocky-alma.md) | [Home](../../../README.md)
 
-## Installer ISOs (Boot, Minimal, DVD)
+## Installer ISOs (Boot, Minimal, DVD — Direct Links)
 
-| Distribution | Release | `x86_64` ISO Directory | `aarch64` ISO Directory |
-| --- | --- | --- | --- |
-| **Rocky Linux 10** | EL10 (`x86-64-v3`) | [download.rockylinux.org/.../10/isos/x86_64/](https://download.rockylinux.org/pub/rocky/10/isos/x86_64/) | [10/isos/aarch64/](https://download.rockylinux.org/pub/rocky/10/isos/aarch64/) |
-| **Rocky Linux 9** | EL9 | [download.rockylinux.org/.../9/isos/x86_64/](https://download.rockylinux.org/pub/rocky/9/isos/x86_64/) | [9/isos/aarch64/](https://download.rockylinux.org/pub/rocky/9/isos/aarch64/) |
-| **AlmaLinux 10** | EL10 (`x86-64-v3`) | [repo.almalinux.org/almalinux/10/isos/x86_64/](https://repo.almalinux.org/almalinux/10/isos/x86_64/) | [10/isos/aarch64/](https://repo.almalinux.org/almalinux/10/isos/aarch64/) |
-| **AlmaLinux 9** | EL9 | [repo.almalinux.org/almalinux/9/isos/x86_64/](https://repo.almalinux.org/almalinux/9/isos/x86_64/) | [9/isos/aarch64/](https://repo.almalinux.org/almalinux/9/isos/aarch64/) |
+| Distribution | Release | `x86_64` Direct ISOs | `aarch64` Direct ISO / Dir | Checksum Dir |
+| --- | --- | --- | --- | --- |
+| **Rocky Linux 10** | EL10 (`x86-64-v3`) | [boot.iso](https://download.rockylinux.org/pub/rocky/10/isos/x86_64/Rocky-10-latest-x86_64-boot.iso) · [minimal.iso](https://download.rockylinux.org/pub/rocky/10/isos/x86_64/Rocky-10-latest-x86_64-minimal.iso) · [dvd.iso](https://download.rockylinux.org/pub/rocky/10/isos/x86_64/Rocky-10-latest-x86_64-dvd.iso) | [boot.iso](https://download.rockylinux.org/pub/rocky/10/isos/aarch64/Rocky-10-latest-aarch64-boot.iso) | [10/isos/x86_64](https://download.rockylinux.org/pub/rocky/10/isos/x86_64/) |
+| **Rocky Linux 9** | EL9 | [boot.iso](https://download.rockylinux.org/pub/rocky/9/isos/x86_64/Rocky-9-latest-x86_64-boot.iso) · [minimal.iso](https://download.rockylinux.org/pub/rocky/9/isos/x86_64/Rocky-9-latest-x86_64-minimal.iso) · [dvd.iso](https://download.rockylinux.org/pub/rocky/9/isos/x86_64/Rocky-9-latest-x86_64-dvd.iso) | [9/isos/aarch64](https://download.rockylinux.org/pub/rocky/9/isos/aarch64/) | [9/isos/x86_64](https://download.rockylinux.org/pub/rocky/9/isos/x86_64/) |
+| **AlmaLinux 10** | EL10 (`x86-64-v3`) | [boot.iso](https://repo.almalinux.org/almalinux/10/isos/x86_64/AlmaLinux-10-latest-x86_64-boot.iso) · [minimal.iso](https://repo.almalinux.org/almalinux/10/isos/x86_64/AlmaLinux-10-latest-x86_64-minimal.iso) · [dvd.iso](https://repo.almalinux.org/almalinux/10/isos/x86_64/AlmaLinux-10-latest-x86_64-dvd.iso) | [boot.iso](https://repo.almalinux.org/almalinux/10/isos/aarch64/AlmaLinux-10-latest-aarch64-boot.iso) | [10/isos/x86_64](https://repo.almalinux.org/almalinux/10/isos/x86_64/) |
+| **AlmaLinux 9** | EL9 | [boot.iso](https://repo.almalinux.org/almalinux/9/isos/x86_64/AlmaLinux-9-latest-x86_64-boot.iso) · [minimal.iso](https://repo.almalinux.org/almalinux/9/isos/x86_64/AlmaLinux-9-latest-x86_64-minimal.iso) · [dvd.iso](https://repo.almalinux.org/almalinux/9/isos/x86_64/AlmaLinux-9-latest-x86_64-dvd.iso) | [boot.iso](https://repo.almalinux.org/almalinux/9/isos/aarch64/AlmaLinux-9-latest-aarch64-boot.iso) | [9/isos/x86_64](https://repo.almalinux.org/almalinux/9/isos/x86_64/) |
 
 *(Use the `CHECKSUM` and `CHECKSUM.asc` files inside each directory to verify downloads.)*
 

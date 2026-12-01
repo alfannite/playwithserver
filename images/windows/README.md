@@ -10,12 +10,13 @@ Official sources for Windows Server 2019/2022/2025 Evaluation ISOs and VHDs, Clo
 
 | Edition / Component | Format | Cloud-Init / Provisioning | Official Source / URL |
 | --- | --- | --- | --- |
-| **Windows Server 2025** | Evaluation ISO & VHD | [Cloudbase-Init](https://cloudbase.it/cloudbase-init/) + Unattend XML | [Microsoft Evaluation Center (Server 2025)](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025) |
+| **Windows Server 2025** | Evaluation ISO & VHD | [Cloudbase-Init MSI](https://cloudbase.it/downloads/CloudbaseInitSetup_Stable_x64.msi) + Unattend XML | [Microsoft Evaluation Center (Server 2025)](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2025) |
 | **Windows Server 2022 / 2019** | Evaluation ISO & VHD | [Cloudbase-Init](https://cloudbase.it/cloudbase-init/) | [Microsoft Evaluation Center](https://www.microsoft.com/en-us/evalcenter) |
 | **Windows 11** (`x64`) | Multi-edition ISO | `autounattend.xml` | [microsoft.com/software-download/windows11](https://www.microsoft.com/software-download/windows11) |
 | **VirtIO Drivers (Stable)** | Driver ISO (`virtio-win.iso`) | Required for KVM/Proxmox SCSI & NIC | [stable-virtio/virtio-win.iso](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso) |
+| **Cloudbase-Init Installer** | MSI (`x64`) | Windows `cloud-init` guest provisioning | [CloudbaseInitSetup_Stable_x64.msi](https://cloudbase.it/downloads/CloudbaseInitSetup_Stable_x64.msi) |
 | **VirtIO Drivers (Latest)** | Driver ISO & Archive | Guest Agent (`qemu-ga-x86_64.msi`) | [VirtIO Direct Downloads](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/) |
-| **WSL2 Distributions** | Store / RootFS | `wsl --install -d <Distro>` | [Microsoft Store](https://apps.microsoft.com) / CLI `wsl --list --online` |
+| **WSL2 Distributions** | Store / RootFS | `wsl --install -d <Distro>` | `wsl --list --online` / Microsoft Store |
 
 ## Proxmox / KVM Windows VM Provisioning Tips
 

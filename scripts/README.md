@@ -18,6 +18,8 @@ Production-ready, idempotent-where-possible shell and PowerShell scripts referen
 | [macos/Brewfile.server](macos/Brewfile.server) | macOS with Homebrew | `[NON-ROOT]` | Curated Homebrew bundle for server/ops Macs (modern CLI tools, networking, container runtimes) |
 | [android/termux-pocket-server.sh](android/termux-pocket-server.sh) | Android Termux (F-Droid build) | `[NON-ROOT]` | Bootstraps Termux with `openssh`, `tmux`, `termux-services`, wake-lock, boot hook, and core CLI utilities |
 | [android/adb-device-audit.sh](android/adb-device-audit.sh) | Linux / macOS / Git Bash host with `adb` | `[NON-ROOT]` | Collects battery health, thermals, storage usage, IP/network state, and top services from an ADB-connected Android device |
+| [images-portal.ps1](images-portal.ps1) | Windows 7–11 / Server (`PowerShell`) | `[NON-ROOT]` | Serves `docs/` on `http://127.0.0.1:8765/` with allowlisted `/api/proxy` for direct folder-picker ISO streaming |
+| [images-portal.sh](images-portal.sh) | Linux / macOS (`bash` + `python3`) | `[NON-ROOT]` | Serves `docs/` on `http://127.0.0.1:8765/` with allowlisted `/api/proxy` for direct folder-picker ISO streaming |
 
 ## Quick Usage Examples
 
@@ -71,6 +73,20 @@ brew bundle --file=./scripts/macos/Brewfile.server
 # From a workstation connected to an Android device over USB or Wireless ADB
 ./scripts/android/adb-device-audit.sh
 ./scripts/android/adb-device-audit.sh -s 192.168.1.50:5555
+```
+
+### Interactive OS Images Portal (Local Zero-CORS Folder Streaming)
+
+`[NON-ROOT]`
+```powershell
+# Windows (PowerShell)
+.\scripts\images-portal.ps1 -OpenBrowser
+```
+
+`[NON-ROOT]`
+```bash
+# Linux / macOS
+./scripts/images-portal.sh --port 8765
 ```
 
 > [!CAUTION]
