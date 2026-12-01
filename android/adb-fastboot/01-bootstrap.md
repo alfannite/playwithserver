@@ -1,8 +1,10 @@
 # ADB & Fastboot Bootstrap
 
+> **Inherits from:** [Android Hub](../README.md) (Host ADB / Fastboot / scrcpy)
+
 Host workstation installation, Linux udev rules, USB and Wireless ADB pairing, and Fastboot verification for managing Android devices over command line.
 
-[← Back to Android](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -18,7 +20,7 @@ Host workstation installation, Linux udev rules, USB and Wireless ADB pairing, a
 
 | Requirement | Minimum Specification | Notes |
 | --- | --- | --- |
-| Android OS | Android 11+ for native `adb pair` | Android 8–10 requires USB bootstrap via `adb tcpip 5555` |
+| Android OS | Android 11+ for native `adb pair` | Android 8Ã¢â‚¬â€œ10 requires USB bootstrap via `adb tcpip 5555` |
 | USB Cable | Data-capable USB-C / USB-A | Charge-only cables fail silently without enumerating USB descriptors |
 | Host Platform-Tools | r34.0.0 or newer | Required for modern `fastboot`, `adb pair`, and A/B slot commands |
 | Network (Wireless ADB) | Same L2 subnet, no AP client isolation | Host and device must reach ephemeral TCP ports directly |
@@ -27,7 +29,7 @@ Host workstation installation, Linux udev rules, USB and Wireless ADB pairing, a
 
 Prefer Google's official Platform-Tools release over outdated distribution packages; older `fastboot` binaries fail on dynamic partitions (`super`) and A/B slot metadata.
 
-### Linux (Official Archive — Recommended)
+### Linux (Official Archive Ã¢â‚¬â€ Recommended)
 
 `[ROOT]` (if installing to `/opt`) or `[NON-ROOT]` (installing to `~/.local`)
 
@@ -85,7 +87,8 @@ adb --version
 fastboot --version
 ```
 
-> **Watch out:** Running two different versions of `adb` on the same host (for example, `/usr/bin/adb` from apt alongside Android Studio's SDK `platform-tools/adb`) causes repeated `adb server version (XX) doesn't match this client (YY); killing...` loops and drops active shell sessions. Keep a single `adb` binary in `PATH`.
+> [!WARNING]
+> Running two different versions of `adb` on the same host (for example, `/usr/bin/adb` from apt alongside Android Studio's SDK `platform-tools/adb`) causes repeated `adb server version (XX) doesn't match this client (YY); killing...` loops and drops active shell sessions. Keep a single `adb` binary in `PATH`.
 
 ## Configure Linux udev Rules
 
@@ -127,7 +130,7 @@ Windows requires distinct kernel drivers for ADB mode and Fastboot (bootloader) 
 3. Open **Device Manager** (`devmgmt.msc`) and look under **Other devices** for `Android` or `Fastboot` with a warning icon.
 4. Right-click -> **Update driver** -> **Browse my computer** -> **Let me pick from a list** -> **Android Device** -> **Android Bootloader Interface**.
 
-`[ROOT]` (Elevated PowerShell — verify driver binding)
+`[ROOT]` (Elevated PowerShell Ã¢â‚¬â€ verify driver binding)
 
 ```powershell
 Get-PnpDevice | Where-Object { $_.FriendlyName -match 'Android|ADB|Fastboot' } |
@@ -174,6 +177,8 @@ List of devices attached
 adb pair 192.168.1.42:37891
 # Enter pairing code when prompted
 
+> **Inherits from:** [Android Hub](../README.md) (Host ADB / Fastboot / scrcpy)
+
 # Step 2: Connect to the active Wireless debugging daemon port
 adb connect 192.168.1.42:41205
 
@@ -181,7 +186,7 @@ adb connect 192.168.1.42:41205
 adb devices -l
 ```
 
-### Legacy TCP/IP Mode (Android 8–10 or Fixed Port 5555)
+### Legacy TCP/IP Mode (Android 8Ã¢â‚¬â€œ10 or Fixed Port 5555)
 
 Requires an initial USB connection; persists until the device reboots.
 
@@ -198,7 +203,8 @@ adb shell ip -4 -o addr show wlan0
 adb connect 192.168.1.42:5555
 ```
 
-> **Watch out:** `adb tcpip 5555` binds the ADB daemon to `0.0.0.0:5555` on all interfaces without an ephemeral port rotation. Never leave TCP port 5555 open on untrusted public Wi-Fi or corporate guest networks; switch back immediately with `adb usb` when finished.
+> [!WARNING]
+> `adb tcpip 5555` binds the ADB daemon to `0.0.0.0:5555` on all interfaces without an ephemeral port rotation. Never leave TCP port 5555 open on untrusted public Wi-Fi or corporate guest networks; switch back immediately with `adb usb` when finished.
 
 ## Verify Fastboot Connectivity
 

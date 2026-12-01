@@ -1,8 +1,10 @@
 # Linux Common Bootstrap
 
+> **Scope / Inheritance:** **Linux Base Layer** — inherited by all Linux distributions, WSL2, and Termux
+
 Cross-distro first-boot configuration covering host identity, persistent journald logging, NTP time sync, resilient `/etc/fstab` mounts, baseline `sysctl` tuning, and initial SSH access.
 
-[← Back to Linux](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -74,7 +76,8 @@ journalctl --disk-usage
 | `MaxRetentionSec` | Auto-expire old entries | `30day` |
 | `RateLimitBurst` | Prevent chatty daemons from hiding crash logs | `10000` |
 
-> **Watch out:** Never run `rm -rf /var/log/journal/*` to reclaim disk space while `systemd-journald` is running; deleted open file descriptors stay allocated until restart and can corrupt active journal files. Always use `journalctl --vacuum-size=500M` or `journalctl --vacuum-time=7d`.
+> [!WARNING]
+> Never run `rm -rf /var/log/journal/*` to reclaim disk space while `systemd-journald` is running; deleted open file descriptors stay allocated until restart and can corrupt active journal files. Always use `journalctl --vacuum-size=500M` or `journalctl --vacuum-time=7d`.
 
 ## Time Synchronization
 
@@ -120,6 +123,8 @@ Use `nofail` on non-root data disks and `x-systemd.automount` on network mounts 
 ```bash
 # /etc/fstab examples
 
+> **Scope / Inheritance:** **Linux Base Layer** — inherited by all Linux distributions, WSL2, and Termux
+
 # Local ext4 data disk (non-blocking if detached)
 UUID=8f9c2a1b-4d3e-4b2a-9f1e-1234567890ab  /srv/data  ext4  defaults,noatime,nofail,x-systemd.device-timeout=15s  0  2
 
@@ -139,7 +144,8 @@ findmnt --verify --verbose
 mount -a
 ```
 
-> **Watch out:** Running `mount -a` alone does not catch syntax errors that break `systemd-fstab-generator` on boot, nor does it refresh generated `.mount` units after editing `/etc/fstab`. Always run `systemctl daemon-reload` and `findmnt --verify` after every `/etc/fstab` change.
+> [!WARNING]
+> Running `mount -a` alone does not catch syntax errors that break `systemd-fstab-generator` on boot, nor does it refresh generated `.mount` units after editing `/etc/fstab`. Always run `systemctl daemon-reload` and `findmnt --verify` after every `/etc/fstab` change.
 
 ## Baseline Kernel Parameters with sysctl
 

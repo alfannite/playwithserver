@@ -1,8 +1,10 @@
 # ADB & Fastboot Toolbelt
 
+> **Inherits from:** [Android Hub](../README.md) (Host ADB / Fastboot / scrcpy)
+
 Reference matrix, installation commands, production flags, and failure modes for core Android device management, display mirroring, telemetry, and flashing tools.
 
-[← Back to Android](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -68,7 +70,8 @@ adb install-multiple -r -d -g base.apk split_config.arm64_v8a.apk split_config.e
 adb exec-out screencap -p > screen.png
 ```
 
-> **Watch out:** Running `adb shell screencap -p > screen.png` instead of `adb exec-out screencap -p > screen.png` silently corrupts binary streams on older ADB implementations because `adb shell` allocates a pseudo-terminal that converts `\n` (`0x0A`) to `\r\n` (`0x0D 0x0A`). Always use `adb exec-out` for binary pipes (`tar`, `screencap`, `dd`).
+> [!WARNING]
+> Running `adb shell screencap -p > screen.png` instead of `adb exec-out screencap -p > screen.png` silently corrupts binary streams on older ADB implementations because `adb shell` allocates a pseudo-terminal that converts `\n` (`0x0A`) to `\r\n` (`0x0D 0x0A`). Always use `adb exec-out` for binary pipes (`tar`, `screencap`, `dd`).
 
 ## fastboot
 
@@ -97,7 +100,8 @@ fastboot boot ./magisk_patched_init_boot.img
 fastboot flash init_boot ./magisk_patched_init_boot.img
 ```
 
-> **Watch out:** On Android 10+ devices with dynamic partitions, certain partitions (`system`, `vendor`, `product`) live inside the `super` partition and cannot be flashed from the hardware bootloader. You must run `fastboot reboot fastboot` to enter **fastbootd** (userspace fastboot, confirmed by `fastboot getvar is-userspace` returning `yes`) before flashing dynamic logical partitions.
+> [!WARNING]
+> On Android 10+ devices with dynamic partitions, certain partitions (`system`, `vendor`, `product`) live inside the `super` partition and cannot be flashed from the hardware bootloader. You must run `fastboot reboot fastboot` to enter **fastbootd** (userspace fastboot, confirmed by `fastboot getvar is-userspace` returning `yes`) before flashing dynamic logical partitions.
 
 ## scrcpy
 
@@ -132,14 +136,15 @@ scrcpy --turn-screen-off --stay-awake --no-audio --max-size=1024 --video-bit-rat
 # High-efficiency HEVC stream over Wireless ADB with low frame rate cap for remote admin
 scrcpy --tcpip=192.168.1.42:5555 --video-codec=h265 --max-fps=15 --max-size=960 --no-audio
 
-# OTG physical USB HID mode (keyboard + mouse without USB debugging enabled — broken screen recovery)
+# OTG physical USB HID mode (keyboard + mouse without USB debugging enabled Ã¢â‚¬â€ broken screen recovery)
 scrcpy --otg
 
 # Record device display and audio directly to host MP4 without showing a mirror window
 scrcpy --no-window --record=session.mp4 --max-size=1280
 ```
 
-> **Watch out:** Android blocks screen capture on apps that set `WindowManager.LayoutParams.FLAG_SECURE` (banking apps, password managers, DRM video, lock screen PIN overlays), rendering a solid black frame in `scrcpy`. This is enforced by SurfaceFlinger on non-rooted devices and cannot be bypassed via `scrcpy` flags.
+> [!WARNING]
+> Android blocks screen capture on apps that set `WindowManager.LayoutParams.FLAG_SECURE` (banking apps, password managers, DRM video, lock screen PIN overlays), rendering a solid black frame in `scrcpy`. This is enforced by SurfaceFlinger on non-rooted devices and cannot be bypassed via `scrcpy` flags.
 
 ## dumpsys
 
@@ -171,7 +176,8 @@ adb shell dumpsys activity top | grep -E 'ACTIVITY|mResumed'
 adb shell dumpsys package com.termux | grep -E 'versionName|userId|granted=true'
 ```
 
-> **Watch out:** `dumpsys` output schemas are not stable across Android API levels or OEM forks (Samsung One UI and Xiaomi HyperOS rename or wrap fields in `thermalservice` and `battery`). Always inspect raw output before hardcoding `awk`/`grep` parsers in monitoring scripts.
+> [!WARNING]
+> `dumpsys` output schemas are not stable across Android API levels or OEM forks (Samsung One UI and Xiaomi HyperOS rename or wrap fields in `thermalservice` and `battery`). Always inspect raw output before hardcoding `awk`/`grep` parsers in monitoring scripts.
 
 ## logcat
 
@@ -200,7 +206,8 @@ adb logcat --pid="$(adb shell pidof -s com.termux)" -v threadtime
 adb logcat -c && adb logcat -v epoch,uid,threadtime -b main,system,crash > repro.log
 ```
 
-> **Watch out:** On Linux/macOS shells (especially `zsh`), unquoted `*:E` or `*:S` triggers shell glob expansion against files in the current directory. Always single-quote filter expressions (`'*:E'`, `'*:S'`). Additionally, the `main` buffer wraps quickly on busy devices; increase buffer size in Developer Options -> Logger buffer sizes (or `adb logcat -G 16M`) during long captures.
+> [!WARNING]
+> On Linux/macOS shells (especially `zsh`), unquoted `*:E` or `*:S` triggers shell glob expansion against files in the current directory. Always single-quote filter expressions (`'*:E'`, `'*:S'`). Additionally, the `main` buffer wraps quickly on busy devices; increase buffer size in Developer Options -> Logger buffer sizes (or `adb logcat -G 16M`) during long captures.
 
 ## pm and cmd package
 
@@ -229,7 +236,8 @@ adb shell pm disable-user --user 0 com.example.bloatware
 adb shell cmd package install-existing com.example.bloatware
 ```
 
-> **Watch out:** `pm uninstall --user 0` does not free `/system` or `/product` storage because those partitions are immutable (`erofs`/`ext4` read-only under dm-verity). Worse, uninstalling core OEM dependencies (such as `com.android.systemui`, carrier provisioning services, or Xiaomi `com.xiaomi.finddevice`) can trigger an immediate SystemUI crash loop requiring a factory reset. Always test with `pm disable-user --user 0` first when unsure.
+> [!WARNING]
+> `pm uninstall --user 0` does not free `/system` or `/product` storage because those partitions are immutable (`erofs`/`ext4` read-only under dm-verity). Worse, uninstalling core OEM dependencies (such as `com.android.systemui`, carrier provisioning services, or Xiaomi `com.xiaomi.finddevice`) can trigger an immediate SystemUI crash loop requiring a factory reset. Always test with `pm disable-user --user 0` first when unsure.
 
 ## aapt2
 
@@ -259,4 +267,5 @@ aapt2 dump badging ./app-release.apk | grep -E 'package:|sdkVersion|targetSdkVer
 aapt2 dump permissions ./app-release.apk
 ```
 
-> **Watch out:** Many modern apps are distributed as `.apkm`, `.xapk`, or `.apks` ZIP bundles containing split APKs rather than standalone `.apk` files. Unzip the archive first and inspect `base.apk` with `aapt2`, then install all required splits together via `adb install-multiple`.
+> [!WARNING]
+> Many modern apps are distributed as `.apkm`, `.xapk`, or `.apks` ZIP bundles containing split APKs rather than standalone `.apk` files. Unzip the archive first and inspect `base.apk` with `aapt2`, then install all required splits together via `adb install-multiple`.

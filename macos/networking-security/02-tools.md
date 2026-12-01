@@ -1,8 +1,10 @@
 # macOS Networking and Security Tools
 
+> **Inherits from:** [macOS Hub](../README.md) (Darwin Packet Filter, scutil, Gatekeeper)
+
 Production CLI reference for `pfctl`, `scutil`, `networksetup`, `lsof`, `nettop`, `socketfilterfw`, `codesign`/`spctl`/`xattr`, `fdesetup`, and macOS egress firewalls.
 
-[← Back to macOS](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -56,7 +58,8 @@ sudo pfctl -a com.local.custom -sr
 sudo pfctl -d
 ```
 
-> **Watch out:** macOS `pfctl -e` increments a reference token (`-E` creates a token, `-X <token>` releases it). System services like AirDrop, Internet Sharing, and Adaptive Firewall also take PF references. Running `pfctl -f /etc/pf.local.conf` without preserving `anchor "com.apple/*"` breaks macOS Internet Sharing, VM bridges, and Continuity features.
+> [!WARNING]
+> macOS `pfctl -e` increments a reference token (`-E` creates a token, `-X <token>` releases it). System services like AirDrop, Internet Sharing, and Adaptive Firewall also take PF references. Running `pfctl -f /etc/pf.local.conf` without preserving `anchor "com.apple/*"` breaks macOS Internet Sharing, VM bridges, and Continuity features.
 
 ## scutil (SystemConfiguration DNS, Proxy, and Hostname)
 
@@ -81,7 +84,8 @@ sudo scutil --set LocalHostName "mac-edge-01"
 sudo scutil --set ComputerName "mac-edge-01"
 ```
 
-> **Watch out:** `dig` and `nslookup` read `/etc/resolv.conf` directly and completely bypass macOS's `mDNSResponder` split-DNS rules (`scutil --dns` scoped resolvers and `/etc/resolver/*`). Always validate real macOS application DNS resolution with `dscacheutil -q host -a name <fqdn>` alongside `scutil --dns`.
+> [!WARNING]
+> `dig` and `nslookup` read `/etc/resolv.conf` directly and completely bypass macOS's `mDNSResponder` split-DNS rules (`scutil --dns` scoped resolvers and `/etc/resolver/*`). Always validate real macOS application DNS resolution with `dscacheutil -q host -a name <fqdn>` alongside `scutil --dns`.
 
 ## networksetup (Interfaces, VLANs, DNS, and Locations)
 
@@ -111,7 +115,8 @@ networksetup -listlocations
 sudo networksetup -switchtolocation "Automatic"
 ```
 
-> **Watch out:** `networksetup -setdnsservers` overwrites the entire DNS list for that service rather than appending. Always pass all desired resolvers in one command, and quote service names containing spaces (e.g., `"USB 10/100/1000 LAN"`).
+> [!WARNING]
+> `networksetup -setdnsservers` overwrites the entire DNS list for that service rather than appending. Always pass all desired resolvers in one command, and quote service names containing spaces (e.g., `"USB 10/100/1000 LAN"`).
 
 ## lsof and nettop (Socket and Per-Process Traffic Inspection)
 
@@ -134,7 +139,8 @@ sudo lsof -nP -i :8080
 nettop -P -L 1 -J bytes_in,bytes_out -t external
 ```
 
-> **Watch out:** Running `lsof` without `sudo` only displays sockets owned by your current UID, silently hiding root daemons (`sshd`, `mDNSResponder`, container runtimes) listening on privileged ports. Always include `-nP` to disable slow reverse DNS and port-name resolution.
+> [!WARNING]
+> Running `lsof` without `sudo` only displays sockets owned by your current UID, silently hiding root daemons (`sshd`, `mDNSResponder`, container runtimes) listening on privileged ports. Always include `-nP` to disable slow reverse DNS and port-name resolution.
 
 ## socketfilterfw (Application Firewall)
 
@@ -158,7 +164,8 @@ sudo "$SFW" --blockapp /Applications/Example.app
 sudo "$SFW" --listapps
 ```
 
-> **Watch out:** `socketfilterfw` operates at the application binary level and evaluates processes by code signature. Unsigned Homebrew binaries rebuilt via `brew upgrade` change their binary hash/ad-hoc signature, which can cause `socketfilterfw` to silently re-block incoming connections until `--unblockapp` is re-run or the binary is signed.
+> [!WARNING]
+> `socketfilterfw` operates at the application binary level and evaluates processes by code signature. Unsigned Homebrew binaries rebuilt via `brew upgrade` change their binary hash/ad-hoc signature, which can cause `socketfilterfw` to silently re-block incoming connections until `--unblockapp` is re-run or the binary is signed.
 
 ## spctl, codesign, and xattr (Gatekeeper and Quarantine)
 
@@ -181,7 +188,8 @@ xattr -lr ~/Downloads/tool-binary
 xattr -dr com.apple.quarantine /Applications/TrustedTool.app
 ```
 
-> **Watch out:** Never disable Gatekeeper globally (`spctl --master-disable`) just to run one unsigned internal CLI. Verify the binary's SHA256 checksum first, then remove `com.apple.quarantine` selectively on that single binary (`xattr -d com.apple.quarantine <path>`).
+> [!WARNING]
+> Never disable Gatekeeper globally (`spctl --master-disable`) just to run one unsigned internal CLI. Verify the binary's SHA256 checksum first, then remove `com.apple.quarantine` selectively on that single binary (`xattr -d com.apple.quarantine <path>`).
 
 ## fdesetup and csrutil (FileVault and SIP)
 
@@ -202,7 +210,8 @@ csrutil status
 csrutil authenticated-root status
 ```
 
-> **Watch out:** `fdesetup authrestart` only bypasses the FileVault pre-boot prompt for a *single* planned reboot and requires entering a Volume Owner password interactively (or via plist). It does not survive an unexpected power loss.
+> [!WARNING]
+> `fdesetup authrestart` only bypasses the FileVault pre-boot prompt for a *single* planned reboot and requires entering a Volume Owner password interactively (or via plist). It does not survive an unexpected power loss.
 
 ## LuLu and Little Snitch (Egress Firewalls)
 
@@ -221,4 +230,5 @@ littlesnitch export-model > ~/littlesnitch-backup.json
 littlesnitch log --last 10m
 ```
 
-> **Watch out:** macOS network extensions (LuLu, Little Snitch, Tailscale, WireGuard, CrowdStrike) require interactive user approval in System Settings -> Privacy & Security (or an MDM `SystemExtensions` profile) on initial install. Installing them blindly over SSH on a headless Mac leaves the filter inactive until approved locally or via Screen Sharing.
+> [!WARNING]
+> macOS network extensions (LuLu, Little Snitch, Tailscale, WireGuard, CrowdStrike) require interactive user approval in System Settings -> Privacy & Security (or an MDM `SystemExtensions` profile) on initial install. Installing them blindly over SSH on a headless Mac leaves the filter inactive until approved locally or via Screen Sharing.

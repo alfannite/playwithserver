@@ -1,16 +1,16 @@
 # Automation Scripts Index
 
-Production-ready, idempotent-where-possible shell and PowerShell scripts referenced across the platform guides.
+Production-ready, idempotent-where-possible shell and PowerShell scripts referenced across the OS runbooks, `tips-tricks/`, and `images/` guides.
 
-[← Home](../README.md)
+[← Home](../README.md) | [Tips & Tricks](../tips-tricks/README.md) | [OS Images](../images/README.md)
 
 ## Script Inventory
 
 | Script | Target OS | Safety Tags | Purpose |
 | --- | --- | --- | --- |
-| [linux/rocky-k8s-template.sh](linux/rocky-k8s-template.sh) | Rocky Linux 9 / AlmaLinux 9 / RHEL 9 | `[ROOT]` `[REBOOT]` | Installs EPEL + sysadmin tools + `qemu-guest-agent`, disables swap, loads `overlay`/`br_netfilter`, configures K8s `sysctl`, sets SELinux permissive |
+| [linux/rocky-k8s-template.sh](linux/rocky-k8s-template.sh) | Rocky / Alma / RHEL 9 | `[ROOT]` `[REBOOT]` | Installs EPEL + sysadmin tools + `qemu-guest-agent`, disables swap, loads `overlay`/`br_netfilter`, applies K8s `sysctl`, configures SELinux |
 | [linux/debian-base-bootstrap.sh](linux/debian-base-bootstrap.sh) | Debian 12+ / Ubuntu 22.04+ | `[ROOT]` | Updates apt, installs core ops utilities, configures `chrony` and `unattended-upgrades`, applies safe `sysctl` baseline |
-| [linux/linux-sysprep-template.sh](linux/linux-sysprep-template.sh) | Debian / Ubuntu / RHEL / Rocky VMs | `[ROOT]` `[DESTRUCTIVE]` `[REBOOT]` | Resets `/etc/machine-id`, removes SSH host keys, cleans `cloud-init`, truncates logs, clears bash history before converting VM to template |
+| [linux/linux-sysprep-template.sh](linux/linux-sysprep-template.sh) | Debian / Ubuntu / RHEL / Rocky VMs | `[ROOT]` `[DESTRUCTIVE]` `[REBOOT]` | Resets `/etc/machine-id`, removes SSH host keys, cleans `cloud-init`, truncates logs, clears bash history before template conversion |
 | [linux/firewalld-k8s-ports.sh](linux/firewalld-k8s-ports.sh) | Rocky / Alma / RHEL / Fedora / openSUSE | `[ROOT]` | Opens required Kubernetes/K3s firewalld ports using `--role control-plane` or `--role worker` |
 | [windows/windows-ops-bootstrap.ps1](windows/windows-ops-bootstrap.ps1) | Windows 10/11 / Server with `winget` | `[NON-ROOT]` / `[ROOT]` | Installs PowerShell 7, Git, Windows Terminal, Sysinternals, and essential CLI tools via `winget` |
 | [windows/wsl2-compact-vhdx.ps1](windows/wsl2-compact-vhdx.ps1) | Windows 10/11 with WSL2 | `[ROOT]` `[DESTRUCTIVE]` | Shuts down all WSL instances cleanly and compacts one or all `ext4.vhdx` virtual disks via `Optimize-VHD` or `diskpart` |
@@ -73,4 +73,5 @@ brew bundle --file=./scripts/macos/Brewfile.server
 ./scripts/android/adb-device-audit.sh -s 192.168.1.50:5555
 ```
 
-> **Watch out:** Inspect every script before executing it on a production host. `linux-sysprep-template.sh` deletes SSH host keys and resets `/etc/machine-id`—running it on a live production server rather than a template VM will break SSH host trust and DHCP client leases until regenerated.
+> [!CAUTION]
+> Inspect every script before executing it on a production host. `linux-sysprep-template.sh` deletes SSH host keys and resets `/etc/machine-id`—running it on a live production server rather than a template VM will break SSH host trust and DHCP client leases until regenerated.

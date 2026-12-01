@@ -1,8 +1,10 @@
 # Mobile Networking Toolbelt
 
+> **Inherits from:** [Android Hub](../README.md) (Private DNS, VPN, PCAPdroid, gnirehtet)
+
 Categorized tool matrix, exact installation commands, production flags, and failure modes for PCAPdroid, WireGuard/Tailscale, `gnirehtet`, `adb forward`/`reverse`, Private DNS, `ip`/`ss`, and rooted `tcpdump`.
 
-[← Back to Android](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -54,7 +56,8 @@ curl -s http://127.0.0.1:8080 | wireshark -k -i -
 adb shell am start -e action stop -n com.emanuelef.remote_capture/.activities.CaptureCtrl
 ```
 
-> **Watch out:** Starting with Android 7 (API 24), apps ignore user-installed CA certificates by default (`network_security_config`) unless the app explicitly opts in or is a debug build, and many apps enforce certificate pinning. Non-root `PCAPdroid-mitm` can only decrypt TLS for apps that trust user CAs (browsers, WebViews, debug builds); pinned production apps fail TLS handshakes unless tested on a rooted lab device with certificate unpinning.
+> [!WARNING]
+> Starting with Android 7 (API 24), apps ignore user-installed CA certificates by default (`network_security_config`) unless the app explicitly opts in or is a debug build, and many apps enforce certificate pinning. Non-root `PCAPdroid-mitm` can only decrypt TLS for apps that trust user CAs (browsers, WebViews, debug builds); pinned production apps fail TLS handshakes unless tested on a rooted lab device with certificate unpinning.
 
 ## WireGuard and Tailscale
 
@@ -83,7 +86,8 @@ adb shell dumpsys connectivity | grep -A 12 'VPN' | head -n 30
 adb shell su -c 'wg show'
 ```
 
-> **Watch out:** Android's **Block connections without VPN** setting prevents leaks when WireGuard or Tailscale drops, but it also blocks local RFC1918 LAN traffic (such as LAN SSH to Termux or Wireless ADB) unless **Bypass LAN** / **Allow local network access** is supported and enabled in the VPN client, or the local subnet is explicitly excluded.
+> [!WARNING]
+> Android's **Block connections without VPN** setting prevents leaks when WireGuard or Tailscale drops, but it also blocks local RFC1918 LAN traffic (such as LAN SSH to Termux or Wireless ADB) unless **Bypass LAN** / **Allow local network access** is supported and enabled in the VPN client, or the local subnet is explicitly excluded.
 
 ## gnirehtet
 
@@ -122,7 +126,8 @@ gnirehtet start 1A2B3C4D5E6F
 gnirehtet stop 1A2B3C4D5E6F
 ```
 
-> **Watch out:** On systemd-resolved Linux hosts (Ubuntu, Fedora), `/etc/resolv.conf` points to `127.0.0.53`, which Android cannot reach through `gnirehtet`'s default DNS forwarding unless you explicitly pass public or LAN DNS resolvers with `-d 9.9.9.9,1.1.1.1`.
+> [!WARNING]
+> On systemd-resolved Linux hosts (Ubuntu, Fedora), `/etc/resolv.conf` points to `127.0.0.53`, which Android cannot reach through `gnirehtet`'s default DNS forwarding unless you explicitly pass public or LAN DNS resolvers with `-d 9.9.9.9,1.1.1.1`.
 
 ## adb forward and adb reverse
 
@@ -154,7 +159,8 @@ adb forward --remove tcp:8022
 adb reverse --remove-all
 ```
 
-> **Watch out:** `adb forward` binds strictly to host loopback (`127.0.0.1`), and `adb reverse` binds strictly to device loopback (`127.0.0.1`). If your host dev server binds only to IPv6 (`[::1]:3000`) or a specific LAN IP (`192.168.1.10:3000`), `adb reverse tcp:3000 tcp:3000` returns `Connection refused` until the server binds `127.0.0.1` or `0.0.0.0`.
+> [!WARNING]
+> `adb forward` binds strictly to host loopback (`127.0.0.1`), and `adb reverse` binds strictly to device loopback (`127.0.0.1`). If your host dev server binds only to IPv6 (`[::1]:3000`) or a specific LAN IP (`192.168.1.10:3000`), `adb reverse tcp:3000 tcp:3000` returns `Connection refused` until the server binds `127.0.0.1` or `0.0.0.0`.
 
 ## Private DNS and dumpsys dnsresolver
 
@@ -180,7 +186,8 @@ adb shell dumpsys dnsresolver | grep -E 'NetId|Private DNS|TLS|validation' | hea
 adb shell settings put global private_dns_mode opportunistic
 ```
 
-> **Watch out:** On Android, if an app hardcodes its own DNS-over-HTTPS (DoH) resolver (Chrome Secure DNS, Firefox, Cloudflare 1.1.1.1) or sends raw UDP queries to `8.8.8.8:53` directly instead of calling Android's `getaddrinfo()`, it bypasses Android's Private DNS setting completely. Verify actual egress using PCAPdroid.
+> [!WARNING]
+> On Android, if an app hardcodes its own DNS-over-HTTPS (DoH) resolver (Chrome Secure DNS, Firefox, Cloudflare 1.1.1.1) or sends raw UDP queries to `8.8.8.8:53` directly instead of calling Android's `getaddrinfo()`, it bypasses Android's Private DNS setting completely. Verify actual egress using PCAPdroid.
 
 ## ip and ss
 
@@ -209,7 +216,8 @@ ss -tuln
 ss -tn state established
 ```
 
-> **Watch out:** Running plain `ip route` (without `table all`) on Android almost always prints empty output or only local link routes because Android `netd` places Wi-Fi, cellular, and VPN default routes inside separate numbered policy-routing tables selected by `ip rule` (UID ranges and fwmark). Always use `ip rule show` and `ip route show table all`.
+> [!WARNING]
+> Running plain `ip route` (without `table all`) on Android almost always prints empty output or only local link routes because Android `netd` places Wi-Fi, cellular, and VPN default routes inside separate numbered policy-routing tables selected by `ip rule` (UID ranges and fwmark). Always use `ip rule show` and `ip route show table all`.
 
 ## tcpdump (Rooted Capture)
 
@@ -238,4 +246,5 @@ su -c 'tcpdump -i wlan0 -nn -l "port 53 or port 853"'
 adb exec-out "su -c 'tcpdump -i any -U -s 0 -w - not port 5555'" | wireshark -k -i -
 ```
 
-> **Watch out:** When streaming `tcpdump` over Wireless ADB, always append `not port <adb-port>` (or capture over USB ADB with `adb exec-out`)—otherwise `tcpdump` captures its own ADB output packets in an exponential feedback loop that saturates Wi-Fi immediately.
+> [!WARNING]
+> When streaming `tcpdump` over Wireless ADB, always append `not port <adb-port>` (or capture over USB ADB with `adb exec-out`)Ã¢â‚¬â€otherwise `tcpdump` captures its own ADB output packets in an exponential feedback loop that saturates Wi-Fi immediately.

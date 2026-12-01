@@ -1,8 +1,10 @@
 # macOS Networking and Security Bootstrap
 
+> **Inherits from:** [macOS Hub](../README.md) (Darwin Packet Filter, scutil, Gatekeeper)
+
 Initial network interface configuration, DNS resolver setup, Application Firewall activation, Packet Filter (`pf`) anchor scaffolding, and baseline security posture verification on macOS.
 
-[← Back to macOS](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -59,7 +61,8 @@ sudo networksetup -setsearchdomains "Ethernet" internal.lan
 scutil --dns | head -n 45
 ```
 
-> **Watch out:** macOS ignores `/etc/resolv.conf` for native `mDNSResponder` lookups and overwrites it dynamically from `configd`. Always inspect DNS with `scutil --dns` and configure resolvers via `networksetup` or `/etc/resolver/<domain>` split-DNS files.
+> [!WARNING]
+> macOS ignores `/etc/resolv.conf` for native `mDNSResponder` lookups and overwrites it dynamically from `configd`. Always inspect DNS with `scutil --dns` and configure resolvers via `networksetup` or `/etc/resolver/<domain>` split-DNS files.
 
 ## Enable macOS Application Firewall
 
@@ -121,7 +124,8 @@ EOF
 sudo pfctl -vnf /etc/pf.local.conf
 ```
 
-> **Watch out:** Editing `/etc/pf.conf` directly is reverted by macOS upgrades. Keep custom rules in `/etc/pf.local.conf` and `/etc/pf.anchors/com.local.*`, and load `/etc/pf.local.conf` from a dedicated LaunchDaemon on boot. Always test with `pfctl -vnf` before applying live.
+> [!WARNING]
+> Editing `/etc/pf.conf` directly is reverted by macOS upgrades. Keep custom rules in `/etc/pf.local.conf` and `/etc/pf.anchors/com.local.*`, and load `/etc/pf.local.conf` from a dedicated LaunchDaemon on boot. Always test with `pfctl -vnf` before applying live.
 
 ## Verify SIP, Gatekeeper, and FileVault Baseline
 

@@ -1,8 +1,10 @@
 # Termux Pocket Linux Toolbelt
 
+> **Inherits from:** [Android Hub](../README.md) + [Linux Common](../../linux/common/README.md)
+
 Categorized tool matrix, exact `pkg` installation commands, production flags, and real-world edge cases for running services inside Termux.
 
-[← Back to Android](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -53,7 +55,8 @@ pkg list-installed
 apt autoremove -y && apt clean
 ```
 
-> **Watch out:** Never run `pkg` or `apt` as `root` (e.g., inside `tsu` / `su`) on standard Termux files. Doing so changes ownership of `$PREFIX/var/lib/dpkg` and `$PREFIX/var/cache/apt` to `uid=0`, breaking all subsequent non-root `pkg` commands with `Permission denied`.
+> [!WARNING]
+> Never run `pkg` or `apt` as `root` (e.g., inside `tsu` / `su`) on standard Termux files. Doing so changes ownership of `$PREFIX/var/lib/dpkg` and `$PREFIX/var/cache/apt` to `uid=0`, breaking all subsequent non-root `pkg` commands with `Permission denied`.
 
 ## openssh
 
@@ -85,7 +88,8 @@ sshd
 ss -tnp state established '( sport = :8022 )'
 ```
 
-> **Watch out:** Termux `sshd` does not use `/etc/passwd` or Linux PAM; every SSH login executes as the single Android app UID assigned to `com.termux` (such as `u0_a241`). Any username passed by the client (`ssh foo@ip -p 8022`) is accepted if the key matches `~/.ssh/authorized_keys`.
+> [!WARNING]
+> Termux `sshd` does not use `/etc/passwd` or Linux PAM; every SSH login executes as the single Android app UID assigned to `com.termux` (such as `u0_a241`). Any username passed by the client (`ssh foo@ip -p 8022`) is accepted if the key matches `~/.ssh/authorized_keys`.
 
 ## termux-services
 
@@ -119,7 +123,8 @@ sv down sshd
 sv-disable sshd
 ```
 
-> **Watch out:** Immediately after `pkg install termux-services`, running `sv status sshd` fails with `warning: sshd: unable to open supervise/ok: file does not exist` until you completely close and relaunch the Termux session (so `runsvdir` spawns) or launch `runsvdir -P "$PREFIX/var/service" &` manually.
+> [!WARNING]
+> Immediately after `pkg install termux-services`, running `sv status sshd` fails with `warning: sshd: unable to open supervise/ok: file does not exist` until you completely close and relaunch the Termux session (so `runsvdir` spawns) or launch `runsvdir -P "$PREFIX/var/service" &` manually.
 
 ## proot-distro
 
@@ -153,7 +158,8 @@ proot-distro login alpine -- apk update && proot-distro login alpine -- apk add 
 proot-distro backup debian --output ~/storage/downloads/debian-backup.tar.gz
 ```
 
-> **Watch out:** `proot` intercepts every filesystem syscall via `ptrace`, adding measurable CPU overhead on metadata-heavy workloads (`npm install`, large `git status`, compiling C++). Keep I/O-heavy services native to Termux packages whenever a native Termux package exists, and reserve `proot-distro` for glibc-only binaries or distribution-specific toolchains.
+> [!WARNING]
+> `proot` intercepts every filesystem syscall via `ptrace`, adding measurable CPU overhead on metadata-heavy workloads (`npm install`, large `git status`, compiling C++). Keep I/O-heavy services native to Termux packages whenever a native Termux package exists, and reserve `proot-distro` for glibc-only binaries or distribution-specific toolchains.
 
 ## cloudflared
 
@@ -186,7 +192,8 @@ cloudflared tunnel route dns pocket-node-01 node01.example.com
 cloudflared tunnel --config ~/.cloudflared/config.yml --protocol http2 run pocket-node-01
 ```
 
-> **Watch out:** Many cellular carriers and strict Wi-Fi firewalls throttle or drop long-lived UDP flows, causing `cloudflared` QUIC tunnels to flap with `failed to dial to edge with quic`. Pass `--protocol http2` in your `runit` service script for stable 24/7 operation on mobile networks.
+> [!WARNING]
+> Many cellular carriers and strict Wi-Fi firewalls throttle or drop long-lived UDP flows, causing `cloudflared` QUIC tunnels to flap with `failed to dial to edge with quic`. Pass `--protocol http2` in your `runit` service script for stable 24/7 operation on mobile networks.
 
 ## termux-api
 
@@ -221,7 +228,8 @@ termux-wifi-connectioninfo | jq '{ssid, ip, rssi, link_speed_mbps}'
 termux-notification --id health-alert --title "Node Alert" --content "Battery temp exceeded 42C"
 ```
 
-> **Watch out:** Running any `termux-*` API command when the **Termux:API** F-Droid app is missing, outdated, or force-stopped causes the CLI command to hang indefinitely waiting on an Android broadcast reply. Always wrap `termux-battery-status` and `termux-wifi-connectioninfo` in `timeout 5` inside automated monitoring scripts.
+> [!WARNING]
+> Running any `termux-*` API command when the **Termux:API** F-Droid app is missing, outdated, or force-stopped causes the CLI command to hang indefinitely waiting on an Android broadcast reply. Always wrap `termux-battery-status` and `termux-wifi-connectioninfo` in `timeout 5` inside automated monitoring scripts.
 
 ## tmux
 
@@ -251,4 +259,5 @@ tmux kill-session -t stale-build
 tmux new-session -d -s sync 'rsync -avh --progress ~/data/ user@backup:/srv/phone/'
 ```
 
-> **Watch out:** Do not confuse `tmux` with a proper daemon supervisor. Use `tmux` for interactive sessions, and use `termux-services` (`runit`) for production daemons that must auto-restart after crashes and launch automatically via `Termux:Boot`.
+> [!WARNING]
+> Do not confuse `tmux` with a proper daemon supervisor. Use `tmux` for interactive sessions, and use `termux-services` (`runit`) for production daemons that must auto-restart after crashes and launch automatically via `Termux:Boot`.

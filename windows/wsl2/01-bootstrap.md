@@ -1,8 +1,10 @@
 # WSL2 Bootstrap
 
+> **Inherits from:** [Windows Hub](../README.md) + [Linux Common](../../linux/common/README.md)
+
 First-boot provisioning for Windows Subsystem for Linux 2 (WSL2) on Windows 10/11: enabling the WSL2 kernel and Store distribution engine, configuring global `%USERPROFILE%\.wslconfig`, per-distro `/etc/wsl.conf` with `systemd`, moving distributions to a secondary drive (`D:`), and verifying clock, network, and DNS integration.
 
-[← Back to Windows](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to Windows](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -50,6 +52,8 @@ wsl --list --online
 # Install Debian or Ubuntu 24.04 LTS
 wsl --install -d Debian
 # Or: wsl --install -d Ubuntu-24.04
+
+> **Inherits from:** [Windows Hub](../README.md) + [Linux Common](../../linux/common/README.md)
 
 # List installed distributions, running state, and WSL version
 wsl --list --verbose
@@ -102,7 +106,8 @@ Apply `.wslconfig` changes by shutting down the WSL2 VM completely:
 wsl --shutdown
 ```
 
-> **Watch out:** `networkingMode=mirrored`, `dnsTunneling=true`, `autoProxy=true`, and `firewall=true` require **Windows 11 22H2 (Build 22621+) with WSL 2.0.0+**. On Windows 10, WSL2 silently ignores `networkingMode=mirrored` and stays in NAT mode—check `wsl --version` before relying on mirrored networking features. Also avoid saving `.wslconfig` with Windows PowerShell 5.1 `-Encoding utf8` (which writes a UTF-8 BOM that breaks parsing of the `[wsl2]` header).
+> [!WARNING]
+> `networkingMode=mirrored`, `dnsTunneling=true`, `autoProxy=true`, and `firewall=true` require **Windows 11 22H2 (Build 22621+) with WSL 2.0.0+**. On Windows 10, WSL2 silently ignores `networkingMode=mirrored` and stays in NAT modeÃ¢â‚¬â€check `wsl --version` before relying on mirrored networking features. Also avoid saving `.wslconfig` with Windows PowerShell 5.1 `-Encoding utf8` (which writes a UTF-8 BOM that breaks parsing of the `[wsl2]` header).
 
 ## Per-Distro Configuration with /etc/wsl.conf
 
@@ -142,7 +147,8 @@ wsl --terminate Debian
 wsl -d Debian
 ```
 
-> **Watch out:** Setting `appendWindowsPath=false` speeds up shell startup and prevents accidentally executing Windows `.exe` shims, but breaks launching VS Code (`code .`) or Windows Explorer (`explorer.exe .`) from WSL unless you explicitly add `/mnt/c/Users/<user>/AppData/Local/Programs/Microsoft VS Code/bin` to your Linux `$PATH`.
+> [!WARNING]
+> Setting `appendWindowsPath=false` speeds up shell startup and prevents accidentally executing Windows `.exe` shims, but breaks launching VS Code (`code .`) or Windows Explorer (`explorer.exe .`) from WSL unless you explicitly add `/mnt/c/Users/<user>/AppData/Local/Programs/Microsoft VS Code/bin` to your Linux `$PATH`.
 
 ## Relocate Distro Storage to D Drive
 
@@ -172,7 +178,8 @@ wsl -d Debian -u root -- grep -A2 '^\[user\]' /etc/wsl.conf
 Remove-Item "D:\WSL\Export\debian-clean.tar"
 ```
 
-> **Watch out:** After `wsl --import`, WSL2 resets the default login user to `root` even if your user existed prior to export. Always configure `[user] default=<username>` inside `/etc/wsl.conf` (and restart the distro via `wsl --terminate <Distro>`), otherwise every terminal tab opens as `root`.
+> [!WARNING]
+> After `wsl --import`, WSL2 resets the default login user to `root` even if your user existed prior to export. Always configure `[user] default=<username>` inside `/etc/wsl.conf` (and restart the distro via `wsl --terminate <Distro>`), otherwise every terminal tab opens as `root`.
 
 ## Post-Bootstrap Verification
 

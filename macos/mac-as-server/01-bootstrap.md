@@ -1,8 +1,10 @@
 # Headless Mac Server Bootstrap
 
-First-boot provisioning for a 24/7 headless Mac Mini (Apple Silicon M1–M4 or Intel) covering always-on power policy, SSH Remote Login, Screen Sharing/ARD, HDMI dummy plug setup, Homebrew `Brewfile` reproducibility, and container/VM runtime initialization.
+> **Inherits from:** [macOS Hub](../README.md) -> [System Admin](../system-admin/README.md) & [Networking/Security](../networking-security/README.md)
 
-[← Back to macOS](../README.md) | [Home](../../README.md)
+First-boot provisioning for a 24/7 headless Mac Mini (Apple Silicon M1Ã¢â‚¬â€œM4 or Intel) covering always-on power policy, SSH Remote Login, Screen Sharing/ARD, HDMI dummy plug setup, Homebrew `Brewfile` reproducibility, and container/VM runtime initialization.
+
+[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -20,7 +22,8 @@ Before moving a Mac Mini into a rack or closet, address two physical constraints
 1. **HDMI/DisplayPort EDID Dummy Plug:** Without an attached display (or virtual display), macOS disables hardware GPU acceleration for WindowServer, causing Screen Sharing to fall back to sluggish software rendering, low fixed resolutions, and stalled GUI automation. Plugging a 4K/1080p HDMI EDID emulator (~$5) into the HDMI port keeps Metal acceleration and HiDPI Screen Sharing active at zero monitor power draw.
 2. **Wired Ethernet + UPS:** Connect over gigabit/10GbE Ethernet and configure a static IP or DHCP reservation. Put the Mac Mini on a USB-monitored UPS so macOS executes a clean shutdown before battery exhaustion.
 
-> **Watch out:** On macOS Sequoia (15+) and Sonoma (14+), Apple requires enabling Remote Login or granting Full Disk Access to Terminal locally during initial setup if you plan to configure `systemsetup -setremotelogin on` from a script. Complete the initial Setup Assistant locally (or via temporary monitor) before moving the node headless.
+> [!WARNING]
+> On macOS Sequoia (15+) and Sonoma (14+), Apple requires enabling Remote Login or granting Full Disk Access to Terminal locally during initial setup if you plan to configure `systemsetup -setremotelogin on` from a script. Complete the initial Setup Assistant locally (or via temporary monitor) before moving the node headless.
 
 ## Always-On Power Management Policy
 
@@ -110,7 +113,8 @@ Connect securely over an SSH local port forward without exposing VNC (`5900`) on
 ssh -N -L 15900:127.0.0.1:5900 admin@mac-mini.lan
 ```
 
-> **Watch out:** On macOS 12.1+, `kickstart` can configure ARD permissions and restart the agent, but Apple blocks enabling Screen Sharing *from scratch* solely via SSH for security reasons unless a local user (or MDM profile) has previously enabled Screen Sharing / Remote Management in System Settings -> General -> Sharing.
+> [!WARNING]
+> On macOS 12.1+, `kickstart` can configure ARD permissions and restart the agent, but Apple blocks enabling Screen Sharing *from scratch* solely via SSH for security reasons unless a local user (or MDM profile) has previously enabled Screen Sharing / Remote Management in System Settings -> General -> Sharing.
 
 ## Reproducible Provisioning with Homebrew Brewfile
 

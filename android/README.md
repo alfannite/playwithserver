@@ -2,33 +2,32 @@
 
 Operational field manual for administering Android devices via ADB/Fastboot, turning spare phones into 24/7 Termux Linux servers, managing Root/Shizuku privileges, and running mobile networking/VPN tools.
 
-[← Home](../README.md)
+[← Home](../README.md) | [Android Tips & Tricks](../tips-tricks/android/README.md) | [Android Images](../images/android/README.md)
 
 ## Variant Guides
 
-| Variant | Target Scope | 01 Bootstrap | 02 Tools | 03 Tips & Tricks | 04 Hardening | 05 Troubleshooting |
+| Variant | Target Scope | Bootstrap | Tools | Hardening | Troubleshooting | Tips |
 | --- | --- | --- | --- | --- | --- | --- |
-| `adb-fastboot` | Wireless ADB, `scrcpy`, `dumpsys`, `logcat`, safe user-0 debloat, A/B slot flashing | [Bootstrap](adb-fastboot/01-bootstrap.md) | [Tools](adb-fastboot/02-tools.md) | [Tips & Tricks](adb-fastboot/03-tips-tricks.md) | [Hardening](adb-fastboot/04-hardening.md) | [Troubleshooting](adb-fastboot/05-troubleshooting.md) |
-| `termux-linux` | F-Droid Termux, OpenSSH, `proot-distro`, `termux-services`, wake-lock, `cloudflared` | [Bootstrap](termux-linux/01-bootstrap.md) | [Tools](termux-linux/02-tools.md) | [Tips & Tricks](termux-linux/03-tips-tricks.md) | [Hardening](termux-linux/04-hardening.md) | [Troubleshooting](termux-linux/05-troubleshooting.md) |
-| `root-shizuku-ops` | Shizuku non-root ops, Magisk/KernelSU, ACC 50-60% battery cap, `iptables`/firewall | [Bootstrap](root-shizuku-ops/01-bootstrap.md) | [Tools](root-shizuku-ops/02-tools.md) | [Tips & Tricks](root-shizuku-ops/03-tips-tricks.md) | [Hardening](root-shizuku-ops/04-hardening.md) | [Troubleshooting](root-shizuku-ops/05-troubleshooting.md) |
-| `mobile-networking` | PCAPdroid capture, WireGuard/Tailscale exit node, `gnirehtet`, Private DNS (DoT) | [Bootstrap](mobile-networking/01-bootstrap.md) | [Tools](mobile-networking/02-tools.md) | [Tips & Tricks](mobile-networking/03-tips-tricks.md) | [Hardening](mobile-networking/04-hardening.md) | [Troubleshooting](mobile-networking/05-troubleshooting.md) |
+| `adb-fastboot` | Wireless ADB, `scrcpy`, `dumpsys`, `logcat`, user-0 debloat, A/B | [01 Bootstrap](adb-fastboot/01-bootstrap.md) | [02 Tools](adb-fastboot/02-tools.md) | [03 Hardening](adb-fastboot/03-hardening.md) | [04 Troubleshooting](adb-fastboot/04-troubleshooting.md) | [ADB Tips](../tips-tricks/android/adb-fastboot.md) |
+| `termux-linux` | F-Droid Termux, OpenSSH, `proot-distro`, `runit`, `cloudflared` | [01 Bootstrap](termux-linux/01-bootstrap.md) | [02 Tools](termux-linux/02-tools.md) | [03 Hardening](termux-linux/03-hardening.md) | [04 Troubleshooting](termux-linux/04-troubleshooting.md) | [Termux Tips](../tips-tricks/android/termux.md) |
+| `root-shizuku-ops` | Shizuku `uid=2000`, Magisk/KernelSU, ACC 50–60% cap, `iptables` | [01 Bootstrap](root-shizuku-ops/01-bootstrap.md) | [02 Tools](root-shizuku-ops/02-tools.md) | [03 Hardening](root-shizuku-ops/03-hardening.md) | [04 Troubleshooting](root-shizuku-ops/04-troubleshooting.md) | [Root/Shizuku Tips](../tips-tricks/android/root-shizuku.md) |
+| `mobile-networking` | PCAPdroid, WireGuard/Tailscale, `gnirehtet`, Private DNS | [01 Bootstrap](mobile-networking/01-bootstrap.md) | [02 Tools](mobile-networking/02-tools.md) | [03 Hardening](mobile-networking/03-hardening.md) | [04 Troubleshooting](mobile-networking/04-troubleshooting.md) | [Base Tips](../tips-tricks/android/README.md) |
 
 ## Capability Matrix: Non-Root ADB vs Shizuku vs Termux vs Root
 
-| Capability | Non-Root ADB (USB / Wireless) | Shizuku (`uid=2000` on-device) | Termux (F-Droid, unprivileged) | Root (Magisk / KernelSU, `uid=0`) |
+| Capability | Non-Root ADB | Shizuku (`uid=2000`) | Termux (F-Droid) | Root (`uid=0`) |
 | --- | --- | --- | --- | --- |
 | Requires unlocked bootloader | No | No | No | Yes |
-| Breaks banking / Play Integrity | No | No | No | Often (requires mitigation) |
-| Disable/uninstall bloatware for user 0 | Yes (`pm uninstall --user 0`) | Yes (via Canta / Hail / `rish`) | No | Yes (systemless debloat) |
-| Disable Android 12+ Phantom Process Killer | Yes (`device_config put`) | Yes (via `rish`) | No (must be set via ADB/Shizuku) | Yes |
-| Run SSH server & cron/services | No (ADB shell only) | No | Yes (`sshd` on port >1024, `sv`) | Yes (ports <1024, native chroot) |
-| Bind privileged ports (`< 1024`) | No | No | No (use `8022`, `8080`, or `cloudflared`) | Yes |
-| Hardware battery charge limit (50-60%) | No (unless OEM exposes setting) | No | No | Yes (ACC — Advanced Charging Controller) |
-| Full `iptables`/`nftables` firewall | No (use VPN-based firewall) | No | No | Yes (AFWall+, raw `iptables`/`nft`) |
-| Packet capture (PCAP) | Partial (`tcpdump` unavailable) | No | No | Yes (native `tcpdump` / PCAPdroid root) |
-| True Docker / native kernel namespaces | No | No | No (`proot-distro` uses ptrace, or QEMU) | Only with custom kernel built with cgroups/namespaces |
+| Breaks banking / Play Integrity | No | No | No | Often |
+| Disable/uninstall bloatware (`user 0`) | Yes | Yes (`rish`/Canta/Hail) | No | Yes |
+| Disable Android 12+ Phantom Killer | Yes (`device_config`) | Yes (`rish`) | No (via ADB/Shizuku) | Yes |
+| Run SSH server & cron/services | No | No | Yes (`sshd` port >1024) | Yes (ports <1024, chroot) |
+| Hardware battery charge cap (50–60%) | No | No | No | Yes (ACC) |
+| Full `iptables`/`nftables` firewall | No | No | No | Yes (AFWall+/`iptables`) |
+| Packet capture (PCAP) | Partial | No | No | Yes (`tcpdump` / PCAPdroid root) |
 
-> **Watch out:** Never install Termux from the Google Play Store. The Play Store build is deprecated and incompatible with current Termux package repositories. Always install Termux and `Termux:Boot` from F-Droid or the official GitHub Releases page.
+> [!CAUTION]
+> Never install Termux from the Google Play Store. Always install Termux and `Termux:Boot` from F-Droid or the official GitHub Releases page so signatures and repositories match.
 
 ## Related Scripts
 

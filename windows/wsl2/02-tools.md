@@ -1,8 +1,10 @@
 # WSL2 Administration Tools
 
+> **Inherits from:** [Windows Hub](../README.md) + [Linux Common](../../linux/common/README.md)
+
 Essential Windows-side and Linux-side CLI tools for managing WSL2 instances: `wsl.exe` lifecycle and VHDX control, `usbipd-win` USB device passthrough, `Optimize-VHD` and `diskpart` VHDX compaction, `wslu` Windows interoperability utilities, and Docker Engine inside WSL2.
 
-[← Back to Windows](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to Windows](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -49,7 +51,8 @@ wsl --shutdown
 wsl --manage Debian --set-sparse true
 ```
 
-> **Watch out:** Using `--set-sparse true` (`sparseVhd=true`) can occasionally trigger NTFS fragmentation or data-integrity warnings on older WSL builds (<2.0.9); keep `wsl --update` current and always keep periodic `wsl --export` backups of critical dev environments.
+> [!WARNING]
+> Using `--set-sparse true` (`sparseVhd=true`) can occasionally trigger NTFS fragmentation or data-integrity warnings on older WSL builds (<2.0.9); keep `wsl --update` current and always keep periodic `wsl --export` backups of critical dev environments.
 
 ## USB Passthrough with usbipd-win
 
@@ -86,7 +89,8 @@ dmesg | tail -n 20
 ls -la /dev/ttyUSB* /dev/ttyACM* 2>/dev/null
 ```
 
-> **Watch out:** Attaching a USB device with `usbipd attach --wsl` exclusively disconnects it from Windows until you run `usbipd detach --busid <id>` or unplug it. Never bind/attach your primary USB keyboard, mouse, or USB Ethernet adapter unless you have alternate console access. If a Linux driver (like `ftdi_sio` or `cp210x`) is missing from the default Microsoft WSL2 kernel, check `zgrep CONFIG_USB_SERIAL /proc/config.gz`.
+> [!WARNING]
+> Attaching a USB device with `usbipd attach --wsl` exclusively disconnects it from Windows until you run `usbipd detach --busid <id>` or unplug it. Never bind/attach your primary USB keyboard, mouse, or USB Ethernet adapter unless you have alternate console access. If a Linux driver (like `ftdi_sio` or `cp210x`) is missing from the default Microsoft WSL2 kernel, check `zgrep CONFIG_USB_SERIAL /proc/config.gz`.
 
 ## VHDX Compaction with Optimize-VHD and diskpart
 
@@ -126,7 +130,8 @@ exit
 "@ | diskpart
 ```
 
-> **Watch out:** Always run `wsl --shutdown` and verify `wsl --list --running` reports no active instances before compacting `ext4.vhdx`. Attempting to attach or compact an in-use VHDX fails with `The process cannot access the file because it is being used by another process`, or worse, risks ext4 journal corruption if forced.
+> [!WARNING]
+> Always run `wsl --shutdown` and verify `wsl --list --running` reports no active instances before compacting `ext4.vhdx`. Attempting to attach or compact an in-use VHDX fails with `The process cannot access the file because it is being used by another process`, or worse, risks ext4 journal corruption if forced.
 
 ## Cross-OS Interop Tools wslu and win32yank
 
@@ -154,7 +159,8 @@ cat ~/.ssh/id_ed25519.pub | clip.exe
 powershell.exe -NoProfile -Command Get-Clipboard | tr -d '\r'
 ```
 
-> **Watch out:** Piping into `clip.exe` appends a Windows CRLF (`\r\n`) or preserves UTF-16 assumptions depending on locale, and `powershell.exe -Command Get-Clipboard` outputs `\r\n` line endings that break Linux shell scripts and SSH keys if not stripped with `tr -d '\r'`.
+> [!WARNING]
+> Piping into `clip.exe` appends a Windows CRLF (`\r\n`) or preserves UTF-16 assumptions depending on locale, and `powershell.exe -Command Get-Clipboard` outputs `\r\n` line endings that break Linux shell scripts and SSH keys if not stripped with `tr -d '\r'`.
 
 ## Native Docker Engine Inside WSL2
 
@@ -187,4 +193,5 @@ docker system df
 docker system prune -af --volumes
 ```
 
-> **Watch out:** If you previously installed **Docker Desktop** with WSL2 integration enabled, disable Docker Desktop's integration for this distro (or uninstall Docker Desktop) before installing native `docker-ce`—otherwise Docker Desktop overwrites `/usr/bin/docker` and `/var/run/docker.sock` with its proxy sockets on startup.
+> [!WARNING]
+> If you previously installed **Docker Desktop** with WSL2 integration enabled, disable Docker Desktop's integration for this distro (or uninstall Docker Desktop) before installing native `docker-ce`Ã¢â‚¬â€otherwise Docker Desktop overwrites `/usr/bin/docker` and `/var/run/docker.sock` with its proxy sockets on startup.

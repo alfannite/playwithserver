@@ -1,8 +1,10 @@
 # Elevated Android Toolbelt (Shizuku, Root, ACC & Netfilter)
 
+> **Inherits from:** [Android Hub](../README.md) (Shizuku uid=2000 & Magisk/KernelSU uid=0)
+
 Tool matrix, installation methods, production CLI invocations, and edge-case warnings for Shizuku, Canta/Hail/App Ops, Magisk/KernelSU, ACC, AFWall+, `iptables`/`nftables`, and SELinux utilities.
 
-[← Back to Android](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -52,7 +54,8 @@ rish -c 'dumpsys thermalservice | grep -E "Current status|mValue" | head -n 15'
 rish -c 'pm grant com.example.tool android.permission.WRITE_SECURE_SETTINGS'
 ```
 
-> **Watch out:** Commands run through `rish` execute inside Android's `/system/bin/sh` environment with `uid=2000`, not Termux's `$PATH`. Termux binaries (`jq`, `rg`, `curl`) are not in `rish`'s default path—pipe `rish -c '...'` stdout back into Termux tools on the left/right side of the pipe.
+> [!WARNING]
+> Commands run through `rish` execute inside Android's `/system/bin/sh` environment with `uid=2000`, not Termux's `$PATH`. Termux binaries (`jq`, `rg`, `curl`) are not in `rish`'s default pathÃ¢â‚¬â€pipe `rish -c '...'` stdout back into Termux tools on the left/right side of the pipe.
 
 ## Canta, Hail, and App Ops
 
@@ -81,7 +84,8 @@ rish -c 'cmd appops set com.example.noisyapp WAKE_LOCK ignore'
 rish -c 'cmd appops get com.example.noisyapp'
 ```
 
-> **Watch out:** In Canta, only remove packages tagged **Recommended** unless you have verified dependencies. Packages tagged **Advanced** or **Expert** frequently break VoLTE/IMS calling, WearOS pairing, or OEM lockscreen biometric dialogs. Canta preserves a one-tap **Restore** tab (`cmd package install-existing`) as long as the device still boots.
+> [!WARNING]
+> In Canta, only remove packages tagged **Recommended** unless you have verified dependencies. Packages tagged **Advanced** or **Expert** frequently break VoLTE/IMS calling, WearOS pairing, or OEM lockscreen biometric dialogs. Canta preserves a one-tap **Restore** tab (`cmd package install-existing`) as long as the device still boots.
 
 ## Magisk and ksud CLI
 
@@ -110,7 +114,8 @@ ksud module list
 ksud debug get-sign /data/app/.../base.apk
 ```
 
-> **Watch out:** Enabling Magisk's built-in **Enforce DenyList** disables Zygisk modules for listed apps and hides basic mounts, while third-party **Shamiko** (used with ZygiskNext or Magisk Zygisk) requires **Enforce DenyList** to be turned *off* while keeping target apps *on* the DenyList. Misconfiguring that toggle is the primary cause of failed root hiding.
+> [!WARNING]
+> Enabling Magisk's built-in **Enforce DenyList** disables Zygisk modules for listed apps and hides basic mounts, while third-party **Shamiko** (used with ZygiskNext or Magisk Zygisk) requires **Enforce DenyList** to be turned *off* while keeping target apps *on* the DenyList. Misconfiguring that toggle is the primary cause of failed root hiding.
 
 ## ACC (Advanced Charging Controller)
 
@@ -131,7 +136,7 @@ acc -i
 # Probe all kernel charging switches and identify switches supporting battery idle (bypass) mode
 acc -t
 
-# Set server-grade 50–60% charge window with 40C thermal cutoff and idle mode priority
+# Set server-grade 50Ã¢â‚¬â€œ60% charge window with 40C thermal cutoff and idle mode priority
 acc -s pc=60 rc=50 ct=40 rt=35 prioritize_batt_idle_mode=true
 
 # Force charging to stop immediately for maintenance or temporarily charge to 80% once
@@ -139,7 +144,8 @@ acc -d
 acc -f 80
 ```
 
-> **Watch out:** Not all Android kernels expose a true power-path bypass (`batt_idle`) switch. On devices without hardware bypass support, ACC pauses charging by toggling input suspend—meaning the phone cycles gently between `rc` (50%) and `pc` (60%). Do *not* set `pc` and `rc` only 1–2% apart (e.g., `pc=60 rc=59`) on non-bypass hardware, or you will trigger hundreds of micro-charge cycles per day and wear the battery faster.
+> [!WARNING]
+> Not all Android kernels expose a true power-path bypass (`batt_idle`) switch. On devices without hardware bypass support, ACC pauses charging by toggling input suspendÃ¢â‚¬â€meaning the phone cycles gently between `rc` (50%) and `pc` (60%). Do *not* set `pc` and `rc` only 1Ã¢â‚¬â€œ2% apart (e.g., `pc=60 rc=59`) on non-bypass hardware, or you will trigger hundreds of micro-charge cycles per day and wear the battery faster.
 
 ## AFWall+ and Root iptables/nftables
 
@@ -159,6 +165,8 @@ Per-application Linux netfilter egress filtering using Android's deterministic p
 dumpsys package com.example.tracker | grep -m1 'userId='
 # Example: userId=10248
 
+> **Inherits from:** [Android Hub](../README.md) (Shizuku uid=2000 & Magisk/KernelSU uid=0)
+
 # Inspect active IPv4/IPv6 OUTPUT filter chains (modern -S rule syntax)
 iptables -S OUTPUT
 ip6tables -S OUTPUT
@@ -171,7 +179,8 @@ ip6tables -I OUTPUT 1 -m owner --uid-owner 10248 -j REJECT
 nft list ruleset 2>/dev/null | head -n 60
 ```
 
-> **Watch out:** Android creates both IPv4 and IPv6 connections (especially on cellular networks where IPv6 is primary). Blocking an app with `iptables` alone while ignoring `ip6tables` allows the app to bypass the firewall silently over IPv6. Always enable **IPv6 support** in AFWall+ Preferences -> Binaries -> IPv6 support, or apply dual-stack rules.
+> [!WARNING]
+> Android creates both IPv4 and IPv6 connections (especially on cellular networks where IPv6 is primary). Blocking an app with `iptables` alone while ignoring `ip6tables` allows the app to bypass the firewall silently over IPv6. Always enable **IPv6 support** in AFWall+ Preferences -> Binaries -> IPv6 support, or apply dual-stack rules.
 
 ## SELinux Inspection Utilities
 
@@ -199,4 +208,5 @@ restorecon -R /data/adb/modules/
 dmesg | grep -i 'avc: denied' | tail -n 30
 ```
 
-> **Watch out:** Running `setenforce 0` disables mandatory access controls globally across every Android sandbox and app process, immediately weakening kernel isolation and tripping integrity checks. Never put `setenforce 0` inside `/data/adb/service.d/` boot scripts; fix the specific file context with `chcon`/`restorecon` or use targeted `magiskpolicy` rules instead.
+> [!WARNING]
+> Running `setenforce 0` disables mandatory access controls globally across every Android sandbox and app process, immediately weakening kernel isolation and tripping integrity checks. Never put `setenforce 0` inside `/data/adb/service.d/` boot scripts; fix the specific file context with `chcon`/`restorecon` or use targeted `magiskpolicy` rules instead.

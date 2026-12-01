@@ -1,8 +1,10 @@
 # macOS System Administration Tools
 
+> **Inherits from:** [macOS Hub](../README.md) (Apple Silicon & Intel Darwin)
+
 Core Darwin/macOS CLI utilities for service management, power control, APFS storage, Time Machine snapshots, unified logging, Spotlight, and diagnostics.
 
-[← Back to macOS](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -67,7 +69,8 @@ launchctl kickstart -k "gui/$(id -u)/com.example.agent"
 launchctl print "gui/$(id -u)/com.example.agent"
 ```
 
-> **Watch out:** `launchctl load` and `launchctl unload` are deprecated and fail unpredictably with `Input/output error (5)` when a plist has wrong ownership or was previously disabled. System daemons in `/Library/LaunchDaemons/` must be owned by `root:wheel` with mode `0644` (`chmod 644`), or `launchctl bootstrap system` rejects them.
+> [!WARNING]
+> `launchctl load` and `launchctl unload` are deprecated and fail unpredictably with `Input/output error (5)` when a plist has wrong ownership or was previously disabled. System daemons in `/Library/LaunchDaemons/` must be owned by `root:wheel` with mode `0644` (`chmod 644`), or `launchctl bootstrap system` rejects them.
 
 ## pmset and caffeinate (Power Management)
 
@@ -92,7 +95,8 @@ caffeinate -ims rsync -aHAX /Volumes/Data/ user@backup:/srv/mac-backup/
 caffeinate -i -w 48210
 ```
 
-> **Watch out:** `pmset -g` shows the profile for the *current* power source only. Always run `pmset -g custom` to inspect AC, Battery, and UPS profiles side by side, and remember that `caffeinate -s` only prevents sleep when connected to AC power.
+> [!WARNING]
+> `pmset -g` shows the profile for the *current* power source only. Always run `pmset -g custom` to inspect AC, Battery, and UPS profiles side by side, and remember that `caffeinate -s` only prevents sleep when connected to AC power.
 
 ## diskutil (APFS and Partition Management)
 
@@ -118,7 +122,8 @@ sudo diskutil apfs resizeContainer disk0s2 0
 sudo diskutil apfs addVolume disk3 APFS "ContainersData"
 ```
 
-> **Watch out:** `diskutil eraseDisk` and `diskutil apfs deleteContainer` are immediately `[DESTRUCTIVE]` with no confirmation prompt. Always confirm the physical vs synthesized disk identifier (`disk0` vs `disk3`) with `diskutil list` immediately prior to execution because macOS reassigns external disk numbers dynamically across reboots and reconnects.
+> [!WARNING]
+> `diskutil eraseDisk` and `diskutil apfs deleteContainer` are immediately `[DESTRUCTIVE]` with no confirmation prompt. Always confirm the physical vs synthesized disk identifier (`disk0` vs `disk3`) with `diskutil list` immediately prior to execution because macOS reassigns external disk numbers dynamically across reboots and reconnects.
 
 ## tmutil (Time Machine and APFS Snapshots)
 
@@ -142,7 +147,8 @@ sudo tmutil addexclusion -p /Users/admin/.colima
 tmutil isexcluded /Users/admin/OrbStack
 ```
 
-> **Watch out:** Local APFS snapshots lock deleted files on disk until thinned, causing `df -h` to report a full root filesystem even after deleting tens of gigabytes of files. `tmutil addexclusion -p` creates a fixed-path exclusion stored in `/Library/Preferences/com.apple.TimeMachine.plist` (requires `[ROOT]`), whereas omitting `-p` writes a sticky `com.apple.metadata:com_apple_backup_excludeItem` xattr that moves with the folder.
+> [!WARNING]
+> Local APFS snapshots lock deleted files on disk until thinned, causing `df -h` to report a full root filesystem even after deleting tens of gigabytes of files. `tmutil addexclusion -p` creates a fixed-path exclusion stored in `/Library/Preferences/com.apple.TimeMachine.plist` (requires `[ROOT]`), whereas omitting `-p` writes a sticky `com.apple.metadata:com_apple_backup_excludeItem` xattr that moves with the folder.
 
 ## log (Unified Logging System)
 
@@ -165,7 +171,8 @@ log stream --style compact --level error --predicate 'sender == "kernel" OR proc
 sudo log collect --last 1h --output /tmp/incident.logarchive
 ```
 
-> **Watch out:** Unified logging censors dynamic strings as `<private>` by default unless a configuration profile enables private data logging or the predicate matches public fields. Additionally, `log show` without `--last` or `--start` scans the entire persisted log store and can take minutes while consuming gigabytes of RAM.
+> [!WARNING]
+> Unified logging censors dynamic strings as `<private>` by default unless a configuration profile enables private data logging or the predicate matches public fields. Additionally, `log show` without `--last` or `--start` scans the entire persisted log store and can take minutes while consuming gigabytes of RAM.
 
 ## defaults (Property List Preferences)
 
@@ -189,7 +196,8 @@ defaults write NSGlobalDomain KeyRepeat -int 2
 defaults delete com.apple.finder AppleShowAllFiles
 ```
 
-> **Watch out:** Editing a `.plist` file directly with `vim` or `sed` is silently overwritten by `cfprefsd`, which caches preferences in memory. Always modify preferences via `defaults` (which notifies `cfprefsd`), or run `killall cfprefsd` after modifying raw files with `PlistBuddy`.
+> [!WARNING]
+> Editing a `.plist` file directly with `vim` or `sed` is silently overwritten by `cfprefsd`, which caches preferences in memory. Always modify preferences via `defaults` (which notifies `cfprefsd`), or run `killall cfprefsd` after modifying raw files with `PlistBuddy`.
 
 ## softwareupdate and sysdiagnose
 
@@ -211,7 +219,8 @@ softwareupdate --fetch-full-installer --full-installer-version 15.4
 sudo sysdiagnose -u -f /tmp/
 ```
 
-> **Watch out:** Running `softwareupdate --install` on Apple Silicon requires Volume Owner credentials (a Secure Token / Bootstrap Token user password) for major and minor macOS point releases, which breaks unattended SSH updates unless MDM manages updates or credentials are supplied interactively.
+> [!WARNING]
+> Running `softwareupdate --install` on Apple Silicon requires Volume Owner credentials (a Secure Token / Bootstrap Token user password) for major and minor macOS point releases, which breaks unattended SSH updates unless MDM manages updates or credentials are supplied interactively.
 
 ## mdutil (Spotlight Indexing Control)
 
@@ -231,4 +240,5 @@ sudo mdutil -d /Volumes/NVMe-VMs
 sudo mdutil -E /
 ```
 
-> **Watch out:** Disabling Spotlight globally on `/` (`sudo mdutil -a -i off`) also breaks macOS Mail search, Finder tag queries, and several System Settings search panels. On servers, exclude high-churn external data volumes individually (`mdutil -i off /Volumes/<name>`) or drop an empty `.metadata_never_index` file at the volume root.
+> [!WARNING]
+> Disabling Spotlight globally on `/` (`sudo mdutil -a -i off`) also breaks macOS Mail search, Finder tag queries, and several System Settings search panels. On servers, exclude high-churn external data volumes individually (`mdutil -i off /Volumes/<name>`) or drop an empty `.metadata_never_index` file at the volume root.

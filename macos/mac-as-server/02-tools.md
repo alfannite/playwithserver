@@ -1,8 +1,10 @@
 # Headless Mac Server Tools
 
+> **Inherits from:** [macOS Hub](../README.md) -> [System Admin](../system-admin/README.md) & [Networking/Security](../networking-security/README.md)
+
 Operational toolset for running Docker, Kubernetes, Linux/macOS VMs, remote access, storage monitoring, and declarative provisioning on a 24/7 Mac Mini server.
 
-[← Back to macOS](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -52,7 +54,8 @@ orb start
 orb stop
 ```
 
-> **Watch out:** OrbStack runs inside a user session (`gui/<uid>`), not as a root `LaunchDaemon`. On a headless Mac Mini after an unattended reboot, OrbStack will not auto-start until the user session logs in—either pair with a non-FileVault auto-login + screen lock strategy or use a `LaunchDaemon`-managed service if containers must start before GUI login.
+> [!WARNING]
+> OrbStack runs inside a user session (`gui/<uid>`), not as a root `LaunchDaemon`. On a headless Mac Mini after an unattended reboot, OrbStack will not auto-start until the user session logs inÃ¢â‚¬â€either pair with a non-FileVault auto-login + screen lock strategy or use a `LaunchDaemon`-managed service if containers must start before GUI login.
 
 ## Colima (Open-Source Headless Docker/K8s Runtime)
 
@@ -83,12 +86,13 @@ brew services start colima
 | Criteria | OrbStack | Colima |
 | :--- | :--- | :--- |
 | License | Free for personal/homelab; commercial license for business | 100% MIT open-source |
-| Idle RAM / CPU | Very low (~200–400 MB dynamic memory ballooning) | Fixed VM allocation (`--memory`) |
+| Idle RAM / CPU | Very low (~200Ã¢â‚¬â€œ400 MB dynamic memory ballooning) | Fixed VM allocation (`--memory`) |
 | File I/O Speed | Excellent (custom VirtioFS + caching) | Fast (`--vm-type vz --mount-type virtiofs`) |
 | Headless Automation | Good via `orb` CLI (requires user GUI session) | Excellent pure CLI + `brew services` |
 | Docker Desktop Parity | Drop-in socket, `.orb.local` domains, K8s toggle | Drop-in Docker/containerd/k3s via Lima |
 
-> **Watch out:** Colima defaults to QEMU (`--vm-type qemu`) and `sshfs` on older configs, which delivers poor disk I/O. Always specify `--vm-type vz --mount-type virtiofs` on macOS 13+ Apple Silicon hosts for near-native container bind-mount performance.
+> [!WARNING]
+> Colima defaults to QEMU (`--vm-type qemu`) and `sshfs` on older configs, which delivers poor disk I/O. Always specify `--vm-type vz --mount-type virtiofs` on macOS 13+ Apple Silicon hosts for near-native container bind-mount performance.
 
 ## Lima and Tart (Apple Virtualization Framework VMs)
 
@@ -111,7 +115,8 @@ tart run --no-graphics ci-runner &
 tart ip ci-runner
 ```
 
-> **Watch out:** Apple's macOS EULA and Virtualization.framework enforce a hard limit of **2 concurrent macOS guest VMs** per physical Apple Silicon Mac host (`VZErrorVirtualMachineLimitExceeded`). Linux guest VMs running on Virtualization.framework have no such 2-VM cap.
+> [!WARNING]
+> Apple's macOS EULA and Virtualization.framework enforce a hard limit of **2 concurrent macOS guest VMs** per physical Apple Silicon Mac host (`VZErrorVirtualMachineLimitExceeded`). Linux guest VMs running on Virtualization.framework have no such 2-VM cap.
 
 ## UTM and utmctl (Full GUI and Headless Virtualization)
 
@@ -132,7 +137,8 @@ utmctl ip-address "Ubuntu-Server"
 utmctl stop "Ubuntu-Server"
 ```
 
-> **Watch out:** `utmctl` communicates with the running `UTM.app` GUI process over Apple Events/XPC. On a completely headless Mac without an active user GUI session (or where `UTM.app` is closed), `utmctl` cannot start VMs. Use `lima` or `tart` for strictly headless CLI-only VM orchestration.
+> [!WARNING]
+> `utmctl` communicates with the running `UTM.app` GUI process over Apple Events/XPC. On a completely headless Mac without an active user GUI session (or where `UTM.app` is closed), `utmctl` cannot start VMs. Use `lima` or `tart` for strictly headless CLI-only VM orchestration.
 
 ## brew bundle and brew services
 
@@ -152,7 +158,8 @@ sudo brew services start caddy
 sudo brew services list
 ```
 
-> **Watch out:** Running `sudo brew services start <formula>` places the plist in `/Library/LaunchDaemons/` and runs the service as `root` unless the formula defines a `UserName`. Running `brew services start <formula>` *without* `sudo` places it in `~/Library/LaunchAgents/`, which will **not** start after a headless reboot until that user logs in.
+> [!WARNING]
+> Running `sudo brew services start <formula>` places the plist in `/Library/LaunchDaemons/` and runs the service as `root` unless the formula defines a `UserName`. Running `brew services start <formula>` *without* `sudo` places it in `~/Library/LaunchAgents/`, which will **not** start after a headless reboot until that user logs in.
 
 ## smartmontools and iperf3 (NVMe Health and Throughput)
 
@@ -171,7 +178,8 @@ sudo smartctl -a /dev/disk4
 iperf3 -s -B 192.168.10.50
 ```
 
-> **Watch out:** Cheap USB 3.2 Gen 2 NVMe enclosures (Realtek RTL9210 / JMicron JMS583) frequently block NVMe SMART pass-through and suffer silent bus resets under sustained I/O. Use native Thunderbolt 3/4 or ASM2464PD USB4 enclosures for 24/7 external server storage.
+> [!WARNING]
+> Cheap USB 3.2 Gen 2 NVMe enclosures (Realtek RTL9210 / JMicron JMS583) frequently block NVMe SMART pass-through and suffer silent bus resets under sustained I/O. Use native Thunderbolt 3/4 or ASM2464PD USB4 enclosures for 24/7 external server storage.
 
 ## Tailscale Daemon (Headless Mesh VPN)
 
@@ -191,4 +199,5 @@ tailscale status
 tailscale ping admin-laptop
 ```
 
-> **Watch out:** Do not run the Mac App Store `Tailscale.app` and Homebrew `tailscaled` simultaneously—they conflict on `utun` interfaces and state sockets. For headless 24/7 servers, remove the GUI app and run solely the `tailscaled` system daemon via `sudo brew services start tailscale` or the official standalone macOS `tailscaled` system package.
+> [!WARNING]
+> Do not run the Mac App Store `Tailscale.app` and Homebrew `tailscaled` simultaneouslyÃ¢â‚¬â€they conflict on `utun` interfaces and state sockets. For headless 24/7 servers, remove the GUI app and run solely the `tailscaled` system daemon via `sudo brew services start tailscale` or the official standalone macOS `tailscaled` system package.

@@ -1,8 +1,10 @@
 # Mobile Networking & Traffic Ops Bootstrap
 
+> **Inherits from:** [Android Hub](../README.md) (Private DNS, VPN, PCAPdroid, gnirehtet)
+
 Configuring Android Private DNS (DNS-over-TLS), WireGuard/Tailscale tunnels, PCAPdroid packet inspection, `gnirehtet` USB reverse tethering, and baseline `ip`/`ss` diagnostics.
 
-[← Back to Android](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -19,12 +21,12 @@ Android permits only **one active `VpnService` interface (`tun0`) per user profi
 
 | Tool | Uses `VpnService`? | Coexists with WireGuard/Tailscale? |
 | --- | --- | --- |
-| WireGuard (userspace) / Tailscale | Yes | Mutual exclusion — pick one active VPN |
-| PCAPdroid (non-root mode) | Yes | No — disconnects active VPN |
-| PCAPdroid (root `tcpdump` mode) | No (`[ROOT]`) | Yes — captures alongside active VPN |
-| `gnirehtet` reverse tethering | Yes | No — uses `VpnService` to tunnel IP over ADB |
-| Android Private DNS (DoT) | No (handled by `netd`) | Yes — works natively alongside any VPN |
-| `adb forward` / `adb reverse` | No (ADB daemon socket) | Yes — works regardless of active VPN |
+| WireGuard (userspace) / Tailscale | Yes | Mutual exclusion Ã¢â‚¬â€ pick one active VPN |
+| PCAPdroid (non-root mode) | Yes | No Ã¢â‚¬â€ disconnects active VPN |
+| PCAPdroid (root `tcpdump` mode) | No (`[ROOT]`) | Yes Ã¢â‚¬â€ captures alongside active VPN |
+| `gnirehtet` reverse tethering | Yes | No Ã¢â‚¬â€ uses `VpnService` to tunnel IP over ADB |
+| Android Private DNS (DoT) | No (handled by `netd`) | Yes Ã¢â‚¬â€ works natively alongside any VPN |
+| `adb forward` / `adb reverse` | No (ADB daemon socket) | Yes Ã¢â‚¬â€ works regardless of active VPN |
 
 ## Configure Private DNS (DNS-over-TLS)
 
@@ -54,7 +56,8 @@ adb shell settings get global private_dns_specifier
 adb shell dumpsys dnsresolver | grep -E 'Private DNS|mode=|server=' | head -n 20
 ```
 
-> **Watch out:** Strict `hostname` mode breaks captive-portal login pages on hotel/airport Wi-Fi that hijack plaintext DNS queries to redirect you to a login splash screen. Temporarily switch to `opportunistic` (`settings put global private_dns_mode opportunistic`) or `off` to sign in, then restore `hostname`.
+> [!WARNING]
+> Strict `hostname` mode breaks captive-portal login pages on hotel/airport Wi-Fi that hijack plaintext DNS queries to redirect you to a login splash screen. Temporarily switch to `opportunistic` (`settings put global private_dns_mode opportunistic`) or `off` to sign in, then restore `hostname`.
 
 ## Bootstrap WireGuard and Tailscale
 
@@ -130,7 +133,8 @@ cd "$HOME/.local/share/gnirehtet"
 
 Accept the Android **Connection request (VPN)** dialog on the phone screen once.
 
-> **Watch out:** `gnirehtet` operates at L3/L4 over TCP/UDP relay via `adb reverse`. It does not forward ICMP (`ping` from the phone will not work even when HTTP/HTTPS/DNS work cleanly); always test reverse-tethered connectivity with `curl -I https://example.com` rather than `ping`.
+> [!WARNING]
+> `gnirehtet` operates at L3/L4 over TCP/UDP relay via `adb reverse`. It does not forward ICMP (`ping` from the phone will not work even when HTTP/HTTPS/DNS work cleanly); always test reverse-tethered connectivity with `curl -I https://example.com` rather than `ping`.
 
 ## Verify Network Interfaces and Routes
 

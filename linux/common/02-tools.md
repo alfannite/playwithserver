@@ -1,8 +1,10 @@
 # Linux Common Essential Tools
 
+> **Scope / Inheritance:** **Linux Base Layer** — inherited by all Linux distributions, WSL2, and Termux
+
 Core cross-distro CLI tools for systemd, logging, modern networking, storage, synchronization, and terminal sessions with install commands, high-signal flags, and operational edge cases.
 
-[← Back to Linux](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -48,7 +50,8 @@ systemd-analyze blame | head -n 20
 systemd-analyze critical-chain
 ```
 
-> **Watch out:** Running `systemctl restart` on a unit whose file was modified on disk silently uses the old unit definition until `systemctl daemon-reload` is run. `systemctl edit` reloads automatically on save, while manual edits under `/etc/systemd/system/` do not.
+> [!WARNING]
+> Running `systemctl restart` on a unit whose file was modified on disk silently uses the old unit definition until `systemctl daemon-reload` is run. `systemctl edit` reloads automatically on save, while manual edits under `/etc/systemd/system/` do not.
 
 ### journalctl
 
@@ -68,7 +71,8 @@ journalctl -u nginx -u php8.2-fpm --since "2026-01-15 02:00:00" --until "2026-01
 journalctl --vacuum-size=500M
 ```
 
-> **Watch out:** Non-root users only see their own user journal unless added to the `systemd-journal` group (`usermod -aG systemd-journal opsadmin`). Running `journalctl -u ssh` as an unprivileged user without that group returns an empty output rather than a permission error.
+> [!WARNING]
+> Non-root users only see their own user journal unless added to the `systemd-journal` group (`usermod -aG systemd-journal opsadmin`). Running `journalctl -u ssh` as an unprivileged user without that group returns an empty output rather than a permission error.
 
 ## Modern Networking
 
@@ -101,7 +105,8 @@ ip -c neigh show
 ip -s -s link show dev eth0
 ```
 
-> **Watch out:** Changes made with `ip addr add` or `ip route add` are strictly runtime-only and disappear on reboot or network manager reload. Always persist networking via `netplan`, `nmcli`, `systemd-networkd`, or `/etc/network/interfaces`.
+> [!WARNING]
+> Changes made with `ip addr add` or `ip route add` are strictly runtime-only and disappear on reboot or network manager reload. Always persist networking via `netplan`, `nmcli`, `systemd-networkd`, or `/etc/network/interfaces`.
 
 ### ss (Socket Statistics)
 
@@ -121,7 +126,8 @@ ss -tan '( dport = :443 or sport = :443 )'
 ss -s
 ```
 
-> **Watch out:** Running `ss -tulnp` without root privileges omits the `users:(("process",pid=...))` column for sockets owned by other users. Prefix with `sudo` whenever identifying which daemon holds a port.
+> [!WARNING]
+> Running `ss -tulnp` without root privileges omits the `users:(("process",pid=...))` column for sockets owned by other users. Prefix with `sudo` whenever identifying which daemon holds a port.
 
 ### resolvectl and dig
 
@@ -151,7 +157,8 @@ resolvectl flush-caches
 dig @1.1.1.1 example.com AAAA +short +stats
 ```
 
-> **Watch out:** `dig` queries `/etc/resolv.conf` directly, which on `systemd-resolved` hosts points to `127.0.0.53`. If you query `@8.8.8.8`, you bypass split-DNS and VPN search domains; test both `resolvectl query` and `dig @<dns-server>` to isolate host vs. upstream DNS issues.
+> [!WARNING]
+> `dig` queries `/etc/resolv.conf` directly, which on `systemd-resolved` hosts points to `127.0.0.53`. If you query `@8.8.8.8`, you bypass split-DNS and VPN search domains; test both `resolvectl query` and `dig @<dns-server>` to isolate host vs. upstream DNS issues.
 
 ### tcpdump
 
@@ -178,7 +185,8 @@ tcpdump -i eth0 -nn 'tcp[tcpflags] & (tcp-syn|tcp-rst|tcp-fin) != 0'
 tcpdump -i eth0 -nn -s 0 -C 100 -W 5 -w /tmp/capture.pcap port 443
 ```
 
-> **Watch out:** Capturing on `-i any` uses Linux "cooked" capture headers (`SLL`) and disables promiscuous mode; switch to a specific interface (`-i eth0`) when inspecting VLAN tags (`vlan`) or MAC addresses.
+> [!WARNING]
+> Capturing on `-i any` uses Linux "cooked" capture headers (`SLL`) and disables promiscuous mode; switch to a specific interface (`-i eth0`) when inspecting VLAN tags (`vlan`) or MAC addresses.
 
 ## Storage and Filesystems
 
@@ -200,7 +208,8 @@ findmnt -T /var/lib/docker
 findmnt --verify --verbose
 ```
 
-> **Watch out:** `lsblk` reads cached udev metadata (`FSTYPE`, `UUID`). After `mkfs` or `wipefs`, run `udevadm settle` or pass `lsblk -f` after `partprobe` if fields appear blank.
+> [!WARNING]
+> `lsblk` reads cached udev metadata (`FSTYPE`, `UUID`). After `mkfs` or `wipefs`, run `udevadm settle` or pass `lsblk -f` after `partprobe` if fields appear blank.
 
 ### lvm2 (Logical Volume Manager)
 
@@ -230,7 +239,8 @@ lvextend -r -l +100%FREE /dev/vg_data/lv_app
 lvcreate -s -L 5G -n lv_app_snap /dev/vg_data/lv_app
 ```
 
-> **Watch out:** Classic (thick) LVM snapshots become permanently invalid (`Invalid`) if written data exceeds the allocated snapshot size (`Data%` hits `100%`), which can also freeze or corrupt reads on the snapshot. Monitor `lvs` closely or configure `snapshot_autoextend_threshold = 80` in `/etc/lvm/lvm.conf`.
+> [!WARNING]
+> Classic (thick) LVM snapshots become permanently invalid (`Invalid`) if written data exceeds the allocated snapshot size (`Data%` hits `100%`), which can also freeze or corrupt reads on the snapshot. Monitor `lvs` closely or configure `snapshot_autoextend_threshold = 80` in `/etc/lvm/lvm.conf`.
 
 ### ZFS (`zpool` and `zfs`)
 
@@ -260,7 +270,8 @@ zfs snapshot -r tank/data@2026-01-15
 zfs send -R tank/data@2026-01-15 | ssh backup-host zfs recv -F backup/data
 ```
 
-> **Watch out:** Never let a ZFS pool exceed 80-85% capacity; copy-on-write allocation switches from first-fit to best-fit and fragments severely, degrading write IOPS. Also set `ashift=12` (4K sectors) at `zpool create` time because `ashift` cannot be changed per-vdev later.
+> [!WARNING]
+> Never let a ZFS pool exceed 80-85% capacity; copy-on-write allocation switches from first-fit to best-fit and fragments severely, degrading write IOPS. Also set `ashift=12` (4K sectors) at `zpool create` time because `ashift` cannot be changed per-vdev later.
 
 ## Sync and Terminal Multiplexing
 
@@ -289,7 +300,8 @@ rsync -avz --partial --append-verify --bwlimit=25M /backups/ ops@10.0.0.20:/back
 rsync -aHAX --numeric-ids --delete-delay /srv/app/ /mnt/replica/app/
 ```
 
-> **Watch out:** A trailing slash on the source path (`/srv/data/`) copies the *contents* of the directory, whereas omitting it (`/srv/data`) creates `/dst/data/`. Always run `--dry-run --itemize-changes` (`-ni`) before combining `rsync` with `--delete`.
+> [!WARNING]
+> A trailing slash on the source path (`/srv/data/`) copies the *contents* of the directory, whereas omitting it (`/srv/data`) creates `/dst/data/`. Always run `--dry-run --itemize-changes` (`-ni`) before combining `rsync` with `--delete`.
 
 ### tmux
 
@@ -318,7 +330,8 @@ tmux send-keys -t maint 'journalctl -f -u nginx' C-m
 # Detach cleanly inside tmux: press Ctrl-b then d
 ```
 
-> **Watch out:** If `systemd-logind` has `KillUserProcesses=yes` configured in `/etc/systemd/logind.conf`, detached `tmux` sessions are killed on SSH logout unless user lingering is enabled (`loginctl enable-linger opsadmin`) or the session is launched via `systemd-run --scope --user tmux`.
+> [!WARNING]
+> If `systemd-logind` has `KillUserProcesses=yes` configured in `/etc/systemd/logind.conf`, detached `tmux` sessions are killed on SSH logout unless user lingering is enabled (`loginctl enable-linger opsadmin`) or the session is launched via `systemd-run --scope --user tmux`.
 
 ## Process and Resource Inspection
 
@@ -344,7 +357,8 @@ btop -u 1000
 btop --tty
 ```
 
-> **Watch out:** Leaving `btop` or `htop` running at 100ms refresh inside an idle `tmux` pane on a single-vCPU VM can consume 5-10% CPU continuously due to `/proc` polling. Keep refresh rates at 1000ms or higher on production nodes.
+> [!WARNING]
+> Leaving `btop` or `htop` running at 100ms refresh inside an idle `tmux` pane on a single-vCPU VM can consume 5-10% CPU continuously due to `/proc` polling. Keep refresh rates at 1000ms or higher on production nodes.
 
 ### ncdu (Disk Usage Analyzer)
 
@@ -369,4 +383,5 @@ ncdu -1xo- /var | gzip > /tmp/var-usage.json.gz
 zcat /tmp/var-usage.json.gz | ncdu -f -
 ```
 
-> **Watch out:** Always pass `-x` (one filesystem) when scanning `/`; without it, `ncdu` traverses mounted NFS shares, container overlay mounts, and `/proc/kcore`, stalling the scan or reporting phantom multi-terabyte sizes.
+> [!WARNING]
+> Always pass `-x` (one filesystem) when scanning `/`; without it, `ncdu` traverses mounted NFS shares, container overlay mounts, and `/proc/kcore`, stalling the scan or reporting phantom multi-terabyte sizes.

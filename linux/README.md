@@ -1,23 +1,42 @@
 # Linux Administration Hub
 
-Cross-distro reference hub and command translation table covering systemd, Debian/Ubuntu/Proxmox, RHEL/Rocky/Alma/Fedora, Arch/CachyOS, Alpine, and openSUSE/MicroOS.
+Cross-distro reference hub and inheritance guide covering Linux Base (`common`: systemd, SSH, containers, networking, remote mesh), Debian & derivatives (Ubuntu, Proxmox VE), Red Hat & derivatives (RHEL, Rocky, AlmaLinux, Fedora), Arch & derivatives (CachyOS, EndeavourOS), Alpine, and openSUSE (Leap, Tumbleweed, MicroOS).
 
-[← Home](../README.md)
+[← Home](../README.md) | [Linux Tips & Tricks](../tips-tricks/linux/README.md) | [Linux Images (ISO & Cloud)](../images/linux/README.md)
+
+## Inheritance Hierarchy
+
+```mermaid
+flowchart TD
+    Base["common/ (systemd, sysctl, SSH, containers, mesh, LVM/ZFS)"]
+    Base --> Deb["debian/ (APT, dpkg, AppArmor, ufw)"]
+    Base --> RH["redhat/ (DNF, SELinux, firewalld, tuned)"]
+    Base --> Arch["arch/ (pacman, mkinitcpio, nftables)"]
+    Base --> Alp["alpine/ (OpenRC, apk, musl, lbu)"]
+    Base --> SUSE["suse/ (zypper, snapper, Btrfs)"]
+```
 
 ## Variant Guides
 
-| Variant | Target Distributions | 01 Bootstrap | 02 Tools | 03 Tips & Tricks | 04 Hardening | 05 Troubleshooting |
+| Variant | Target Distributions | Bootstrap | Tools | Hardening | Troubleshooting | Tips & Images |
 | --- | --- | --- | --- | --- | --- | --- |
-| `common` | Any modern Linux (systemd, LVM/ZFS, sysctl, iproute2) | [Bootstrap](common/01-bootstrap.md) | [Tools](common/02-tools.md) | [Tips & Tricks](common/03-tips-tricks.md) | [Hardening](common/04-hardening.md) | [Troubleshooting](common/05-troubleshooting.md) |
-| `debian-family` | Debian 12/13, Ubuntu Server 22.04/24.04, Proxmox VE host | [Bootstrap](debian-family/01-bootstrap.md) | [Tools](debian-family/02-tools.md) | [Tips & Tricks](debian-family/03-tips-tricks.md) | [Hardening](debian-family/04-hardening.md) | [Troubleshooting](debian-family/05-troubleshooting.md) |
-| `rhel-family` | Rocky 9, AlmaLinux 9, RHEL 9, Fedora Server | [Bootstrap](rhel-family/01-bootstrap.md) | [Tools](rhel-family/02-tools.md) | [Tips & Tricks](rhel-family/03-tips-tricks.md) | [Hardening](rhel-family/04-hardening.md) | [Troubleshooting](rhel-family/05-troubleshooting.md) |
-| `arch-family` | Arch Linux, EndeavourOS, CachyOS | [Bootstrap](arch-family/01-bootstrap.md) | [Tools](arch-family/02-tools.md) | [Tips & Tricks](arch-family/03-tips-tricks.md) | [Hardening](arch-family/04-hardening.md) | [Troubleshooting](arch-family/05-troubleshooting.md) |
-| `alpine-minimal` | Alpine Linux (VMs, routers, minimal containers) | [Bootstrap](alpine-minimal/01-bootstrap.md) | [Tools](alpine-minimal/02-tools.md) | [Tips & Tricks](alpine-minimal/03-tips-tricks.md) | [Hardening](alpine-minimal/04-hardening.md) | [Troubleshooting](alpine-minimal/05-troubleshooting.md) |
-| `suse-family` | openSUSE Leap, Tumbleweed, MicroOS | [Bootstrap](suse-family/01-bootstrap.md) | [Tools](suse-family/02-tools.md) | [Tips & Tricks](suse-family/03-tips-tricks.md) | [Hardening](suse-family/04-hardening.md) | [Troubleshooting](suse-family/05-troubleshooting.md) |
+| `common` | Any modern Linux | [01 Bootstrap](common/01-bootstrap.md) | [02 Tools](common/02-tools.md) | [03 Hardening](common/03-hardening.md) | [04 Troubleshooting](common/04-troubleshooting.md) | [Tips](../tips-tricks/linux/README.md) · [Images](../images/linux/README.md) |
+| `debian` | Debian, Ubuntu, Proxmox VE | [01 Bootstrap](debian/01-bootstrap.md) | [02 Tools](debian/02-tools.md) | [03 Hardening](debian/03-hardening.md) | [04 Troubleshooting](debian/04-troubleshooting.md) | [Tips](../tips-tricks/linux/debian/README.md) · [Images](../images/linux/debian/README.md) |
+| `redhat` | RHEL, Rocky, Alma, Fedora | [01 Bootstrap](redhat/01-bootstrap.md) | [02 Tools](redhat/02-tools.md) | [03 Hardening](redhat/03-hardening.md) | [04 Troubleshooting](redhat/04-troubleshooting.md) | [Tips](../tips-tricks/linux/redhat/README.md) · [Images](../images/linux/redhat/README.md) |
+| `arch` | Arch, CachyOS, EndeavourOS | [01 Bootstrap](arch/01-bootstrap.md) | [02 Tools](arch/02-tools.md) | [03 Hardening](arch/03-hardening.md) | [04 Troubleshooting](arch/04-troubleshooting.md) | [Tips](../tips-tricks/linux/arch/README.md) · [Images](../images/linux/arch/README.md) |
+| `alpine` | Alpine VMs, routers, OCI | [01 Bootstrap](alpine/01-bootstrap.md) | [02 Tools](alpine/02-tools.md) | [03 Hardening](alpine/03-hardening.md) | [04 Troubleshooting](alpine/04-troubleshooting.md) | [Tips](../tips-tricks/linux/alpine/README.md) · [Images](../images/linux/alpine/README.md) |
+| `suse` | Leap, Tumbleweed, MicroOS | [01 Bootstrap](suse/01-bootstrap.md) | [02 Tools](suse/02-tools.md) | [03 Hardening](suse/03-hardening.md) | [04 Troubleshooting](suse/04-troubleshooting.md) | [Tips](../tips-tricks/linux/suse/README.md) · [Images](../images/linux/suse/README.md) |
+
+## Core Linux Cross-Distro Topic Modules (`common/`)
+
+- [SSH Mastery](common/ssh-mastery.md) — Ed25519/FIDO2 keys, `ProxyJump`, `ControlMaster`, tunneling, and non-lockout `sshd` hardening
+- [Networking Toolkit](common/networking-toolkit.md) — `iperf3`, `mtr`, `nmap`, `tcpdump`, `dig`/`doggo`, `curl` timing, and `openssl` TLS inspection
+- [Containers Ops](common/containers-ops.md) — Production Docker Engine & rootless Podman Quadlets, log rotation, safe pruning, and Compose healthchecks
+- [Remote Access Mesh](common/remote-access-mesh.md) — Tailscale, raw WireGuard (`wg0`), Cloudflare Tunnel (`cloudflared`), and ZeroTier
 
 ## Cross-Distro Package Manager Translation
 
-| Task | Debian (`apt`) | RHEL (`dnf`) | Arch (`pacman`) | Alpine (`apk`) | openSUSE (`zypper`) |
+| Task | Debian (`apt`) | Red Hat (`dnf`) | Arch (`pacman`) | Alpine (`apk`) | openSUSE (`zypper`) |
 | --- | --- | --- | --- | --- | --- |
 | Refresh metadata | `apt update` | `dnf makecache` | `pacman -Sy` | `apk update` | `zypper ref` |
 | Full upgrade | `apt full-upgrade` | `dnf upgrade` | `pacman -Syu` | `apk upgrade -U` | `zypper dup` / `up` |
@@ -30,11 +49,12 @@ Cross-distro reference hub and command translation table covering systemd, Debia
 | Clean cache | `apt clean` | `dnf clean all` | `paccache -r` | `apk cache clean` | `zypper clean -a` |
 | Lock version | `apt-mark hold` | `dnf versionlock` | `IgnorePkg` | `apk add p=ver` | `zypper al <p>` |
 
-> **Watch out:** Never run `pacman -Sy <pkg>` (partial upgrade) on Arch-family systems; updating the sync database without upgrading the system causes shared library mismatches and can break `pacman` or `glibc` itself. Always use `pacman -Syu <pkg>`.
+> [!WARNING]
+> Never run `pacman -Sy <pkg>` (partial upgrade) on Arch-family systems; updating the sync database without upgrading the system causes shared library mismatches and can break `pacman` or `glibc`. Always use `pacman -Syu <pkg>`.
 
 ## Init, Firewall, Networking, and MAC Comparison
 
-| Subsystem | Debian / Ubuntu | RHEL / Fedora | Arch | Alpine | openSUSE |
+| Subsystem | Debian / Ubuntu | Red Hat / Fedora | Arch | Alpine | openSUSE |
 | --- | --- | --- | --- | --- | --- |
 | Init | `systemd` | `systemd` | `systemd` | `OpenRC` | `systemd` |
 | Firewall | `ufw` / `nft` | `firewalld` | `nft` / `ufw` | `nft` / `awall` | `firewalld` |
@@ -43,12 +63,9 @@ Cross-distro reference hub and command translation table covering systemd, Debia
 | Time sync | `chrony` / `timesyncd` | `chrony` | `timesyncd` / `chrony` | `chrony` | `chrony` |
 | Auto-patch | `unattended-upgrades` | `dnf-automatic` | Manual | Image rebuild | `transactional-update` |
 
-## Related Scripts and Universal Guides
+## Related Scripts
 
 - [scripts/linux/rocky-k8s-template.sh](../scripts/linux/rocky-k8s-template.sh) — Prepare Rocky/Alma 9 VMs for Kubernetes/K3s
 - [scripts/linux/debian-base-bootstrap.sh](../scripts/linux/debian-base-bootstrap.sh) — Standard Debian/Ubuntu server baseline
 - [scripts/linux/linux-sysprep-template.sh](../scripts/linux/linux-sysprep-template.sh) — Reset `machine-id`, SSH host keys, and cloud-init before VM cloning
 - [scripts/linux/firewalld-k8s-ports.sh](../scripts/linux/firewalld-k8s-ports.sh) — Configure `firewalld` for control-plane or worker nodes
-- [universal/cloud-init-images.md](../universal/cloud-init-images.md) — Direct official cloud-init image URLs (`.qcow2`/`.img`, no ISOs) for all major distros
-- [universal/ssh-mastery.md](../universal/ssh-mastery.md) — SSH multiplexing, ProxyJump, and key management
-- [universal/containers-ops.md](../universal/containers-ops.md) — Production Docker and Podman operations

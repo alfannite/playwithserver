@@ -1,8 +1,10 @@
 # macOS System Administration Bootstrap
 
+> **Inherits from:** [macOS Hub](../README.md) (Apple Silicon & Intel Darwin)
+
 First-boot provisioning for macOS (Apple Silicon and Intel) covering Xcode Command Line Tools, Homebrew prefix alignment, shell PATH configuration, NTP time sync, `softwareupdate`, and baseline daemon hygiene.
 
-[← Back to macOS](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -28,10 +30,11 @@ diskutil apfs list
 
 | Architecture | `uname -m` | Homebrew Prefix | Native Binary Path |
 | :--- | :--- | :--- | :--- |
-| Apple Silicon (M1–M4) | `arm64` | `/opt/homebrew` | `/opt/homebrew/bin` |
+| Apple Silicon (M1Ã¢â‚¬â€œM4) | `arm64` | `/opt/homebrew` | `/opt/homebrew/bin` |
 | Intel Mac | `x86_64` | `/usr/local` | `/usr/local/bin` |
 
-> **Watch out:** Running a terminal under Rosetta 2 makes `uname -m` return `x86_64` on Apple Silicon, causing Homebrew and build scripts to target `/usr/local`. Verify native execution with `sysctl -n sysctl.proc_translated` (`0` means native, `1` means Rosetta).
+> [!WARNING]
+> Running a terminal under Rosetta 2 makes `uname -m` return `x86_64` on Apple Silicon, causing Homebrew and build scripts to target `/usr/local`. Verify native execution with `sysctl -n sysctl.proc_translated` (`0` means native, `1` means Rosetta).
 
 ## Xcode Command Line Tools and Rosetta 2
 
@@ -82,10 +85,13 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 # echo 'eval "$(/usr/local/bin/brew shellenv)"' >> ~/.zprofile
 # eval "$(/usr/local/bin/brew shellenv)"
 
+> **Inherits from:** [macOS Hub](../README.md) (Apple Silicon & Intel Darwin)
+
 brew doctor
 ```
 
-> **Watch out:** Non-interactive SSH commands (`ssh host "brew --version"`) invoke `/bin/zsh` without reading `~/.zprofile`, so `/opt/homebrew/bin` is missing from `PATH`. Add `export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"` to `~/.zshenv` if automation tools (Ansible, GitHub Actions, SSH one-liners) invoke Homebrew binaries directly.
+> [!WARNING]
+> Non-interactive SSH commands (`ssh host "brew --version"`) invoke `/bin/zsh` without reading `~/.zprofile`, so `/opt/homebrew/bin` is missing from `PATH`. Add `export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"` to `~/.zshenv` if automation tools (Ansible, GitHub Actions, SSH one-liners) invoke Homebrew binaries directly.
 
 ### Disable Analytics and Auto-Update Surprises `[NON-ROOT]`
 
@@ -120,7 +126,8 @@ brew install \
 | `tar` (bsdtar) | `gtar` | macOS `tar` embeds `._*` AppleDouble metadata unless `COPYFILE_DISABLE=1`. |
 | `rsync` (2.6.9 / openrsync) | `/opt/homebrew/bin/rsync` | Built-in `rsync` lacks `--info=progress2` and modern xattr/ACLs flags. |
 
-> **Watch out:** Do not prepend `/opt/homebrew/opt/coreutils/libexec/gnubin` globally to `PATH` for system accounts or `root`. Apple scripts and third-party installers expect BSD `sed`, `stat`, and `xargs` semantics and will fail silently or corrupt files if shadowed by GNU variants.
+> [!WARNING]
+> Do not prepend `/opt/homebrew/opt/coreutils/libexec/gnubin` globally to `PATH` for system accounts or `root`. Apple scripts and third-party installers expect BSD `sed`, `stat`, and `xargs` semantics and will fail silently or corrupt files if shadowed by GNU variants.
 
 ## System Updates and Time Synchronization
 

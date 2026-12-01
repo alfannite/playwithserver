@@ -1,8 +1,10 @@
 # Termux Pocket Linux Server Bootstrap
 
+> **Inherits from:** [Android Hub](../README.md) + [Linux Common](../../linux/common/README.md)
+
 Deploying a persistent headless Linux server on spare Android hardware using F-Droid Termux, OpenSSH (port 8022), `Termux:Boot`, and Android 12+ background-survival settings.
 
-[← Back to Android](../README.md) | [Home](../../README.md)
+[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -23,7 +25,8 @@ Install Termux and all companion apps strictly from **F-Droid** or the official 
 | `com.termux.boot` | F-Droid / GitHub Releases | Executes `~/.termux/boot/*` scripts automatically after Android boots |
 | `com.termux.api` | F-Droid / GitHub Releases | Exposes battery telemetry, Wi-Fi state, and notifications to CLI scripts |
 
-> **Watch out:** Never install Termux from the Google Play Store. The Play Store build is deprecated, targets a restricted Android SDK version that breaks executable permissions (`W^X` / `execve` restrictions), ships broken repository URLs, and uses a different APK signing key that prevents `Termux:Boot` and `Termux:API` from F-Droid from installing alongside it (`INSTALL_FAILED_SHARED_USER_INCOMPATIBLE`).
+> [!WARNING]
+> Never install Termux from the Google Play Store. The Play Store build is deprecated, targets a restricted Android SDK version that breaks executable permissions (`W^X` / `execve` restrictions), ships broken repository URLs, and uses a different APK signing key that prevents `Termux:Boot` and `Termux:API` from F-Droid from installing alongside it (`INSTALL_FAILED_SHARED_USER_INCOMPATIBLE`).
 
 After installing `Termux:Boot`, open the **Termux:Boot** app once from the Android launcher so Android registers its `BOOT_COMPLETED` broadcast receiver, then exit it.
 
@@ -34,7 +37,7 @@ Launch Termux on the device and select a fast mirror group before upgrading pack
 `[NON-ROOT]` (Termux shell)
 
 ```bash
-# Interactive mirror selector — choose a regional mirror group or Cloudflare/Grimler mirror
+# Interactive mirror selector Ã¢â‚¬â€ choose a regional mirror group or Cloudflare/Grimler mirror
 termux-change-repo
 
 # Update package index and upgrade all preinstalled packages (accept maintainer configs with 'Y' on fresh installs)
@@ -158,7 +161,8 @@ adb shell "/system/bin/device_config get activity_manager max_phantom_processes"
 adb shell dumpsys deviceidle whitelist | grep com.termux
 ```
 
-> **Watch out:** On Android 12 (initial release before 12L), the `set_sync_disabled_for_tests persistent` flag does not exist on early builds; use `until_reboot` or re-apply via Wireless ADB / Shizuku after OS reboots. On OEM skins (Xiaomi HyperOS, Samsung One UI, OnePlus OxygenOS), you must also manually set **App Info -> Battery -> Unrestricted** and enable **Autostart** in OEM Settings.
+> [!WARNING]
+> On Android 12 (initial release before 12L), the `set_sync_disabled_for_tests persistent` flag does not exist on early builds; use `until_reboot` or re-apply via Wireless ADB / Shizuku after OS reboots. On OEM skins (Xiaomi HyperOS, Samsung One UI, OnePlus OxygenOS), you must also manually set **App Info -> Battery -> Unrestricted** and enable **Autostart** in OEM Settings.
 
 ## Configure Autostart via Termux:Boot
 
@@ -188,4 +192,4 @@ EOF
 chmod 700 ~/.termux/boot/00-start-server.sh
 ```
 
-Reboot the phone, wait 30–60 seconds after the lock screen appears (Android must complete boot and unlock credential-encrypted storage—if you set a PIN/password, note that Android File-Based Encryption blocks `Termux:Boot` from reading `~/.termux/boot/` until the first unlock after reboot), then verify SSH connectivity.
+Reboot the phone, wait 30Ã¢â‚¬â€œ60 seconds after the lock screen appears (Android must complete boot and unlock credential-encrypted storageÃ¢â‚¬â€if you set a PIN/password, note that Android File-Based Encryption blocks `Termux:Boot` from reading `~/.termux/boot/` until the first unlock after reboot), then verify SSH connectivity.

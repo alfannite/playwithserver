@@ -1,6 +1,6 @@
 # playwithserver
 
-Cross-platform infrastructure and systems administration field manual covering Linux, Windows, macOS, Android, universal ops tooling, and runnable bootstrap scripts.
+Cross-platform infrastructure and systems administration field manual structured by **OS -> Family -> Derivative** inheritance across Linux, Windows, macOS, Android, dedicated `tips-tricks/`, `images/` (ISO & Cloud-Init QCOW2), and runnable `scripts/`.
 
 [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS%20%7C%20Android-2f4f4f?style=flat-square)](#quick-jump-by-platform)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
@@ -8,99 +8,66 @@ Cross-platform infrastructure and systems administration field manual covering L
 
 ## Quick Jump by Platform
 
-| Platform | Hub | Variants Covered |
+| Section | Hub | Hierarchy / Coverage |
 | --- | --- | --- |
-| Linux | [linux/README.md](linux/README.md) | Common (systemd/LVM/ZFS/sysctl), Debian/Ubuntu/Proxmox, RHEL/Rocky/Alma/Fedora, Arch/CachyOS, Alpine Minimal, openSUSE/MicroOS |
-| Windows | [windows/README.md](windows/README.md) | Windows Server (OpenSSH/Hyper-V/AD/IIS/WinRM), Windows Workstation (PS7/Sysinternals/winget), WSL2 |
-| macOS | [macos/README.md](macos/README.md) | System Admin (`launchd`/`pmset`/`diskutil`), Networking & Security (`pfctl`/`scutil`/SIP/FileVault), Headless Mac Server |
-| Android | [android/README.md](android/README.md) | ADB & Fastboot, Termux Pocket Linux Server, Root & Shizuku Ops, Mobile Networking |
-| Universal | [universal/ssh-mastery.md](universal/ssh-mastery.md) | SSH Mastery, Networking Toolkit, Containers Ops (Docker/Podman), Remote Access Mesh, [Cloud-Init OS Images](universal/cloud-init-images.md) |
-| Scripts | [scripts/README.md](scripts/README.md) | Runnable bootstrap, sysprep, Kubernetes firewall, WSL2 VHDX compaction, headless Mac, and Termux/ADB scripts |
+| **Linux** | [linux/README.md](linux/README.md) | `common/` -> `debian/` (Debian, Ubuntu, Proxmox), `redhat/` (RHEL, Rocky, Alma, Fedora), `arch/` (Arch, CachyOS, EndeavourOS), `alpine/`, `suse/` (Leap, Tumbleweed, MicroOS) |
+| **Windows** | [windows/README.md](windows/README.md) | `server/` (2019–2025), `workstation/` (Win 10/11 Pro), `wsl2/` (inherits Windows + Linux) |
+| **macOS** | [macos/README.md](macos/README.md) | `system-admin/` (`launchd`/`pmset`/APFS), `networking-security/` (`pfctl`/`scutil`/SIP), `mac-as-server/` (24/7 Mac Mini) |
+| **Android** | [android/README.md](android/README.md) | `adb-fastboot/`, `termux-linux/` (inherits Android + Linux), `root-shizuku-ops/`, `mobile-networking/` |
+| **Tips & Tricks** | [tips-tricks/README.md](tips-tricks/README.md) | Dedicated OS-inheriting tips & quirks (`linux/`, `windows/`, `macos/`, `android/` and all derivatives) |
+| **OS Images** | [images/README.md](images/README.md) | Dedicated OS-inheriting catalog for `.iso`, `cloud-init`, `.qcow2`, `.img`, `.raw.xz`, `.vhd`, `.ipsw`, and GSI |
+| **Scripts** | [scripts/README.md](scripts/README.md) | Runnable bootstrap, sysprep, Kubernetes firewall, WSL2 VHDX compaction, headless Mac, and Termux/ADB scripts |
 
 ## Quick Jump by Task
 
 | Operational Task | Direct Reference |
 | --- | --- |
-| Download official cloud-init VM images & install tips | [universal/cloud-init-images.md](universal/cloud-init-images.md) (Debian, Ubuntu, Rocky, Alma, Fedora, AL2023, Arch, Alpine, openSUSE, CoreOS, Flatcar, Talos, Gentoo, Kali, FreeBSD, OpenWrt) |
-| Build a clean Linux VM template (K8s/Proxmox/KVM) | [linux/common/01-bootstrap.md](linux/common/01-bootstrap.md), [scripts/linux/rocky-k8s-template.sh](scripts/linux/rocky-k8s-template.sh), [scripts/linux/linux-sysprep-template.sh](scripts/linux/linux-sysprep-template.sh) |
-| Identify which process owns a listening port | [linux/common/05-troubleshooting.md](linux/common/05-troubleshooting.md), [windows/windows-server/05-troubleshooting.md](windows/windows-server/05-troubleshooting.md), [macos/networking-security/02-tools.md](macos/networking-security/02-tools.md) |
-| Diagnose SELinux, AppArmor, or firewalld/ufw drops | [linux/rhel-family/05-troubleshooting.md](linux/rhel-family/05-troubleshooting.md), [linux/debian-family/05-troubleshooting.md](linux/debian-family/05-troubleshooting.md), [scripts/linux/firewalld-k8s-ports.sh](scripts/linux/firewalld-k8s-ports.sh) |
-| Recover full disks or compact bloated WSL2 `ext4.vhdx` | [linux/common/05-troubleshooting.md](linux/common/05-troubleshooting.md), [windows/wsl2/03-tips-tricks.md](windows/wsl2/03-tips-tricks.md), [scripts/windows/wsl2-compact-vhdx.ps1](scripts/windows/wsl2-compact-vhdx.ps1) |
-| Run 24/7 low-power spare hardware (Mac Mini / Android) | [macos/mac-as-server/01-bootstrap.md](macos/mac-as-server/01-bootstrap.md), [android/termux-linux/01-bootstrap.md](android/termux-linux/01-bootstrap.md), [android/root-shizuku-ops/03-tips-tricks.md](android/root-shizuku-ops/03-tips-tricks.md) |
-| Harden SSH without losing access | [universal/ssh-mastery.md](universal/ssh-mastery.md), [linux/common/04-hardening.md](linux/common/04-hardening.md), [windows/windows-server/04-hardening.md](windows/windows-server/04-hardening.md) |
-| Debug TLS, DNS, latency, or packet drops | [universal/networking-toolkit.md](universal/networking-toolkit.md), [android/mobile-networking/02-tools.md](android/mobile-networking/02-tools.md) |
-| Expose services securely behind CGNAT / NAT | [universal/remote-access-mesh.md](universal/remote-access-mesh.md), [android/termux-linux/03-tips-tricks.md](android/termux-linux/03-tips-tricks.md) |
-| Manage Docker and Podman in production | [universal/containers-ops.md](universal/containers-ops.md), [macos/mac-as-server/02-tools.md](macos/mac-as-server/02-tools.md) |
-| Recover unbootable Linux systems or roll back snapshots | [linux/arch-family/05-troubleshooting.md](linux/arch-family/05-troubleshooting.md), [linux/suse-family/05-troubleshooting.md](linux/suse-family/05-troubleshooting.md) |
+| Download official ISO & Cloud-Init (`qcow2`/`img`/`raw`) images | [images/README.md](images/README.md) · [Linux Images](images/linux/README.md) · [Proxmox Guide](images/linux/debian/proxmox.md) |
+| Browse Tips & Tricks by OS -> Derivative | [tips-tricks/README.md](tips-tricks/README.md) · [Linux](tips-tricks/linux/README.md) · [Windows](tips-tricks/windows/README.md) · [macOS](tips-tricks/macos/README.md) · [Android](tips-tricks/android/README.md) |
+| Build a clean Linux VM template (K8s/Proxmox/KVM) | [linux/common/01-bootstrap.md](linux/common/01-bootstrap.md), [rocky-k8s-template.sh](scripts/linux/rocky-k8s-template.sh), [linux-sysprep-template.sh](scripts/linux/linux-sysprep-template.sh) |
+| Identify which process owns a listening port | [linux/common/04-troubleshooting.md](linux/common/04-troubleshooting.md), [windows/server/04-troubleshooting.md](windows/server/04-troubleshooting.md), [macos/networking-security/02-tools.md](macos/networking-security/02-tools.md) |
+| Diagnose SELinux, AppArmor, or firewalld/ufw drops | [linux/redhat/04-troubleshooting.md](linux/redhat/04-troubleshooting.md), [linux/debian/04-troubleshooting.md](linux/debian/04-troubleshooting.md), [firewalld-k8s-ports.sh](scripts/linux/firewalld-k8s-ports.sh) |
+| Recover full disks or compact bloated WSL2 `ext4.vhdx` | [linux/common/04-troubleshooting.md](linux/common/04-troubleshooting.md), [WSL2 Tips](tips-tricks/windows/wsl2.md), [wsl2-compact-vhdx.ps1](scripts/windows/wsl2-compact-vhdx.ps1) |
+| Run 24/7 low-power spare hardware (Mac Mini / Android) | [Mac Server](macos/mac-as-server/01-bootstrap.md), [Termux Server](android/termux-linux/01-bootstrap.md), [Root/Shizuku Tips](tips-tricks/android/root-shizuku.md) |
+| Harden SSH without losing access | [linux/common/ssh-mastery.md](linux/common/ssh-mastery.md), [linux/common/03-hardening.md](linux/common/03-hardening.md), [windows/server/03-hardening.md](windows/server/03-hardening.md) |
+| Debug TLS, DNS, latency, or packet drops | [linux/common/networking-toolkit.md](linux/common/networking-toolkit.md), [android/mobile-networking/02-tools.md](android/mobile-networking/02-tools.md) |
+| Expose services securely behind CGNAT / NAT | [linux/common/remote-access-mesh.md](linux/common/remote-access-mesh.md), [Termux Tips](tips-tricks/android/termux.md) |
+| Manage Docker and Podman in production | [linux/common/containers-ops.md](linux/common/containers-ops.md), [macos/mac-as-server/02-tools.md](macos/mac-as-server/02-tools.md) |
+| Recover unbootable Linux systems or roll back snapshots | [linux/arch/04-troubleshooting.md](linux/arch/04-troubleshooting.md), [linux/suse/04-troubleshooting.md](linux/suse/04-troubleshooting.md) |
 
 ## Repository Layout
 
-Every `<platform>/<variant>/` directory follows a standardized five-file convention so operational procedures stay predictable across operating systems:
+Every `<os>/<variant>/` runbook directory uses a standardized four-file operational convention (`01`–`04`), while OS-inheriting **Tips & Tricks** and **OS Images** live in dedicated top-level trees:
 
-| File | Scope |
+| Path / File | Scope |
 | --- | --- |
-| `01-bootstrap.md` | First-boot setup, repositories, base packages, time sync, guest agents, and drivers |
-| `02-tools.md` | Categorized tool matrix with exact install commands, high-signal flags, and edge cases |
-| `03-tips-tricks.md` | Non-obvious sysadmin tricks, kernel/OS tuning, workflow shortcuts, and platform quirks |
-| `04-hardening.md` | Production-safe security baselines that preserve Docker, Kubernetes, and SSH workflows |
-| `05-troubleshooting.md` | Symptom-to-diagnostic-to-fix tables, failure workflows, and copy-paste one-liners |
+| `README.md` | Folder landing hub showing inheritance chain & child links |
+| `01-bootstrap.md` | First-boot setup, repositories, base packages, time sync, drivers |
+| `02-tools.md` | Categorized tool matrix, exact install commands, flags, edge cases |
+| `03-hardening.md` | Production-safe security baselines preserving containers & SSH |
+| `04-troubleshooting.md` | Symptom-to-diagnostic-to-fix tables and copy-paste one-liners |
+| `tips-tricks/<os>/` | OS-inheriting tricks (`linux/debian`, `linux/redhat`, `windows/`, etc.) |
+| `images/<os>/` | OS-inheriting `.iso`, `cloud-init`, `.qcow2`, `.img`, `.vhd`, `.ipsw`, GSI |
 
 ```text
 playwithserver/
-├── README.md
-├── CONTRIBUTING.md
-├── LICENSE
+├── README.md, CONTRIBUTING.md, LICENSE
 ├── linux/
-│   ├── README.md
-│   ├── common/                  # 01-05: systemd, journalctl, sysctl, LVM/ZFS/fstab, tmux, rsync, ss/ip
-│   ├── debian-family/           # 01-05: Debian, Ubuntu Server, Proxmox host
-│   ├── rhel-family/             # 01-05: Rocky, Alma, RHEL, Fedora
-│   ├── arch-family/             # 01-05: Arch, EndeavourOS, CachyOS
-│   ├── alpine-minimal/          # 01-05: Alpine Linux & minimal containers
-│   └── suse-family/             # 01-05: openSUSE Leap/Tumbleweed, MicroOS
-├── windows/
-│   ├── README.md
-│   ├── windows-server/          # 01-05: OpenSSH, Hyper-V, WinRM, AD/RSAT, IIS, Storage Spaces
-│   ├── windows-workstation/     # 01-05: PowerShell 7, winget/scoop, Sysinternals, netsh
-│   └── wsl2/                    # 01-05: .wslconfig, mirrored networking, systemd, usbipd, VHDX compact
-├── macos/
-│   ├── README.md
-│   ├── system-admin/            # 01-05: launchd/launchctl, pmset, diskutil/APFS, tmutil, defaults
-│   ├── networking-security/     # 01-05: pfctl, scutil, networksetup, SIP, Gatekeeper, FileVault
-│   └── mac-as-server/           # 01-05: Headless Mac Mini 24/7, Brewfile, OrbStack/Colima, UTM
-├── android/
-│   ├── README.md
-│   ├── adb-fastboot/            # 01-05: Wireless ADB, scrcpy, dumpsys, logcat, user-0 debloat, A/B slots
-│   ├── termux-linux/            # 01-05: F-Droid Termux, openssh, proot-distro, termux-services, cloudflared
-│   ├── root-shizuku-ops/        # 01-05: Shizuku, Magisk/KernelSU, ACC charge limits, iptables
-│   └── mobile-networking/       # 01-05: PCAPdroid, WireGuard/Tailscale, gnirehtet, Private DNS
-├── universal/
-│   ├── cloud-init-images.md
-│   ├── ssh-mastery.md
-│   ├── networking-toolkit.md
-│   ├── containers-ops.md
-│   └── remote-access-mesh.md
-└── scripts/
-    ├── README.md
-    ├── linux/
-    │   ├── rocky-k8s-template.sh
-    │   ├── debian-base-bootstrap.sh
-    │   ├── linux-sysprep-template.sh
-    │   └── firewalld-k8s-ports.sh
-    ├── windows/
-    │   ├── windows-ops-bootstrap.ps1
-    │   └── wsl2-compact-vhdx.ps1
-    ├── macos/
-    │   ├── mac-headless-server.sh
-    │   └── Brewfile.server
-    └── android/
-        ├── termux-pocket-server.sh
-        └── adb-device-audit.sh
+│   ├── common/          # Base Linux + SSH, networking, containers, mesh
+│   ├── debian/          # Debian -> Ubuntu, Proxmox VE
+│   ├── redhat/          # RHEL -> Rocky, AlmaLinux, Fedora
+│   ├── arch/            # Arch -> CachyOS, EndeavourOS
+│   ├── alpine/          # Alpine Linux (OpenRC, musl, lbu)
+│   └── suse/            # openSUSE Leap, Tumbleweed, MicroOS
+├── windows/             # server/, workstation/, wsl2/
+├── macos/               # system-admin/, networking-security/, mac-as-server/
+├── android/             # adb-fastboot/, termux-linux/, root-shizuku-ops/, ...
+├── tips-tricks/         # Dedicated OS -> derivative Tips & Tricks tree
+├── images/              # Dedicated OS -> derivative ISO & Cloud-Init tree
+└── scripts/             # android/, linux/, macos/, windows/
 ```
 
 ## Safety Tags Legend
-
-Every operational command block and destructive procedure uses explicit inline safety tags:
 
 | Tag | Meaning |
 | --- | --- |
@@ -111,7 +78,7 @@ Every operational command block and destructive procedure uses explicit inline s
 
 ## Contributing
 
-Contributions must follow the five-file layout, use modern non-deprecated tooling, include safety tags, and document concrete failure modes with `> **Watch out:**` callouts. See [CONTRIBUTING.md](CONTRIBUTING.md) for formatting standards and pre-PR verification commands.
+Contributions must follow the OS-inheritance layout, use modern non-deprecated tooling, include safety tags, and document concrete failure modes with GitHub alert callouts (`> [!WARNING]`, `> [!CAUTION]`). See [CONTRIBUTING.md](CONTRIBUTING.md) for standards and verification commands.
 
 ## License
 
