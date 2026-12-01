@@ -4,7 +4,7 @@
 
 Deploying a persistent headless Linux server on spare Android hardware using F-Droid Termux, OpenSSH (port 8022), `Termux:Boot`, and Android 12+ background-survival settings.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -37,7 +37,7 @@ Launch Termux on the device and select a fast mirror group before upgrading pack
 `[NON-ROOT]` (Termux shell)
 
 ```bash
-# Interactive mirror selector Ã¢â‚¬â€ choose a regional mirror group or Cloudflare/Grimler mirror
+# Interactive mirror selector — choose a regional mirror group or Cloudflare/Grimler mirror
 termux-change-repo
 
 # Update package index and upgrade all preinstalled packages (accept maintainer configs with 'Y' on fresh installs)
@@ -192,4 +192,4 @@ EOF
 chmod 700 ~/.termux/boot/00-start-server.sh
 ```
 
-Reboot the phone, wait 30Ã¢â‚¬â€œ60 seconds after the lock screen appears (Android must complete boot and unlock credential-encrypted storageÃ¢â‚¬â€if you set a PIN/password, note that Android File-Based Encryption blocks `Termux:Boot` from reading `~/.termux/boot/` until the first unlock after reboot), then verify SSH connectivity.
+Reboot the phone, wait 30–60 seconds after the lock screen appears (Android must complete boot and unlock credential-encrypted storage—if you set a PIN/password, note that Android File-Based Encryption blocks `Termux:Boot` from reading `~/.termux/boot/` until the first unlock after reboot), then verify SSH connectivity.

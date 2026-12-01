@@ -4,7 +4,7 @@
 
 Symptom-to-fix matrix and recovery playbooks for `zypper` solver faults, Btrfs `ENOSPC` snapshot exhaustion, GRUB read-only snapshot rollbacks, MicroOS `transactional-update` failures, SELinux/AppArmor denials, and networking conflicts.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

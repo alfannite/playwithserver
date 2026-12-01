@@ -4,7 +4,7 @@
 
 Production-safe hardening baselines for Arch Linux, EndeavourOS, and CachyOS covering SSH, `nftables`/`ufw`, kernel sysctls, optional AppArmor, and AUR supply-chain hygiene without breaking Docker, Podman, or Kubernetes.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -51,7 +51,7 @@ sudo systemctl reload sshd
 
 ## Firewall Configuration (`nftables` vs `ufw`)
 
-Arch ships `iptables-nft` by default. Choose **one** firewall frontend (`nftables` native or `ufw`)Ã¢â‚¬â€never run `nftables.service`, `ufw.service`, and `firewalld.service` simultaneously.
+Arch ships `iptables-nft` by default. Choose **one** firewall frontend (`nftables` native or `ufw`)—never run `nftables.service`, `ufw.service`, and `firewalld.service` simultaneously.
 
 ### Option A: Native `nftables` (Container-Safe) `[ROOT]`
 

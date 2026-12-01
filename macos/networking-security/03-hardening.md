@@ -4,7 +4,7 @@
 
 Production-safe network and OS security baseline using `pf` anchors, `socketfilterfw`, hardened `sshd_config.d`, kernel sysctl protections, and TLS/code-signing verification without breaking SSH, Tailscale, OrbStack, or Colima.
 
-[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
+[← Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 

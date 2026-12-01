@@ -4,7 +4,7 @@
 
 Production-safe security controls for root access scoping, SELinux enforcement hygiene, AFWall+ egress whitelisting, and module supply-chain safety.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -67,7 +67,7 @@ chcon u:object_r:system_file:s0 /data/adb/service.d/99-server-tuning.sh
 ```
 
 > [!WARNING]
-> Running `setenforce 0` does not merely help your root scriptÃ¢â‚¬â€it disables SELinux mandatory access control for every browser, messaging app, and background service on the device, turning any single app RCE into trivial lateral movement across `/data`.
+> Running `setenforce 0` does not merely help your root script—it disables SELinux mandatory access control for every browser, messaging app, and background service on the device, turning any single app RCE into trivial lateral movement across `/data`.
 
 ## Enforce Per-UID Egress Whitelisting
 
@@ -86,7 +86,7 @@ ip6tables -S | grep -c 'afwall'
 ss -tunp -e | head -n 40
 ```
 
-Enable **AFWall+ -> Preferences -> Experimental -> Fix startup data leak** (writes an early boot script so apps cannot transmit during the 10Ã¢â‚¬â€œ20 seconds before Android launches the AFWall+ app).
+Enable **AFWall+ -> Preferences -> Experimental -> Fix startup data leak** (writes an early boot script so apps cannot transmit during the 10–20 seconds before Android launches the AFWall+ app).
 
 ## Audit Root Modules Before Flashing
 

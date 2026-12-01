@@ -4,7 +4,7 @@
 
 Configuring Android Private DNS (DNS-over-TLS), WireGuard/Tailscale tunnels, PCAPdroid packet inspection, `gnirehtet` USB reverse tethering, and baseline `ip`/`ss` diagnostics.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -21,12 +21,12 @@ Android permits only **one active `VpnService` interface (`tun0`) per user profi
 
 | Tool | Uses `VpnService`? | Coexists with WireGuard/Tailscale? |
 | --- | --- | --- |
-| WireGuard (userspace) / Tailscale | Yes | Mutual exclusion Ã¢â‚¬â€ pick one active VPN |
-| PCAPdroid (non-root mode) | Yes | No Ã¢â‚¬â€ disconnects active VPN |
-| PCAPdroid (root `tcpdump` mode) | No (`[ROOT]`) | Yes Ã¢â‚¬â€ captures alongside active VPN |
-| `gnirehtet` reverse tethering | Yes | No Ã¢â‚¬â€ uses `VpnService` to tunnel IP over ADB |
-| Android Private DNS (DoT) | No (handled by `netd`) | Yes Ã¢â‚¬â€ works natively alongside any VPN |
-| `adb forward` / `adb reverse` | No (ADB daemon socket) | Yes Ã¢â‚¬â€ works regardless of active VPN |
+| WireGuard (userspace) / Tailscale | Yes | Mutual exclusion — pick one active VPN |
+| PCAPdroid (non-root mode) | Yes | No — disconnects active VPN |
+| PCAPdroid (root `tcpdump` mode) | No (`[ROOT]`) | Yes — captures alongside active VPN |
+| `gnirehtet` reverse tethering | Yes | No — uses `VpnService` to tunnel IP over ADB |
+| Android Private DNS (DoT) | No (handled by `netd`) | Yes — works natively alongside any VPN |
+| `adb forward` / `adb reverse` | No (ADB daemon socket) | Yes — works regardless of active VPN |
 
 ## Configure Private DNS (DNS-over-TLS)
 

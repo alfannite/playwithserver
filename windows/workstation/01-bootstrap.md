@@ -4,7 +4,7 @@
 
 First-boot setup for a Windows 10/11 Pro or Enterprise engineering and systems administration workstation: `winget` and `scoop` package managers, PowerShell 7 with PSReadLine and profile scaffolding, Windows Terminal, OpenSSH client with `ssh-agent`, Git, and safe non-destructive debloating that preserves Windows Update, Microsoft Store, Defender, and WSL2.
 
-[Ã¢â€ Â Back to Windows](../README.md) | [Home](../../README.md)
+[← Back to Windows](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -38,7 +38,7 @@ scoop bucket add sysinternals
 ```
 
 > [!WARNING]
-> Never run `scoop` inside an elevated Administrator shell unless passing `-RunAsAdmin` during initial installÃ¢â‚¬â€running scoop as Administrator creates root-owned shims and breaks non-elevated updates. Use `winget` for system-wide installers and `scoop` strictly from a standard user terminal.
+> Never run `scoop` inside an elevated Administrator shell unless passing `-RunAsAdmin` during initial install—running scoop as Administrator creates root-owned shims and breaks non-elevated updates. Use `winget` for system-wide installers and `scoop` strictly from a standard user terminal.
 
 ## PowerShell 7, PSReadLine, and Profile Setup
 
@@ -160,7 +160,7 @@ winget export -o "$env:USERPROFILE\workstation-winget.json" --accept-source-agre
 
 ## Safe Non-Destructive Debloat
 
-Remove consumer bloatware and disable ads/consumer suggestions using supported AppX removal and documented policy keysÃ¢â‚¬â€never run aggressive third-party debloat scripts that rip out `WindowsUpdate`, `Microsoft.WindowsStore`, `SecurityHealth`, or `XboxIdentityProvider` dependencies needed by WSL2/Winget.
+Remove consumer bloatware and disable ads/consumer suggestions using supported AppX removal and documented policy keys—never run aggressive third-party debloat scripts that rip out `WindowsUpdate`, `Microsoft.WindowsStore`, `SecurityHealth`, or `XboxIdentityProvider` dependencies needed by WSL2/Winget.
 
 ### Remove Non-Essential Consumer AppX Packages `[ROOT]`
 
@@ -217,7 +217,7 @@ Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Advertis
 ```
 
 > [!WARNING]
-> Never remove `Microsoft.DesktopAppInstaller`, `Microsoft.VCLibs.*`, `Microsoft.UI.Xaml.*`, or `Microsoft.WindowsStore`Ã¢â‚¬â€doing so breaks `winget`, Windows Terminal updates, and WSL2 Store distribution updates. Avoid scripts that disable the `DiagTrack` or `wuauserv` services, as both can stall cumulative security updates and Windows Defender definition updates.
+> Never remove `Microsoft.DesktopAppInstaller`, `Microsoft.VCLibs.*`, `Microsoft.UI.Xaml.*`, or `Microsoft.WindowsStore`—doing so breaks `winget`, Windows Terminal updates, and WSL2 Store distribution updates. Avoid scripts that disable the `DiagTrack` or `wuauserv` services, as both can stall cumulative security updates and Windows Defender definition updates.
 
 ## Developer Mode, Long Paths, and RSAT
 

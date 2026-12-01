@@ -4,7 +4,7 @@
 
 First-boot provisioning for Enterprise Linux 9 (Rocky 9, AlmaLinux 9, RHEL 9) and Fedora Server covering EPEL/CRB repositories, base utilities, `nmcli` networking, `tuned`, `cockpit`, and `dnf-automatic`.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

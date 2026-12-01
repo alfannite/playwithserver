@@ -4,7 +4,7 @@
 
 Production-safe Enterprise Linux security baseline preserving SELinux Enforcing mode, `firewalld` zone segmentation, system crypto policies, locked-down Cockpit/SSH access, and `auditd` telemetry without breaking containers or Kubernetes.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

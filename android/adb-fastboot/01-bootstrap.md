@@ -4,7 +4,7 @@
 
 Host workstation installation, Linux udev rules, USB and Wireless ADB pairing, and Fastboot verification for managing Android devices over command line.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -20,7 +20,7 @@ Host workstation installation, Linux udev rules, USB and Wireless ADB pairing, a
 
 | Requirement | Minimum Specification | Notes |
 | --- | --- | --- |
-| Android OS | Android 11+ for native `adb pair` | Android 8Ã¢â‚¬â€œ10 requires USB bootstrap via `adb tcpip 5555` |
+| Android OS | Android 11+ for native `adb pair` | Android 8–10 requires USB bootstrap via `adb tcpip 5555` |
 | USB Cable | Data-capable USB-C / USB-A | Charge-only cables fail silently without enumerating USB descriptors |
 | Host Platform-Tools | r34.0.0 or newer | Required for modern `fastboot`, `adb pair`, and A/B slot commands |
 | Network (Wireless ADB) | Same L2 subnet, no AP client isolation | Host and device must reach ephemeral TCP ports directly |
@@ -29,7 +29,7 @@ Host workstation installation, Linux udev rules, USB and Wireless ADB pairing, a
 
 Prefer Google's official Platform-Tools release over outdated distribution packages; older `fastboot` binaries fail on dynamic partitions (`super`) and A/B slot metadata.
 
-### Linux (Official Archive Ã¢â‚¬â€ Recommended)
+### Linux (Official Archive — Recommended)
 
 `[ROOT]` (if installing to `/opt`) or `[NON-ROOT]` (installing to `~/.local`)
 
@@ -130,7 +130,7 @@ Windows requires distinct kernel drivers for ADB mode and Fastboot (bootloader) 
 3. Open **Device Manager** (`devmgmt.msc`) and look under **Other devices** for `Android` or `Fastboot` with a warning icon.
 4. Right-click -> **Update driver** -> **Browse my computer** -> **Let me pick from a list** -> **Android Device** -> **Android Bootloader Interface**.
 
-`[ROOT]` (Elevated PowerShell Ã¢â‚¬â€ verify driver binding)
+`[ROOT]` (Elevated PowerShell — verify driver binding)
 
 ```powershell
 Get-PnpDevice | Where-Object { $_.FriendlyName -match 'Android|ADB|Fastboot' } |
@@ -186,7 +186,7 @@ adb connect 192.168.1.42:41205
 adb devices -l
 ```
 
-### Legacy TCP/IP Mode (Android 8Ã¢â‚¬â€œ10 or Fixed Port 5555)
+### Legacy TCP/IP Mode (Android 8–10 or Fixed Port 5555)
 
 Requires an initial USB connection; persists until the device reboots.
 

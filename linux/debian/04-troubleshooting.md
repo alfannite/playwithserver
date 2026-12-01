@@ -4,7 +4,7 @@
 
 Diagnostic matrix and step-by-step recovery procedures for broken APT/DPKG states, Netplan and bridge failures, UFW/AppArmor blocks, and Proxmox VE cluster or storage issues.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

@@ -4,7 +4,7 @@
 
 Production-safe cross-distro hardening baseline covering OpenSSH, kernel `sysctl` protections, `systemd` service sandboxing, mount flags, and privilege auditing without breaking Docker, Kubernetes, or SSH access.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

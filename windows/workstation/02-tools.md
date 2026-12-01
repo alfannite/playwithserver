@@ -4,7 +4,7 @@
 
 Deep operational guide to high-signal Windows 10/11 Pro/Enterprise CLI and Sysinternals tools: `winget`, `scoop`, `Procmon`, `Process Explorer`, `TCPView`, `Autoruns`, `RAMMap`, `PsExec`, `Handle`, `Sigcheck`, `LiveKd`, `netsh`, and `DISM`/`sfc`.
 
-[Ã¢â€ Â Back to Windows](../README.md) | [Home](../../README.md)
+[← Back to Windows](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -252,7 +252,7 @@ pktmon etl2pcap C:\Temp\nettrace.etl -o C:\Temp\nettrace.pcapng
 ```
 
 > [!WARNING]
-> `netsh trace stop` can take 30Ã¢â‚¬â€œ90 seconds while correlating symbols and flushing buffers; do not kill the terminal early or the `.etl` file will be truncated and unreadable. For quick modern captures on Windows 10 2004+ / 11, `pktmon start --capture --pkt-size 0` followed by `pktmon stop` and `pktmon etl2pcap PktMon.etl` is faster and supports real-time stdout logging (`--log-mode real-time`).
+> `netsh trace stop` can take 30–90 seconds while correlating symbols and flushing buffers; do not kill the terminal early or the `.etl` file will be truncated and unreadable. For quick modern captures on Windows 10 2004+ / 11, `pktmon start --capture --pkt-size 0` followed by `pktmon stop` and `pktmon etl2pcap PktMon.etl` is faster and supports real-time stdout logging (`--log-mode real-time`).
 
 ## OS Image Servicing with DISM and sfc
 
@@ -281,4 +281,4 @@ DISM /Online /Cleanup-Image /StartComponentCleanup
 ```
 
 > [!WARNING]
-> Always run `DISM /Online /Cleanup-Image /RestoreHealth` **before** `sfc /scannow`. `sfc` repairs protected files by copying clean binaries out of WinSxSÃ¢â‚¬â€if WinSxS itself is corrupted, `sfc` reports unfixable errors until DISM repairs the store first.
+> Always run `DISM /Online /Cleanup-Image /RestoreHealth` **before** `sfc /scannow`. `sfc` repairs protected files by copying clean binaries out of WinSxS—if WinSxS itself is corrupted, `sfc` reports unfixable errors until DISM repairs the store first.

@@ -4,7 +4,7 @@
 
 Symptom-to-fix matrix and recovery procedures for root bootloops, `boot` vs `init_boot` mismatches, Shizuku/`rish` failures, ACC charging quirks, AFWall+ lockouts, and SELinux denials.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -31,7 +31,7 @@ Symptom-to-fix matrix and recovery procedures for root bootloops, `boot` vs `ini
 
 ## Recover from a Root Module Bootloop
 
-Use these escalation steps in orderÃ¢â‚¬â€none of them wipe your `/data` user files.
+Use these escalation steps in order—none of them wipe your `/data` user files.
 
 ### Method 1: Hardware Safe Mode (No PC Needed)
 
@@ -54,7 +54,7 @@ adb wait-for-device shell su -c 'touch /data/adb/modules/<bad-module-id>/disable
 
 ### Method 3: Fastboot Stock Boot Override
 
-If ADB never initializes, flash the unmodified stock `init_boot.img` (or `boot.img`) via FastbootÃ¢â‚¬â€this boots stock Android without root so you can inspect backups or switch to the intact A/B slot:
+If ADB never initializes, flash the unmodified stock `init_boot.img` (or `boot.img`) via Fastboot—this boots stock Android without root so you can inspect backups or switch to the intact A/B slot:
 
 `[NON-ROOT]` `[REBOOT]`
 

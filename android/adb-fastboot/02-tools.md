@@ -4,7 +4,7 @@
 
 Reference matrix, installation commands, production flags, and failure modes for core Android device management, display mirroring, telemetry, and flashing tools.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -136,7 +136,7 @@ scrcpy --turn-screen-off --stay-awake --no-audio --max-size=1024 --video-bit-rat
 # High-efficiency HEVC stream over Wireless ADB with low frame rate cap for remote admin
 scrcpy --tcpip=192.168.1.42:5555 --video-codec=h265 --max-fps=15 --max-size=960 --no-audio
 
-# OTG physical USB HID mode (keyboard + mouse without USB debugging enabled Ã¢â‚¬â€ broken screen recovery)
+# OTG physical USB HID mode (keyboard + mouse without USB debugging enabled — broken screen recovery)
 scrcpy --otg
 
 # Record device display and audio directly to host MP4 without showing a mirror window

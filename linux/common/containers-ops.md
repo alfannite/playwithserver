@@ -2,7 +2,7 @@
 
 Production container inspection one-liners, log rotation, safe disk reclamation, rootless Podman/Docker mechanics, and Compose healthchecks.
 
-[â† Linux Common](README.md) | [Linux Hub](../README.md) | [Home](../../README.md)
+[← Linux Common](README.md) | [Linux Hub](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -55,7 +55,7 @@ cat /proc/<PID>/cgroup
 
 ## Log Rotation and Daemon Baseline
 
-By default, Docker's `json-file` logging driver has **no size limit**â€”a noisy service can fill `/` to 100% and crash the host. Configure global log rotation in `/etc/docker/daemon.json` immediately on every Docker host.
+By default, Docker's `json-file` logging driver has **no size limit**—a noisy service can fill `/` to 100% and crash the host. Configure global log rotation in `/etc/docker/daemon.json` immediately on every Docker host.
 
 `[ROOT]`
 ```json
@@ -89,7 +89,7 @@ sudo truncate -s 0 "$(docker inspect --format='{{.LogPath}}' my-noisy-container)
 ```
 
 > [!WARNING]
-> Changing `log-driver` or `log-opts` in `/etc/docker/daemon.json` only applies to **newly created** containers. Existing containers retain their original logging config until recreated (`docker compose up -d --force-recreate`). Also set `default-address-pools` to prevent Docker's default `172.17.0.0/16`â€“`172.31.0.0/16` bridges from colliding with corporate VPN or LAN subnets.
+> Changing `log-driver` or `log-opts` in `/etc/docker/daemon.json` only applies to **newly created** containers. Existing containers retain their original logging config until recreated (`docker compose up -d --force-recreate`). Also set `default-address-pools` to prevent Docker's default `172.17.0.0/16`–`172.31.0.0/16` bridges from colliding with corporate VPN or LAN subnets.
 
 ## Safe Prune and Disk Reclamation
 
@@ -109,7 +109,7 @@ docker volume ls -f dangling=true
 ```
 
 > [!WARNING]
-> `docker system prune -a --volumes` deletes every volume attached to a **currently stopped** containerâ€”including a database container paused for maintenance. Always inspect `docker volume ls -f dangling=true` before removing volumes.
+> `docker system prune -a --volumes` deletes every volume attached to a **currently stopped** container—including a database container paused for maintenance. Always inspect `docker volume ls -f dangling=true` before removing volumes.
 
 ## Rootless Containers and Quadlet Systemd Units
 

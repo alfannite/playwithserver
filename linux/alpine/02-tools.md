@@ -4,7 +4,7 @@
 
 Categorized production, OpenRC, `apk`, `lbu`, and diagnostic toolchain for Alpine Linux hosts and containers with exact `apk add` commands, real-world flags, and BusyBox/`musl` edge cases.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -238,7 +238,7 @@ pidstat -urd 2
 ```
 
 > [!WARNING]
-> Always ignore the first output frame from `iostat` and `mpstat`Ã¢â‚¬â€it shows averages since boot, not real-time samples.
+> Always ignore the first output frame from `iostat` and `mpstat`—it shows averages since boot, not real-time samples.
 
 ### `strace`
 

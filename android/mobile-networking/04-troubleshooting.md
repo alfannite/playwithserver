@@ -4,7 +4,7 @@
 
 Symptom-to-fix matrix and diagnostic workflows for Private DNS outages, single-VPN-slot collisions, PCAPdroid TLS errors, `gnirehtet` failures, carrier CGNAT/IPv6 MTU blackholes, and ADB socket forwarding issues.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 

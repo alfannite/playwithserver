@@ -4,7 +4,7 @@
 
 Initial network interface configuration, DNS resolver setup, Application Firewall activation, Packet Filter (`pf`) anchor scaffolding, and baseline security posture verification on macOS.
 
-[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
+[← Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 

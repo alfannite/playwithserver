@@ -4,7 +4,7 @@
 
 Production-safe security baselines for Private DNS enforcement, Always-On VPN leak prevention, PCAPdroid MITM CA hygiene, ADB tunnel scoping, and WireGuard/Tailscale least-privilege access.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -93,7 +93,7 @@ adb reverse --remove-all
 
 Treat mobile devices and spare phone servers as lower-trust edge endpoints compared to datacenter servers:
 
-- **WireGuard:** Give each Android device a unique keypair and `/32` tunnel IP. On the WireGuard server/router firewall, restrict that `/32` strictly to the specific management ports/hosts it needsÃ¢â‚¬â€never give a phone unrestricted `0.0.0.0/0` access to your entire production RFC1918 core.
+- **WireGuard:** Give each Android device a unique keypair and `/32` tunnel IP. On the WireGuard server/router firewall, restrict that `/32` strictly to the specific management ports/hosts it needs—never give a phone unrestricted `0.0.0.0/0` access to your entire production RFC1918 core.
 - **Tailscale:** Assign Android nodes an explicit tag (for example, `tag:android-edge`) in your Tailscale ACL policy and explicitly allow only required ingress/egress:
 
 ```json

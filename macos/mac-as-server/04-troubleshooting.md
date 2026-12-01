@@ -4,7 +4,7 @@
 
 Symptom-to-fix matrix and deep-dive recovery playbooks for unreachable headless Mac Minis, FileVault reboot lockouts, external NVMe disconnects, sluggish Screen Sharing, and OrbStack/Colima container failures.
 
-[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
+[← Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 

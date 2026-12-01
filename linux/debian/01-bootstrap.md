@@ -4,7 +4,7 @@
 
 First-boot provisioning for Debian 12/13, Ubuntu Server 22.04/24.04 LTS, and Proxmox VE 8 hosts covering repositories, base tooling, `chrony`, `netplan`/`ifupdown2` networking, and automated security patching.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

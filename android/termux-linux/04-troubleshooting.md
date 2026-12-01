@@ -4,7 +4,7 @@
 
 Symptom-to-fix matrix and recovery procedures for Android 12+ Phantom Process Killer terminations, `Termux:Boot` failures, `runit` daemon issues, SSH lockouts, and `proot-distro` errors.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -56,7 +56,7 @@ adb shell dumpsys activity settings | grep -i phantom
 ```
 
 > [!WARNING]
-> If `exit-info` reports `LOW MEMORY` (`lmkd`) rather than phantom process killing, `device_config` will not stop the kills. Reduce concurrent memory usage (for example, cap Java/Node heap sizes, switch heavy Debian workloads to Alpine, or close background Android apps) on 2Ã¢â‚¬â€œ3 GB RAM devices.
+> If `exit-info` reports `LOW MEMORY` (`lmkd`) rather than phantom process killing, `device_config` will not stop the kills. Reduce concurrent memory usage (for example, cap Java/Node heap sizes, switch heavy Debian workloads to Alpine, or close background Android apps) on 2–3 GB RAM devices.
 
 ## Fix Termux:Boot Scripts Not Running After Reboot
 

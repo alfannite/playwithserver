@@ -4,7 +4,7 @@
 
 Production CLI reference for `pfctl`, `scutil`, `networksetup`, `lsof`, `nettop`, `socketfilterfw`, `codesign`/`spctl`/`xattr`, `fdesetup`, and macOS egress firewalls.
 
-[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
+[← Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 

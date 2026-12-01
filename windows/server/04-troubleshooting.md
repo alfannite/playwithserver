@@ -4,7 +4,7 @@
 
 Symptom-driven diagnostic matrix and incident workflows for Windows Server 2019, 2022, and 2025: OpenSSH failures, WinRM errors, Active Directory replication and time skew, IIS 500/503 outages, Hyper-V boot/network faults, Storage Spaces degradation, and Windows Update servicing corruption.
 
-[Ã¢â€ Â Back to Windows](../README.md) | [Home](../../README.md)
+[← Back to Windows](../README.md) | [Home](../../README.md)
 
 ## Contents
 

@@ -4,7 +4,7 @@
 
 Command reference for `dnf`, `rpm`, `nmcli`/`nmtui`, `firewalld`, SELinux policy tools, and `tuned-adm` with install commands, practical flags, and operational edge cases.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

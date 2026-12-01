@@ -4,7 +4,7 @@
 
 Practical security baseline for Windows 10/11 Pro and Enterprise engineering workstations: BitLocker full-disk encryption, Defender Attack Surface Reduction (ASR) and Controlled Folder Access tuning, Credential Guard/HVCI, Windows Firewall hygiene, PowerShell logging, and browser/account protections that keep Docker Desktop, WSL2, Hyper-V, and SSH workflows intact.
 
-[Ã¢â€ Â Back to Windows](../README.md) | [Home](../../README.md)
+[← Back to Windows](../README.md) | [Home](../../README.md)
 
 ## Contents
 

@@ -2,7 +2,7 @@
 
 Production OpenSSH client configuration, Ed25519 key lifecycle, ProxyJump chains, ControlMaster multiplexing, port forwarding, and non-lockout server hardening.
 
-[â† Linux Common](README.md) | [Linux Hub](../README.md) | [Home](../../README.md)
+[← Linux Common](README.md) | [Linux Hub](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -118,7 +118,7 @@ ssh -S none bastion-prod
 
 | Token | Expansion | Why `%C` Matters |
 | --- | --- | --- |
-| `%C` | SHA1 hash of `%l%h%p%r` | Prevents hitting the 104â€“108 byte Unix domain socket path limit on long FQDNs |
+| `%C` | SHA1 hash of `%l%h%p%r` | Prevents hitting the 104–108 byte Unix domain socket path limit on long FQDNs |
 | `%r@%h:%p` | `user@host:port` | Human-readable, but fails silently on long AWS/cloud hostnames |
 
 ## Tunneling and Port Forwarding
@@ -152,7 +152,7 @@ ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCount
 
 ## SSH Agent and Hardware Keys
 
-Avoid `ForwardAgent yes` globally. If a jump host is compromised, root on that jump host can hijack your forwarded `SSH_AUTH_SOCK` to authenticate to any downstream server while you are connected. Use `ProxyJump` insteadâ€”your private key never leaves your workstation.
+Avoid `ForwardAgent yes` globally. If a jump host is compromised, root on that jump host can hijack your forwarded `SSH_AUTH_SOCK` to authenticate to any downstream server while you are connected. Use `ProxyJump` instead—your private key never leaves your workstation.
 
 `[NON-ROOT]`
 ```bash
@@ -205,7 +205,7 @@ sshd -t && systemctl reload sshd || systemctl reload ssh
 ```
 
 > [!WARNING]
-> Always keep a verified root or sudo SSH session open in a second terminal when reloading `sshd`. Test a fresh login from a third terminal before closing the original session. Also verify that `Include /etc/ssh/sshd_config.d/*.conf` appears near the top of `/etc/ssh/sshd_config` (first-match-wins applies to `sshd_config`, tooâ€”especially on Ubuntu cloud-init images where `50-cloud-init.conf` may set `PasswordAuthentication yes`).
+> Always keep a verified root or sudo SSH session open in a second terminal when reloading `sshd`. Test a fresh login from a third terminal before closing the original session. Also verify that `Include /etc/ssh/sshd_config.d/*.conf` appears near the top of `/etc/ssh/sshd_config` (first-match-wins applies to `sshd_config`, too—especially on Ubuntu cloud-init images where `50-cloud-init.conf` may set `PasswordAuthentication yes`).
 
 ## Troubleshooting SSH Failures
 
@@ -214,7 +214,7 @@ sshd -t && systemctl reload sshd || systemctl reload ssh
 | `Permission denied (publickey)` | `ssh -vvv user@host` | Check `IdentitiesOnly yes`, wrong username, or bad permissions on remote `~/.ssh` (`0700`) / `authorized_keys` (`0600`) |
 | `Too many authentication failures` | `ssh -o IdentitiesOnly=yes -i ~/.ssh/key user@host` | `ssh-agent` offered > `MaxAuthTries` keys before reaching the right one |
 | Hang right after `expecting SSH2_MSG_KEX_ECDH_REPLY` | `ping -M do -s 1472 host` | Path MTU blackhole (common over WireGuard/PPPoE); lower interface MTU or clamp MSS |
-| Slow login (10â€“30s delay before prompt) | `ssh -vvv` pauses at `GSSAPI` or reverse DNS | Set `GSSAPIAuthentication no` on client/server and `UseDNS no` in `sshd_config` |
+| Slow login (10–30s delay before prompt) | `ssh -vvv` pauses at `GSSAPI` or reverse DNS | Set `GSSAPIAuthentication no` on client/server and `UseDNS no` in `sshd_config` |
 | `REMOTE HOST IDENTIFICATION HAS CHANGED` | `ssh-keygen -R <host>` | Host rebuilt/re-imaged (or MITM); verify host key fingerprint out-of-band before removing old entry |
 | Connection drops after idle minutes | Add `ServerAliveInterval 30` in `~/.ssh/config` | Stateful NAT/firewall timed out idle TCP session |
 | Disconnect frozen terminal session | Press `Enter`, then `~.` | OpenSSH escape sequence cleanly terminates a dead TCP session without killing the local terminal |

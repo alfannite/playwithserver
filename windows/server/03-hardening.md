@@ -4,7 +4,7 @@
 
 Production-safe security baseline for Windows Server 2019, 2022, and 2025: OpenSSH hardening, SMBv1 removal and SMB signing, WinRM encryption, TLS cipher hygiene, Windows Defender configuration, PowerShell logging, and Firewall baselines that preserve AD, Hyper-V, IIS, and container workloads.
 
-[Ã¢â€ Â Back to Windows](../README.md) | [Home](../../README.md)
+[← Back to Windows](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -21,7 +21,7 @@ Production-safe security baseline for Windows Server 2019, 2022, and 2025: OpenS
 
 | Control | Safe Production Setting | What Breaks If Over-Hardened |
 | --- | --- | --- |
-| Windows Firewall | Enabled on Domain/Private/Public, explicit Allow rules | Blocking ICMPv4 Type 3/4 breaks PMTUD; blocking RPC ephemeral (49152Ã¢â‚¬â€œ65535) breaks AD/WMI |
+| Windows Firewall | Enabled on Domain/Private/Public, explicit Allow rules | Blocking ICMPv4 Type 3/4 breaks PMTUD; blocking RPC ephemeral (49152–65535) breaks AD/WMI |
 | SMB Signing | Required on Server & Client | Legacy NAS/MFPs supporting only SMBv1 or unsigned SMBv2 fail |
 | TLS | TLS 1.2 + TLS 1.3 only | Disabling TLS 1.2 breaks older .NET 4.x apps and SQL drivers that lack TLS 1.3 |
 | NTLM | Restrict NTLMv1 (`LmCompatibilityLevel = 5`); audit NTLMv2 before blocking | Blindly denying NTLMv2 breaks local accounts, IP-based SMB/RDP, and non-Kerberos apps |
@@ -163,7 +163,7 @@ foreach ($arch in @("HKLM:\SOFTWARE\Microsoft\.NETFramework\v4.0.30319", "HKLM:\
 ```
 
 > [!WARNING]
-> Disabling TLS 1.0/1.1 without setting `SchUseStrongCrypto` and `SystemDefaultTlsVersions` on .NET 4.x causes legacy PowerShell modules, SQL Server Management Studio, and IIS .NET 4.5Ã¢â‚¬â€œ4.7 apps to fail outbound HTTPS handshakes. Reboot after modifying Schannel registry keys so `lsass.exe` reloads cipher suites.
+> Disabling TLS 1.0/1.1 without setting `SchUseStrongCrypto` and `SystemDefaultTlsVersions` on .NET 4.x causes legacy PowerShell modules, SQL Server Management Studio, and IIS .NET 4.5–4.7 apps to fail outbound HTTPS handshakes. Reboot after modifying Schannel registry keys so `lsass.exe` reloads cipher suites.
 
 ## Windows Firewall and Network Isolation
 

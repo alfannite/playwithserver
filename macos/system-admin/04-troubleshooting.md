@@ -4,7 +4,7 @@
 
 Diagnostic matrix, `launchd` failure analysis, APFS disk space exhaustion recovery, sleep/wake debugging, and Spotlight/Homebrew repair workflows.
 
-[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
+[← Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -65,7 +65,7 @@ log show --last 10m --predicate 'process == "launchd" AND eventMessage CONTAINS 
 ```
 
 > [!WARNING]
-> Exit code `78` (`EX_CONFIG`) means `launchd` could not execute the binaryÃ¢â‚¬â€most commonly caused by a non-executable script, a bad shebang, a missing `WorkingDirectory`, or `StandardOutPath` pointing to a directory that does not exist.
+> Exit code `78` (`EX_CONFIG`) means `launchd` could not execute the binary—most commonly caused by a non-executable script, a bad shebang, a missing `WorkingDirectory`, or `StandardOutPath` pointing to a directory that does not exist.
 
 ## Disk Reports Full After Deleting Files
 

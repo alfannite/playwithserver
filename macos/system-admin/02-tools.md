@@ -4,7 +4,7 @@
 
 Core Darwin/macOS CLI utilities for service management, power control, APFS storage, Time Machine snapshots, unified logging, Spotlight, and diagnostics.
 
-[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
+[← Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 

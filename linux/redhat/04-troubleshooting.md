@@ -4,7 +4,7 @@
 
 Symptom-to-fix matrix and diagnostic workflows for SELinux denials, `dnf`/`rpm` issues, `firewalld` packet drops, NetworkManager profile failures, and `tuned` parameter conflicts.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

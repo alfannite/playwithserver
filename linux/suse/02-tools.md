@@ -4,7 +4,7 @@
 
 Categorized production and diagnostic toolchain for openSUSE Leap, Tumbleweed, and MicroOS covering `zypper`, `snapper`, `transactional-update`, YaST CLI, `firewalld`, SELinux/AppArmor, and performance tools.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -248,4 +248,4 @@ sudo aa-status
 ```
 
 > [!WARNING]
-> Never permanently set `SELINUX=disabled` to fix a service denialÃ¢â‚¬â€re-enabling it later requires a full filesystem relabel (`fixfiles -F onboot`) and reboot. Use `semanage` or `restorecon` to fix the label cleanly.
+> Never permanently set `SELINUX=disabled` to fix a service denial—re-enabling it later requires a full filesystem relabel (`fixfiles -F onboot`) and reboot. Use `semanage` or `restorecon` to fix the label cleanly.

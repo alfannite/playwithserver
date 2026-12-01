@@ -4,7 +4,7 @@
 
 Categorized tool matrix, exact `pkg` installation commands, production flags, and real-world edge cases for running services inside Termux.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 

@@ -53,18 +53,18 @@ Every `<os>/<variant>/` runbook directory uses a standardized four-file operatio
 playwithserver/
 ├── README.md, CONTRIBUTING.md, LICENSE
 ├── linux/
-│   ├── common/          # Base Linux + SSH, networking, containers, mesh
-│   ├── debian/          # Debian -> Ubuntu, Proxmox VE
-│   ├── redhat/          # RHEL -> Rocky, AlmaLinux, Fedora
-│   ├── arch/            # Arch -> CachyOS, EndeavourOS
-│   ├── alpine/          # Alpine Linux (OpenRC, musl, lbu)
-│   └── suse/            # openSUSE Leap, Tumbleweed, MicroOS
-├── windows/             # server/, workstation/, wsl2/
-├── macos/               # system-admin/, networking-security/, mac-as-server/
-├── android/             # adb-fastboot/, termux-linux/, root-shizuku-ops/, ...
-├── tips-tricks/         # Dedicated OS -> derivative Tips & Tricks tree
-├── images/              # Dedicated OS -> derivative ISO & Cloud-Init tree
-└── scripts/             # android/, linux/, macos/, windows/
+│   ├── common/    # Base Linux + SSH, net, containers, mesh
+│   ├── debian/    # Debian -> Ubuntu, Proxmox VE
+│   ├── redhat/    # RHEL -> Rocky, AlmaLinux, Fedora
+│   ├── arch/      # Arch -> CachyOS, EndeavourOS
+│   ├── alpine/    # Alpine Linux (OpenRC, musl, lbu)
+│   └── suse/      # openSUSE Leap, Tumbleweed, MicroOS
+├── windows/       # server, workstation, wsl2
+├── macos/         # system-admin, networking, mac-as-server
+├── android/       # adb-fastboot, termux, root-shizuku, net
+├── tips-tricks/   # Dedicated OS -> derivative Tips & Tricks
+├── images/        # Dedicated OS -> derivative ISO & Cloud
+└── scripts/       # android/, linux/, macos/, windows/
 ```
 
 ## Safety Tags Legend

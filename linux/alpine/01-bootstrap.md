@@ -4,7 +4,7 @@
 
 First-boot provisioning for Alpine Linux VMs, edge routers, diskless RAM hosts, and minimal OCI containers covering `setup-alpine`, `apk` repositories, `doas`, OpenRC, `chrony`, and `lbu`.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

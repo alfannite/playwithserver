@@ -4,7 +4,7 @@
 
 Security baseline tailored for 24/7 headless Mac Mini servers covering SSH-only administration, Screen Sharing isolation, Packet Filter rules compatible with OrbStack/Colima/Tailscale, update governance, and physical/encryption trade-offs.
 
-[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
+[← Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 

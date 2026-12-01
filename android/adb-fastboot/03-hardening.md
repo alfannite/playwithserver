@@ -4,7 +4,7 @@
 
 Production-safe security baselines for ADB RSA keys, Wireless Debugging network exposure, Verified Boot integrity, and safe bootloader operations.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -57,7 +57,7 @@ adb start-server
 
 ## Contain Wireless ADB Exposure
 
-Legacy `adb tcpip 5555` listens on all interfaces (`0.0.0.0:5555`) with no transport encryption. On shared LANs, any host with a previously authorized keyÃ¢â‚¬â€or an attacker probing for misconfigured devicesÃ¢â‚¬â€can connect.
+Legacy `adb tcpip 5555` listens on all interfaces (`0.0.0.0:5555`) with no transport encryption. On shared LANs, any host with a previously authorized key—or an attacker probing for misconfigured devices—can connect.
 
 ### Immediately Revert TCP/IP Mode to USB-Only
 

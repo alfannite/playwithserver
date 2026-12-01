@@ -4,7 +4,7 @@
 
 Symptom-to-fix matrix and recovery playbooks for `pacman` keyring failures, broken upgrades, `arch-chroot` boot repair, package downgrades, and network/systemd faults on Arch Linux, EndeavourOS, and CachyOS.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

@@ -4,7 +4,7 @@
 
 Operational toolset for running Docker, Kubernetes, Linux/macOS VMs, remote access, storage monitoring, and declarative provisioning on a 24/7 Mac Mini server.
 
-[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
+[← Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -55,7 +55,7 @@ orb stop
 ```
 
 > [!WARNING]
-> OrbStack runs inside a user session (`gui/<uid>`), not as a root `LaunchDaemon`. On a headless Mac Mini after an unattended reboot, OrbStack will not auto-start until the user session logs inÃ¢â‚¬â€either pair with a non-FileVault auto-login + screen lock strategy or use a `LaunchDaemon`-managed service if containers must start before GUI login.
+> OrbStack runs inside a user session (`gui/<uid>`), not as a root `LaunchDaemon`. On a headless Mac Mini after an unattended reboot, OrbStack will not auto-start until the user session logs in—either pair with a non-FileVault auto-login + screen lock strategy or use a `LaunchDaemon`-managed service if containers must start before GUI login.
 
 ## Colima (Open-Source Headless Docker/K8s Runtime)
 
@@ -86,7 +86,7 @@ brew services start colima
 | Criteria | OrbStack | Colima |
 | :--- | :--- | :--- |
 | License | Free for personal/homelab; commercial license for business | 100% MIT open-source |
-| Idle RAM / CPU | Very low (~200Ã¢â‚¬â€œ400 MB dynamic memory ballooning) | Fixed VM allocation (`--memory`) |
+| Idle RAM / CPU | Very low (~200–400 MB dynamic memory ballooning) | Fixed VM allocation (`--memory`) |
 | File I/O Speed | Excellent (custom VirtioFS + caching) | Fast (`--vm-type vz --mount-type virtiofs`) |
 | Headless Automation | Good via `orb` CLI (requires user GUI session) | Excellent pure CLI + `brew services` |
 | Docker Desktop Parity | Drop-in socket, `.orb.local` domains, K8s toggle | Drop-in Docker/containerd/k3s via Lima |
@@ -200,4 +200,4 @@ tailscale ping admin-laptop
 ```
 
 > [!WARNING]
-> Do not run the Mac App Store `Tailscale.app` and Homebrew `tailscaled` simultaneouslyÃ¢â‚¬â€they conflict on `utun` interfaces and state sockets. For headless 24/7 servers, remove the GUI app and run solely the `tailscaled` system daemon via `sudo brew services start tailscale` or the official standalone macOS `tailscaled` system package.
+> Do not run the Mac App Store `Tailscale.app` and Homebrew `tailscaled` simultaneously—they conflict on `utun` interfaces and state sockets. For headless 24/7 servers, remove the GUI app and run solely the `tailscaled` system daemon via `sudo brew services start tailscale` or the official standalone macOS `tailscaled` system package.

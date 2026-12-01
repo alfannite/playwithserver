@@ -4,7 +4,7 @@
 
 First-boot provisioning for Windows Server 2019, 2022, and 2025 (Server Core and Desktop Experience): host identity, static networking, `sconfig`, OpenSSH Server with hardened key authentication, WinRM over HTTPS, PowerShell 7, time synchronization, and virtualization guest tools.
 
-[Ã¢â€ Â Back to Windows](../README.md) | [Home](../../README.md)
+[← Back to Windows](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -41,7 +41,7 @@ Set-SConfig -AutoLaunch $false
 | `15` | Exit to Command Line (PowerShell) | Opens interactive shell |
 
 > [!WARNING]
-> On Server Core 2022/2025, `sconfig` runs inside a PowerShell session (`pwsh` or `powershell.exe`). Typing `15` drops to PowerShell; typing `sconfig` returns to the menu. Closing the console window leaves a blank desktopÃ¢â‚¬â€press `Ctrl+Shift+Esc` -> **File -> Run new task** -> `powershell.exe` to recover without rebooting.
+> On Server Core 2022/2025, `sconfig` runs inside a PowerShell session (`pwsh` or `powershell.exe`). Typing `15` drops to PowerShell; typing `sconfig` returns to the menu. Closing the console window leaves a blank desktop—press `Ctrl+Shift+Esc` -> **File -> Run new task** -> `powershell.exe` to recover without rebooting.
 
 ## Hostname, Static Networking, and DNS
 

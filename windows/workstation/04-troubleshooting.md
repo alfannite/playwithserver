@@ -4,7 +4,7 @@
 
 Symptom-driven diagnostic matrix and recovery workflows for Windows 10/11 Pro/Enterprise workstations: `winget` source/install errors, OpenSSH and `ssh-agent` failures, locked files and runaway memory, networking/DNS/portproxy faults, Windows Update and component store corruption (`DISM`/`sfc`), and BSOD crash analysis.
 
-[Ã¢â€ Â Back to Windows](../README.md) | [Home](../../README.md)
+[← Back to Windows](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -93,7 +93,7 @@ Get-Process | Sort-Object WorkingSet64 -Descending |
     Select-Object -First 15 Name, Id, @{N='RAM_MB';E={[math]::Round($_.WorkingSet64/1MB,1)}}, CPU, Handles |
     Format-Table -AutoSize
 
-# 3. Inspect Nonpaged Pool and Paged Pool usage (nonpaged > 1Ã¢â‚¬â€œ2 GB strongly indicates a kernel driver leak)
+# 3. Inspect Nonpaged Pool and Paged Pool usage (nonpaged > 1–2 GB strongly indicates a kernel driver leak)
 Get-Counter '\Memory\Pool Nonpaged Bytes', '\Memory\Pool Paged Bytes', '\Memory\Available MBytes'
 ```
 

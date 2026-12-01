@@ -4,7 +4,7 @@
 
 Practical security controls for WSL2 on Windows 10/11 workstations: Hyper-V Firewall integration, restricting Windows binary interop, protecting host credentials and NTFS mounts, SSH key hygiene, systemd service confinement, and keeping the WSL2 Linux kernel patched.
 
-[Ã¢â€ Â Back to Windows](../README.md) | [Home](../../README.md)
+[← Back to Windows](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -17,7 +17,7 @@ Practical security controls for WSL2 on Windows 10/11 workstations: Hyper-V Fire
 
 ## WSL2 Threat Model and Hardening Guardrails
 
-A compromised process inside WSL2 runs with your **Windows user's privileges** whenever `interop` and `automount` are enabledÃ¢â‚¬â€it can read `%USERPROFILE%` over `/mnt/c` and invoke `powershell.exe` or `cmd.exe`.
+A compromised process inside WSL2 runs with your **Windows user's privileges** whenever `interop` and `automount` are enabled—it can read `%USERPROFILE%` over `/mnt/c` and invoke `powershell.exe` or `cmd.exe`.
 
 | Control | Recommended Setting | What Breaks If Over-Hardened |
 | --- | --- | --- |

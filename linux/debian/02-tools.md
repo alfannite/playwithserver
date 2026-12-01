@@ -4,7 +4,7 @@
 
 Production CLI reference for Debian-family package management, `nala`, `ufw`, `needrestart`, and AppArmor with exact install commands, real flags, and edge cases.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

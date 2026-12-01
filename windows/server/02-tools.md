@@ -4,7 +4,7 @@
 
 Production CLI reference for Windows Server 2019, 2022, and 2025: Hyper-V management, Active Directory and RSAT diagnostics, IIS administration, Storage Spaces, modern networking, Event Log querying, and WinRM operations.
 
-[Ã¢â€ Â Back to Windows](../README.md) | [Home](../../README.md)
+[← Back to Windows](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -74,7 +74,7 @@ Dismount-VHD -Path "D:\Hyper-V\Virtual Hard Disks\deb-app-01.vhdx"
 ```
 
 > [!WARNING]
-> Running `Optimize-VHD -Mode Full` on a VHDX without first running `Mount-VHD -ReadOnly` skips NTFS free-block analysis and barely shrinks the file. Also never leave `Checkpoint-VM` snapshots on production database or Domain Controller VMs longer than a maintenance windowÃ¢â‚¬â€AVHDX differencing chains grow unchecked and degrade IOPS.
+> Running `Optimize-VHD -Mode Full` on a VHDX without first running `Mount-VHD -ReadOnly` skips NTFS free-block analysis and barely shrinks the file. Also never leave `Checkpoint-VM` snapshots on production database or Domain Controller VMs longer than a maintenance window—AVHDX differencing chains grow unchecked and degrade IOPS.
 
 ## Active Directory and RSAT Diagnostics
 
@@ -128,7 +128,7 @@ nltest /dsgetdc:corp.example.com /force
 ```
 
 > [!WARNING]
-> `LastLogonDate` is derived from `lastLogonTimestamp`, which only replicates when it is 9Ã¢â‚¬â€œ14 days out of date. For exact logon timestamps during an incident, query the non-replicated `LastLogon` attribute across every DC in the domain rather than trusting a single DC's `LastLogonDate`.
+> `LastLogonDate` is derived from `lastLogonTimestamp`, which only replicates when it is 9–14 days out of date. For exact logon timestamps during an incident, query the non-replicated `LastLogon` attribute across every DC in the domain rather than trusting a single DC's `LastLogonDate`.
 
 ## IIS Administration
 
@@ -292,7 +292,7 @@ Get-WinEvent -ListLog "*Hyper-V*", "*SMB*", "*WinRM*" | Where-Object RecordCount
 ```
 
 > [!WARNING]
-> Never pipe `Get-WinEvent -LogName Security | Where-Object Id -eq 4625` on a busy serverÃ¢â‚¬â€that deserializes millions of events client-side and exhausts RAM. Always filter using `-FilterHashtable` or `-FilterXPath` so the Event Log service filters inside the EVTX index.
+> Never pipe `Get-WinEvent -LogName Security | Where-Object Id -eq 4625` on a busy server—that deserializes millions of events client-side and exhausts RAM. Always filter using `-FilterHashtable` or `-FilterXPath` so the Event Log service filters inside the EVTX index.
 
 ## WinRM and Remote Sessions
 

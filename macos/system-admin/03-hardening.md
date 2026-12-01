@@ -4,7 +4,7 @@
 
 Production-safe macOS security baseline covering account hygiene, sudo/Touch ID policies, launchd persistence auditing, TCC privacy boundaries, FileVault verification, and update integrity without breaking Homebrew, SSH, or containers.
 
-[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
+[← Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -58,7 +58,7 @@ sudo sed -i '' 's/^#auth/auth/' /etc/pam.d/sudo_local
 ```
 
 > [!WARNING]
-> Never edit `/etc/pam.d/sudo` directly; macOS point updates overwrite it cleanly. Also do not enable `pam_tid.so` without confirming password fallback works over SSHÃ¢â‚¬â€`pam_tid.so` automatically skips Touch ID when no local console session exists, falling back cleanly to `pam_opendirectory.so`.
+> Never edit `/etc/pam.d/sudo` directly; macOS point updates overwrite it cleanly. Also do not enable `pam_tid.so` without confirming password fallback works over SSH—`pam_tid.so` automatically skips Touch ID when no local console session exists, falling back cleanly to `pam_opendirectory.so`.
 
 ## System Integrity Protection and Sealed System Volume
 

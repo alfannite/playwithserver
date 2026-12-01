@@ -4,7 +4,7 @@
 
 Symptom-to-fix matrix, USB/udev/driver recovery workflows, Wireless ADB debugging, `scrcpy` failure resolution, and Fastboot bootloop diagnostics.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -139,7 +139,7 @@ Upgrade to the latest Google Platform-Tools (`fastboot --version >= 34.0.0`). Ol
 
 ### Bootloop After Flashing `boot` / `init_boot`
 
-1. Force reboot into bootloader (typically hold **Power + Volume Down** for 10Ã¢â‚¬â€œ15 seconds).
+1. Force reboot into bootloader (typically hold **Power + Volume Down** for 10–15 seconds).
 2. Verify active slot and check whether the alternate slot is marked bootable:
 
 `[NON-ROOT]` `[REBOOT]`

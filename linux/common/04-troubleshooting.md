@@ -4,7 +4,7 @@
 
 Cross-distro diagnostic playbooks covering systemd failures, networking and DNS breakage, disk and inode exhaustion, OOM triage, and high-signal recovery one-liners.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

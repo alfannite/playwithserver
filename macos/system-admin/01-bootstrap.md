@@ -4,7 +4,7 @@
 
 First-boot provisioning for macOS (Apple Silicon and Intel) covering Xcode Command Line Tools, Homebrew prefix alignment, shell PATH configuration, NTP time sync, `softwareupdate`, and baseline daemon hygiene.
 
-[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
+[← Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -30,7 +30,7 @@ diskutil apfs list
 
 | Architecture | `uname -m` | Homebrew Prefix | Native Binary Path |
 | :--- | :--- | :--- | :--- |
-| Apple Silicon (M1Ã¢â‚¬â€œM4) | `arm64` | `/opt/homebrew` | `/opt/homebrew/bin` |
+| Apple Silicon (M1–M4) | `arm64` | `/opt/homebrew` | `/opt/homebrew/bin` |
 | Intel Mac | `x86_64` | `/usr/local` | `/usr/local/bin` |
 
 > [!WARNING]

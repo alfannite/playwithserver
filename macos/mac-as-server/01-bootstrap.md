@@ -2,9 +2,9 @@
 
 > **Inherits from:** [macOS Hub](../README.md) -> [System Admin](../system-admin/README.md) & [Networking/Security](../networking-security/README.md)
 
-First-boot provisioning for a 24/7 headless Mac Mini (Apple Silicon M1Ã¢â‚¬â€œM4 or Intel) covering always-on power policy, SSH Remote Login, Screen Sharing/ARD, HDMI dummy plug setup, Homebrew `Brewfile` reproducibility, and container/VM runtime initialization.
+First-boot provisioning for a 24/7 headless Mac Mini (Apple Silicon M1–M4 or Intel) covering always-on power policy, SSH Remote Login, Screen Sharing/ARD, HDMI dummy plug setup, Homebrew `Brewfile` reproducibility, and container/VM runtime initialization.
 
-[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
+[← Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 

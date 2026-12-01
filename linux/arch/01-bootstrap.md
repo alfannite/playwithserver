@@ -4,7 +4,7 @@
 
 First-boot provisioning, mirror ranking, `pacman` configuration, fallback kernel setup, and AUR helper installation for Arch Linux, EndeavourOS, and CachyOS servers and workstations.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

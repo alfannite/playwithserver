@@ -4,7 +4,7 @@
 
 Essential Windows-side and Linux-side CLI tools for managing WSL2 instances: `wsl.exe` lifecycle and VHDX control, `usbipd-win` USB device passthrough, `Optimize-VHD` and `diskpart` VHDX compaction, `wslu` Windows interoperability utilities, and Docker Engine inside WSL2.
 
-[Ã¢â€ Â Back to Windows](../README.md) | [Home](../../README.md)
+[← Back to Windows](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -194,4 +194,4 @@ docker system prune -af --volumes
 ```
 
 > [!WARNING]
-> If you previously installed **Docker Desktop** with WSL2 integration enabled, disable Docker Desktop's integration for this distro (or uninstall Docker Desktop) before installing native `docker-ce`Ã¢â‚¬â€otherwise Docker Desktop overwrites `/usr/bin/docker` and `/var/run/docker.sock` with its proxy sockets on startup.
+> If you previously installed **Docker Desktop** with WSL2 integration enabled, disable Docker Desktop's integration for this distro (or uninstall Docker Desktop) before installing native `docker-ce`—otherwise Docker Desktop overwrites `/usr/bin/docker` and `/var/run/docker.sock` with its proxy sockets on startup.

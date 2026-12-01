@@ -4,7 +4,7 @@
 
 First-boot provisioning for Windows Subsystem for Linux 2 (WSL2) on Windows 10/11: enabling the WSL2 kernel and Store distribution engine, configuring global `%USERPROFILE%\.wslconfig`, per-distro `/etc/wsl.conf` with `systemd`, moving distributions to a secondary drive (`D:`), and verifying clock, network, and DNS integration.
 
-[Ã¢â€ Â Back to Windows](../README.md) | [Home](../../README.md)
+[← Back to Windows](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -107,7 +107,7 @@ wsl --shutdown
 ```
 
 > [!WARNING]
-> `networkingMode=mirrored`, `dnsTunneling=true`, `autoProxy=true`, and `firewall=true` require **Windows 11 22H2 (Build 22621+) with WSL 2.0.0+**. On Windows 10, WSL2 silently ignores `networkingMode=mirrored` and stays in NAT modeÃ¢â‚¬â€check `wsl --version` before relying on mirrored networking features. Also avoid saving `.wslconfig` with Windows PowerShell 5.1 `-Encoding utf8` (which writes a UTF-8 BOM that breaks parsing of the `[wsl2]` header).
+> `networkingMode=mirrored`, `dnsTunneling=true`, `autoProxy=true`, and `firewall=true` require **Windows 11 22H2 (Build 22621+) with WSL 2.0.0+**. On Windows 10, WSL2 silently ignores `networkingMode=mirrored` and stays in NAT mode—check `wsl --version` before relying on mirrored networking features. Also avoid saving `.wslconfig` with Windows PowerShell 5.1 `-Encoding utf8` (which writes a UTF-8 BOM that breaks parsing of the `[wsl2]` header).
 
 ## Per-Distro Configuration with /etc/wsl.conf
 

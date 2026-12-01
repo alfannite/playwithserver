@@ -4,7 +4,7 @@
 
 Categorized tool matrix, exact installation commands, production flags, and failure modes for PCAPdroid, WireGuard/Tailscale, `gnirehtet`, `adb forward`/`reverse`, Private DNS, `ip`/`ss`, and rooted `tcpdump`.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -247,4 +247,4 @@ adb exec-out "su -c 'tcpdump -i any -U -s 0 -w - not port 5555'" | wireshark -k 
 ```
 
 > [!WARNING]
-> When streaming `tcpdump` over Wireless ADB, always append `not port <adb-port>` (or capture over USB ADB with `adb exec-out`)Ã¢â‚¬â€otherwise `tcpdump` captures its own ADB output packets in an exponential feedback loop that saturates Wi-Fi immediately.
+> When streaming `tcpdump` over Wireless ADB, always append `not port <adb-port>` (or capture over USB ADB with `adb exec-out`)—otherwise `tcpdump` captures its own ADB output packets in an exponential feedback loop that saturates Wi-Fi immediately.

@@ -4,7 +4,7 @@
 
 Categorized production and diagnostic toolchain for Arch Linux, EndeavourOS, and CachyOS with exact install commands, high-signal flags, and operational edge cases.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -219,7 +219,7 @@ strace -c -f curl -sS https://example.com >/dev/null
 ```
 
 > [!WARNING]
-> Attaching `strace` to a latency-sensitive production daemon (database, Envoy, nginx under heavy RPS) pauses the process on every syscall entry/exit and can degrade throughput by 10xÃ¢â‚¬â€œ50x. Prefer `perf` or eBPF (`bpftrace`) on hot paths.
+> Attaching `strace` to a latency-sensitive production daemon (database, Envoy, nginx under heavy RPS) pauses the process on every syscall entry/exit and can degrade throughput by 10x–50x. Prefer `perf` or eBPF (`bpftrace`) on hot paths.
 
 ## Networking and Packet Inspection
 

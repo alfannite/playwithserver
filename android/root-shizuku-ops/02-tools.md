@@ -4,7 +4,7 @@
 
 Tool matrix, installation methods, production CLI invocations, and edge-case warnings for Shizuku, Canta/Hail/App Ops, Magisk/KernelSU, ACC, AFWall+, `iptables`/`nftables`, and SELinux utilities.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -55,7 +55,7 @@ rish -c 'pm grant com.example.tool android.permission.WRITE_SECURE_SETTINGS'
 ```
 
 > [!WARNING]
-> Commands run through `rish` execute inside Android's `/system/bin/sh` environment with `uid=2000`, not Termux's `$PATH`. Termux binaries (`jq`, `rg`, `curl`) are not in `rish`'s default pathÃ¢â‚¬â€pipe `rish -c '...'` stdout back into Termux tools on the left/right side of the pipe.
+> Commands run through `rish` execute inside Android's `/system/bin/sh` environment with `uid=2000`, not Termux's `$PATH`. Termux binaries (`jq`, `rg`, `curl`) are not in `rish`'s default path—pipe `rish -c '...'` stdout back into Termux tools on the left/right side of the pipe.
 
 ## Canta, Hail, and App Ops
 
@@ -136,7 +136,7 @@ acc -i
 # Probe all kernel charging switches and identify switches supporting battery idle (bypass) mode
 acc -t
 
-# Set server-grade 50Ã¢â‚¬â€œ60% charge window with 40C thermal cutoff and idle mode priority
+# Set server-grade 50–60% charge window with 40C thermal cutoff and idle mode priority
 acc -s pc=60 rc=50 ct=40 rt=35 prioritize_batt_idle_mode=true
 
 # Force charging to stop immediately for maintenance or temporarily charge to 80% once
@@ -145,7 +145,7 @@ acc -f 80
 ```
 
 > [!WARNING]
-> Not all Android kernels expose a true power-path bypass (`batt_idle`) switch. On devices without hardware bypass support, ACC pauses charging by toggling input suspendÃ¢â‚¬â€meaning the phone cycles gently between `rc` (50%) and `pc` (60%). Do *not* set `pc` and `rc` only 1Ã¢â‚¬â€œ2% apart (e.g., `pc=60 rc=59`) on non-bypass hardware, or you will trigger hundreds of micro-charge cycles per day and wear the battery faster.
+> Not all Android kernels expose a true power-path bypass (`batt_idle`) switch. On devices without hardware bypass support, ACC pauses charging by toggling input suspend—meaning the phone cycles gently between `rc` (50%) and `pc` (60%). Do *not* set `pc` and `rc` only 1–2% apart (e.g., `pc=60 rc=59`) on non-bypass hardware, or you will trigger hundreds of micro-charge cycles per day and wear the battery faster.
 
 ## AFWall+ and Root iptables/nftables
 

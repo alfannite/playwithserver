@@ -4,7 +4,7 @@
 
 Symptom-driven diagnostic matrix and incident workflows for WSL2 on Windows 10/11: VPN DNS resolution breakage, mirrored networking edge cases, runaway `vmmem` RAM usage, bloated `ext4.vhdx` disk exhaustion, clock drift after sleep/hibernate, `systemd` startup failures, and `usbipd-win` attachment errors.
 
-[Ã¢â€ Â Back to Windows](../README.md) | [Home](../../README.md)
+[← Back to Windows](../README.md) | [Home](../../README.md)
 
 ## Contents
 

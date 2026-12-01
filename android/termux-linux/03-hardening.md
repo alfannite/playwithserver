@@ -4,7 +4,7 @@
 
 Production-safe security controls for OpenSSH, `cloudflared` ingress, `proot-distro` isolation, and Android storage boundaries on a 24/7 Termux server.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -105,7 +105,7 @@ chmod 600 ~/.cloudflared/*.json ~/.cloudflared/cert.pem 2>/dev/null
 
 ### Android Shared Storage Boundary
 
-Once you run `termux-setup-storage`, every script or compromised web app running inside Termux can read and overwrite `/sdcard` (photos, downloads, documents). If your dedicated spare phone is strictly a server, keep `/sdcard` empty of personal filesÃ¢â‚¬â€or revoke Android's **Files and media** permission for Termux in **Android Settings -> Apps -> Termux -> Permissions** if none of your server workloads need `/sdcard`.
+Once you run `termux-setup-storage`, every script or compromised web app running inside Termux can read and overwrite `/sdcard` (photos, downloads, documents). If your dedicated spare phone is strictly a server, keep `/sdcard` empty of personal files—or revoke Android's **Files and media** permission for Termux in **Android Settings -> Apps -> Termux -> Permissions** if none of your server workloads need `/sdcard`.
 
 ### Run `proot-distro` Services as a Non-Root Guest User
 
@@ -130,7 +130,7 @@ proot-distro login debian --isolated --user svcuser -- /usr/local/bin/my-service
 
 ## Keep Packages Patched Safely
 
-Termux is a rolling-release repositoryÃ¢â‚¬â€partial upgrades (installing a new package without upgrading installed dependencies) frequently break shared libraries (`CANNOT LINK EXECUTABLE: library "libssl.so.3" not found`). Always upgrade cleanly as a single transaction:
+Termux is a rolling-release repository—partial upgrades (installing a new package without upgrading installed dependencies) frequently break shared libraries (`CANNOT LINK EXECUTABLE: library "libssl.so.3" not found`). Always upgrade cleanly as a single transaction:
 
 `[NON-ROOT]` (Termux shell)
 

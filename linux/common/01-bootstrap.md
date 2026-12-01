@@ -4,7 +4,7 @@
 
 Cross-distro first-boot configuration covering host identity, persistent journald logging, NTP time sync, resilient `/etc/fstab` mounts, baseline `sysctl` tuning, and initial SSH access.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

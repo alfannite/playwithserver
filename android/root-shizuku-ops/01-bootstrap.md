@@ -4,7 +4,7 @@
 
 Bootstrapping non-root `uid=2000` privileged operations with Shizuku/`rish`, deciding between Magisk, KernelSU, and APatch for `boot`/`init_boot` rooting, and configuring ACC to protect 24/7 plugged-in phone server batteries.
 
-[Ã¢â€ Â Back to Android](../README.md) | [Home](../../README.md)
+[← Back to Android](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -39,7 +39,7 @@ Shizuku spawns a privileged `uid=2000` Binder proxy service without modifying `/
 4. Tap **Notification options** if prompted, then open **Developer options -> Wireless debugging -> Pair device with pairing code** and enter the 6-digit code in the Shizuku notification.
 5. Return to Shizuku and tap **Start**. Status changes to `Shizuku is running (adb)`.
 
-### Alternative: Start Shizuku via USB ADB (Android 8Ã¢â‚¬â€œ10 or No Wi-Fi)
+### Alternative: Start Shizuku via USB ADB (Android 8–10 or No Wi-Fi)
 
 `[NON-ROOT]` (Host workstation via ADB)
 
@@ -48,7 +48,7 @@ adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
 ```
 
 > [!WARNING]
-> Non-root Shizuku does not survive device reboots; after any reboot you must start it again via Wireless Debugging (takes ~5 seconds on-device without a PC) or USB ADB. Turning off **Wireless debugging** after Shizuku has started stops the Shizuku service on some Android 13/14 OEM builds (notably Xiaomi HyperOS)Ã¢â‚¬â€keep Wireless Debugging enabled or test behavior on your ROM.
+> Non-root Shizuku does not survive device reboots; after any reboot you must start it again via Wireless Debugging (takes ~5 seconds on-device without a PC) or USB ADB. Turning off **Wireless debugging** after Shizuku has started stops the Shizuku service on some Android 13/14 OEM builds (notably Xiaomi HyperOS)—keep Wireless Debugging enabled or test behavior on your ROM.
 
 ## Configure rish Shell Inside Termux
 
@@ -77,9 +77,9 @@ Expected output shows `uid=2000(shell) gid=2000(shell)`.
 
 | Solution | Injection Layer | Best Fit | Key Characteristics |
 | --- | --- | --- | --- |
-| **Magisk** | Userspace (`init` + `ramdisk` patch in `boot`/`init_boot`) | Broadest device compatibility (Android 6Ã¢â‚¬â€œ15, GKI and legacy non-GKI kernels) | Mature ecosystem, built-in Zygisk, DenyList, huge module base |
+| **Magisk** | Userspace (`init` + `ramdisk` patch in `boot`/`init_boot`) | Broadest device compatibility (Android 6–15, GKI and legacy non-GKI kernels) | Mature ecosystem, built-in Zygisk, DenyList, huge module base |
 | **KernelSU** | Kernel-space (GKI 2.0 `android12-5.10+` LKM or compiled kernel) | Modern GKI devices needing cleaner root isolation & allowlist-by-default | Apps cannot see `su` unless explicitly granted; supports LKM patching on `init_boot`/`boot` |
-| **APatch** | Kernel binary patch (`kimg` / KernelPatch) on ARM64 Linux 3.18Ã¢â‚¬â€œ6.1+ | Non-GKI devices wanting kernel-level root (KPModules + Android modules) | Patches kernel inside `boot.img` directly; requires SuperKey passphrase |
+| **APatch** | Kernel binary patch (`kimg` / KernelPatch) on ARM64 Linux 3.18–6.1+ | Non-GKI devices wanting kernel-level root (KPModules + Android modules) | Patches kernel inside `boot.img` directly; requires SuperKey passphrase |
 
 ## Identify boot vs init_boot Before Patching
 
@@ -127,13 +127,13 @@ fastboot reboot
 
 ## Install and Configure ACC for 24/7 Charging Safety
 
-Phones plugged into AC power 24/7 at 100% state-of-charge (4.35Ã¢â‚¬â€œ4.45 V per cell) suffer accelerated lithium-ion degradation and physical battery swelling within 6Ã¢â‚¬â€œ12 months. **ACC (Advanced Charging Controller)** enforces hardware charging cutoffs and bypass/idle charging via kernel power-supply sysfs controls.
+Phones plugged into AC power 24/7 at 100% state-of-charge (4.35–4.45 V per cell) suffer accelerated lithium-ion degradation and physical battery swelling within 6–12 months. **ACC (Advanced Charging Controller)** enforces hardware charging cutoffs and bypass/idle charging via kernel power-supply sysfs controls.
 
 ### 1. Install ACC Module (`[ROOT]`)
 
 Download the latest ACC release ZIP (`acc_*.zip`) from GitHub (`VR-25/acc`), install via Magisk/KernelSU/APatch Manager, and reboot (`[REBOOT]`).
 
-### 2. Configure 50Ã¢â‚¬â€œ60% Server Charge Band and Idle Mode
+### 2. Configure 50–60% Server Charge Band and Idle Mode
 
 `[ROOT]` (Root shell via `adb shell su` or Termux `su`)
 

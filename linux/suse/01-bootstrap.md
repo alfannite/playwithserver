@@ -4,7 +4,7 @@
 
 First-boot provisioning for openSUSE Leap, Tumbleweed, and MicroOS covering `zypper`, `transactional-update`, `combustion`/`ignition`, `snapper`, `chrony`, `NetworkManager`/`wicked`, and hypervisor guest agents.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

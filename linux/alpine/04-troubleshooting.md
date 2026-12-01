@@ -4,7 +4,7 @@
 
 Symptom-to-fix matrix and recovery playbooks for `musl` DNS/stack/binary issues, `apk` constraint errors, OpenRC crashed services, BusyBox script traps, and `lbu` diskless persistence on Alpine Linux.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

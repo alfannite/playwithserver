@@ -4,7 +4,7 @@
 
 Production-safe security baselines for openSUSE Leap, Tumbleweed, and MicroOS covering SSH, `firewalld`, SELinux vs AppArmor, `sysctl`, `auditd`, and automated patching without breaking Podman, Docker, or Kubernetes.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -45,7 +45,7 @@ sudo systemctl reload sshd
 ```
 
 > [!WARNING]
-> Keep an existing SSH session open and verify key-based login as a `wheel` user in a second terminal before disconnecting. On MicroOS, `/etc` is writable directly via overlayfsÃ¢â‚¬â€SSH config edits take effect immediately without requiring `transactional-update`.
+> Keep an existing SSH session open and verify key-based login as a `wheel` user in a second terminal before disconnecting. On MicroOS, `/etc` is writable directly via overlayfs—SSH config edits take effect immediately without requiring `transactional-update`.
 
 ## Container-Safe `firewalld` Hardening
 

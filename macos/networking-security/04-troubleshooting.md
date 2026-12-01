@@ -4,7 +4,7 @@
 
 Symptom-to-fix matrix, DNS resolution debugging (`scutil` vs `dig`), Packet Filter (`pf`) drop analysis, Gatekeeper/quarantine diagnosis, and firewall/VPN conflict recovery.
 
-[Ã¢â€ Â Back to macOS](../README.md) | [Home](../../README.md)
+[← Back to macOS](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -133,7 +133,7 @@ xattr -dr com.apple.quarantine "$TARGET"
 ```
 
 > [!WARNING]
-> On Apple Silicon (`arm64`), macOS refuses to execute *any* completely unsigned native `arm64` binary with `SIGKILL (Code Signature Invalid)`Ã¢â‚¬â€even when Gatekeeper is disabled. If you compile or patch a local binary manually, apply an ad-hoc signature with `codesign --force --sign - /path/to/binary`.
+> On Apple Silicon (`arm64`), macOS refuses to execute *any* completely unsigned native `arm64` binary with `SIGKILL (Code Signature Invalid)`—even when Gatekeeper is disabled. If you compile or patch a local binary manually, apply an ad-hoc signature with `codesign --force --sign - /path/to/binary`.
 
 ## VPN Split-Tunnel and Route Table Conflicts
 

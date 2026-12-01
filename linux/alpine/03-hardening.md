@@ -4,7 +4,7 @@
 
 Practical production-safe hardening baselines for Alpine Linux VMs, edge routers, and minimal containers covering `doas`, OpenSSH, `nftables`/`awall`, `sysctl`, and package integrity without breaking Docker or Kubernetes workloads.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

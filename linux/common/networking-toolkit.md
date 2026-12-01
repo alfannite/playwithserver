@@ -2,7 +2,7 @@
 
 Cross-platform CLI diagnostics for bandwidth testing, path latency, port discovery, packet capture, DNS resolution, HTTP timing breakdowns, and TLS inspection.
 
-[â† Linux Common](README.md) | [Linux Hub](../README.md) | [Home](../../README.md)
+[← Linux Common](README.md) | [Linux Hub](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -22,10 +22,10 @@ Cross-platform CLI diagnostics for bandwidth testing, path latency, port discove
 | `iperf3` | L4 | TCP/UDP throughput & jitter | `apt install iperf3` | `dnf install iperf3` | `brew install iperf3` |
 | `mtr` | L3 | Continuous traceroute + loss % | `apt install mtr-tiny` | `dnf install mtr` | `brew install mtr` |
 | `nmap` | L3/L4 | Port scan, service/TLS probe | `apt install nmap` | `dnf install nmap` | `brew install nmap` |
-| `tcpdump` | L2â€“L7 | Live packet capture / PCAP | `apt install tcpdump` | `dnf install tcpdump` | Built-in (`/usr/sbin/tcpdump`) |
+| `tcpdump` | L2–L7 | Live packet capture / PCAP | `apt install tcpdump` | `dnf install tcpdump` | Built-in (`/usr/sbin/tcpdump`) |
 | `dig` | L7 | Authoritative/recursive DNS | `apt install dnsutils` | `dnf install bind-utils` | Built-in / `brew install bind` |
 | `doggo` | L7 | Modern DNS (DoH/DoT/JSON) | GitHub release / `go install` | GitHub release | `brew install doggo` |
-| `curl` | L4â€“L7 | HTTP/TLS timing & API testing | `apt install curl` | `dnf install curl` | Built-in / `brew install curl` |
+| `curl` | L4–L7 | HTTP/TLS timing & API testing | `apt install curl` | `dnf install curl` | Built-in / `brew install curl` |
 | `openssl` | L5/L6 | TLS handshake & cert chain | `apt install openssl` | `dnf install openssl` | `brew install openssl@3` |
 
 ## Bandwidth Testing with iperf3
@@ -49,7 +49,7 @@ iperf3 -c 10.10.0.5 -u -b 500M -t 10
 ```
 
 > [!WARNING]
-> `iperf3` is single-threaded per process; testing a 25GbE/40GbE link with `-P 1` often bottlenecks on a single CPU core rather than the NIC. Use `-P 4` to `-P 8` (or `iperf3` 3.16+ multi-threaded streams) and inspect `Retr` (TCP retransmissions) â€” high retransmissions with low throughput point to duplex mismatch, bufferbloat, or bad cabling/optics.
+> `iperf3` is single-threaded per process; testing a 25GbE/40GbE link with `-P 1` often bottlenecks on a single CPU core rather than the NIC. Use `-P 4` to `-P 8` (or `iperf3` 3.16+ multi-threaded streams) and inspect `Retr` (TCP retransmissions) — high retransmissions with low throughput point to duplex mismatch, bufferbloat, or bad cabling/optics.
 
 ## Path and Packet Loss Analysis with mtr
 

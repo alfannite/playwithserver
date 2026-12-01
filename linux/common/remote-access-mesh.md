@@ -2,7 +2,7 @@
 
 Zero-trust overlays and encrypted point-to-point networking using Tailscale, raw WireGuard, Cloudflare Tunnel (`cloudflared`), and ZeroTier for hosts behind NAT or CGNAT.
 
-[â† Linux Common](README.md) | [Linux Hub](../README.md) | [Home](../../README.md)
+[← Linux Common](README.md) | [Linux Hub](../README.md) | [Home](../../README.md)
 
 ## Contents
 
@@ -165,7 +165,7 @@ sudo wg syncconf wg0 <(sudo wg-quick strip wg0)
 ```
 
 > [!WARNING]
-> WireGuard does not re-resolve a peer's `Endpoint` DNS name automatically if the hub's dynamic IP changes later. Use a static IP for hubs or schedule a periodic `wg set wg0 peer <PUBKEY> endpoint vpn.example.com:51820` timer. Also drop MTU to `1280`â€“`1380` if traversing PPPoE or cellular CGNAT links where large TLS packets stall.
+> WireGuard does not re-resolve a peer's `Endpoint` DNS name automatically if the hub's dynamic IP changes later. Use a static IP for hubs or schedule a periodic `wg set wg0 peer <PUBKEY> endpoint vpn.example.com:51820` timer. Also drop MTU to `1280`–`1380` if traversing PPPoE or cellular CGNAT links where large TLS packets stall.
 
 ## Cloudflare Tunnel (cloudflared)
 
@@ -184,7 +184,7 @@ sudo cloudflared service install <TUNNEL_TOKEN>
 sudo systemctl status cloudflared
 ```
 
-Option B â€” Locally managed config (`/etc/cloudflared/config.yml`) for GitOps/IaC workflows:
+Option B — Locally managed config (`/etc/cloudflared/config.yml`) for GitOps/IaC workflows:
 
 ```yaml
 tunnel: 8e39c2a1-xxxx-xxxx-xxxx-xxxxxxxxxxxx

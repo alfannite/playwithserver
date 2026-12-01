@@ -4,7 +4,7 @@
 
 Production-safe security baseline covering `ufw` (with Docker egress/ingress safety), AppArmor enforcement, `unattended-upgrades`, APT signing hygiene, and Proxmox VE host controls.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 

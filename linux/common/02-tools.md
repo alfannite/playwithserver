@@ -4,7 +4,7 @@
 
 Core cross-distro CLI tools for systemd, logging, modern networking, storage, synchronization, and terminal sessions with install commands, high-signal flags, and operational edge cases.
 
-[Ã¢â€ Â Back to Linux](../README.md) | [Home](../../README.md)
+[← Back to Linux](../README.md) | [Home](../../README.md)
 
 ## Contents
 
